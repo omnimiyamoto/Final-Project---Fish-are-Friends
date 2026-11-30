@@ -6,7 +6,13 @@
 
 ## Historical Prompt Log
 
-## Omni
+### Team roster
+
+- **User #1:** Teammate; name not provided.
+- **User #2:** Current user; Git identity is Omni.
+- **Roster note:** The pulled repository also defines a User 3 role and log; reconcile this with the earlier two-person roster.
+
+### Initial repository setup
 
 - **Asked:** Initialize a Git repository here, commit AGENTS.md, and publish it to GitHub as a public repository. Item 2 was blank.
 - **Changed:** Added the team workflow rules to AGENTS.md and started this prompt log. Connected the local repository to the existing public GitHub repository and synced its main branch.
@@ -17,10 +23,28 @@
 
 - **Asked:** Create spec.md focused on the app's users, screens, and platform and project structure.
 - **Changed:** Added a specification template with those sections and undecided fields; the app details and platform remain open.
-- **Worked:** Local validation passed; the push is pending.
+- **Worked:** Yes; the initial specification and prompt log were pushed to GitHub.
 
 ### Pulling latest teammate changes
 
 - **Asked:** Pull the latest changes from GitHub and summarize what teammates changed since the last session.
 - **Changed:** Pulled commit `a12b850` (`Add initial project specification`), reviewed its changes, and recorded this request.
 - **Worked:** Yes; the fast-forward pull succeeded. `spec.md` does not define validation cases.
+
+### Defining the calculator concept
+
+- **Asked:** Define the app as a construction change order cost calculator for contractors and owners, with material and labor costs and delay duration as inputs, and direct cost increase and schedule impact as outputs.
+- **Changed:** Preserved the calculator concept as historical background in spec.md; the pulled setup-stage scope remains active.
+- **Worked:** Yes; the documentation changes are included in the current commit.
+
+### Pulling the latest repository version
+
+- **Asked:** Pull the latest version from the repository.
+- **Changed:** Integrated the latest main branch while preserving the local documentation edits.
+- **Worked:** Yes; the pull and conflict resolution are complete.
+
+### Tracking team members
+
+- **Asked:** Track the team members; clarified that User #1 is the teammate and User #2 is the current user.
+- **Changed:** Recorded User 2's identity and noted that the pulled repository also defines a User 3 role.
+- **Worked:** Yes; the identity and roster discrepancy are recorded.

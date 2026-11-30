@@ -1,4 +1,4 @@
-# Construction Change Order Cost Calculator — Setup Spec
+# Construction Change Order Cost Calculator - Setup Spec
 
 ## Setup-stage scope
 
@@ -30,28 +30,39 @@ Merge the mockup before app implementation. For later work, sync with `main` and
 
 Record which cases were run and their outcomes in the active teammate log. If a case cannot be run, mark it **Unverified** rather than implying it passed.
 
-## Earlier project draft (retained from main)
+## Historical calculator concept
 
-The following draft is preserved for history. The setup scope above selects the Construction Change Order Cost Calculator, a browser-based root `index.html`, and its team workflow; those decisions supersede the undecided items in this earlier draft.
+The following concept was discussed before the setup-stage scope was written. It is background for the later mockup, not implementation authorization; the setup-stage scope above remains active.
 
-```text
-# Fish Are Friends - Project Specification
+### Problem
 
-## Users
+Owners often do not understand how expensive proposed changes become.
 
-- **Who will use the app?** To be decided.
-- **What do they already know?** To be decided.
+### Users
 
-## Screens
+- Contractors and owners.
+- Construction and cost-estimating knowledge varies. The app should clearly explain costs and schedule impact; specific knowledge assumptions remain undecided.
 
-- **What does the user see first?** To be decided.
-- **What can the user click or do?** To be decided.
-- **What happens after each action?** To be decided.
+### Inputs
 
-## Platform and structure
+- Material costs in US dollars (USD).
+- Labor costs in USD.
+- Delay duration with a clearly labeled unit; the duration unit is undecided.
 
-- **Platform:** To be decided between:
-  - A web app with a single `index.html` file, published with GitHub Pages.
-  - A desktop app in `app.py`, started with `python app.py`, using Tkinter, CustomTkinter, or PySide6.
-- **Project files:** To be decided after choosing the platform.
-```
+### Outputs
+
+- Direct cost increase in USD.
+- Schedule impact displayed using the selected and labeled duration unit.
+
+### Screens
+
+- A single-page calculator explains its purpose and shows labeled fields for material costs, labor costs, and delay duration.
+- The user enters the inputs and selects Calculate.
+- The app displays the direct cost increase and schedule impact. Exact calculation and invalid-input behavior remain undecided.
+
+### Platform and open decisions
+
+- The selected platform is a web app published with GitHub Pages, kept in a single root `index.html` file.
+- Decide whether direct cost is material plus labor only or includes other charges.
+- Choose the delay-duration unit.
+- Define handling for empty, invalid, and negative input values.

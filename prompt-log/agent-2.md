@@ -11,3 +11,35 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Checks run:**
 - **Unverified:**
 - **Worked:**
+
+## Entries
+
+### Identity confirmation
+
+- **Teammate:** User 2
+- **Name (`git config user.name`):** Omni
+- **Prompt (verbatim):** I am user 2
+- **Changed:** Identified this session as User 2 for future requests.
+- **Checks run:** None; this was an identity confirmation.
+- **Unverified:** Repository setup validation cases; spec.md still has unresolved pull conflicts.
+- **Worked:** Confirmed. No Git commands were run for this request.
+
+### Reviewing the design
+
+- **Teammate:** User 2
+- **Name (`git config user.name`):** Omni
+- **Prompt (verbatim):** Read spec.md and review the design. Don't write any code. Point out any problems and suggest improvements.
+- **Changed:** Reviewed the current specification and prepared design feedback; no code was written.
+- **Checks run:** Read spec.md; checked the required project files and folders, prompt-log links, AGENTS.md guidance, placeholder index.html, and this prompt entry.
+- **Unverified:** Runtime checks; spec.md contains unresolved pull-conflict markers, so its authority is unclear.
+- **Worked:** Review completed; feedback is provided in the response.
+
+### Committing and pushing
+
+- **Teammate:** User 2
+- **Name (`git config user.name`):** Omni
+- **Prompt (verbatim):** commit and push
+- **Changed:** Resolved documentation conflicts from the pull, preserved the setup spec and historical calculator concept, and prepared the documentation for publication.
+- **Checks run:** Setup cases 1-4 passed: required files and folders exist, the prompt index links to all teammate logs, AGENTS.md contains the required team guidance, and index.html is a minimal setup placeholder. Confirmed no conflict markers remain.
+- **Unverified:** Setup case 5 is pending the final commit and push outcome. No runtime tests apply to these documentation changes.
+- **Worked:** Local setup checks passed; commit and push are in progress.
