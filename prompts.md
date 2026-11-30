@@ -1,4 +1,10 @@
-# Prompt Log
+# Prompt Log Index
+
+- [User 1 / Agent 1](./prompt-log/agent-1.md)
+- [User 2 / Agent 2](./prompt-log/agent-2.md)
+- [User 3 / Agent 3](./prompt-log/agent-3.md)
+
+## Historical Prompt Log
 
 ## Omni
 
