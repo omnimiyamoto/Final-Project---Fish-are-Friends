@@ -17,7 +17,7 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 ### Identity confirmation
 
 - **Teammate:** User 2
-- **Name (`git config user.name`):** Omni
+- **Name:** User 2
 - **Prompt (verbatim):** I am user 2
 - **Changed:** Identified this session as User 2 for future requests.
 - **Checks run:** None; this was an identity confirmation.
@@ -27,7 +27,7 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 ### Reviewing the design
 
 - **Teammate:** User 2
-- **Name (`git config user.name`):** Omni
+- **Name:** User 2
 - **Prompt (verbatim):** Read spec.md and review the design. Don't write any code. Point out any problems and suggest improvements.
 - **Changed:** Reviewed the current specification and prepared design feedback; no code was written.
 - **Checks run:** Read spec.md; checked the required project files and folders, prompt-log links, AGENTS.md guidance, placeholder index.html, and this prompt entry.
@@ -37,7 +37,7 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 ### Committing and pushing
 
 - **Teammate:** User 2
-- **Name (`git config user.name`):** Omni
+- **Name:** User 2
 - **Prompt (verbatim):** commit and push
 - **Changed:** Resolved documentation conflicts from the pull, preserved the setup spec and historical calculator concept, and prepared the documentation for publication.
 - **Checks run:** Setup cases 1-5 passed: required files and folders exist, the prompt index links to all teammate logs, AGENTS.md contains the required team guidance, index.html is a minimal setup placeholder, and this entry records the prompt, changes, checks, unverified items, and outcome. `git diff --cached --check` passed; the commit was rebased onto the latest main and pushed.
@@ -47,7 +47,7 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 ### Pulling the latest version
 
 - **Teammate:** User 2
-- **Name (`git config user.name`):** Omni
+- **Name:** User 2
 - **Prompt (verbatim):** pull the latest version
 - **Changed:** Pulled the latest main branch; no application files were changed by this request.
 - **Checks run:** Setup cases 1-6 passed: required files and folders exist; the prompt index links to all logs and chat archives; AGENTS.md maps team identities and export handling; index.html and spec.md describe the setup-stage web app; this entry records the request and outcome; all chat archives retain their empty-export notices.
@@ -57,7 +57,7 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 ### Reviewing the rubric
 
 - **Teammate:** User 2
-- **Name (`git config user.name`):** Omni
+- **Name:** User 2
 - **Prompt (verbatim):**
   ```text
   **Read root spec.md. Do spec review only. Summarize the contractor’s workflow and the owner’s decision. Identify gaps or contradictions in the rubric sections: Purpose, Users, Inputs, Calculations, Outputs, Screens, Out of Scope, Design Review, Validation Plan, and Platform/Structure/Team Workflow. Give us decisions to discuss. Build no app code.
@@ -74,7 +74,7 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 ### Pulling before adding the rubric review
 
 - **Teammate:** User 2
-- **Name (`git config user.name`):** Omni
+- **Name:** User 2
 - **Prompt (verbatim):** but before, pull the latest version so its up to date then add it
 - **Changed:** Pulled the latest main branch before adding User 2's rubric suggestions to the Design Review table in spec.md.
 - **Checks run:** Fast-forward pull succeeded; read the latest root spec.md; setup validation cases were rerun after recording this entry.
@@ -84,7 +84,7 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 ### Pulling the latest repository version
 
 - **Teammate:** User 2
-- **Name (`git config user.name`):** Omni
+- **Name:** User 2
 - **Prompt (verbatim):** pull the latest version from repo
 - **Changed:** Checked the current main branch against the remote; no updates were needed.
 - **Checks run:** `git pull --ff-only` reported that the repository was already up to date; setup cases 1-6 were rechecked after logging this request.
@@ -94,7 +94,7 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 ### Confirming User 2 identity
 
 - **Teammate:** User 2
-- **Name (`git config user.name`):** Omni
+- **Name:** User 2
 - **Prompt (verbatim):** this is user #2 doing it
 - **Changed:** Confirmed the active teammate identity as User 2.
 - **Checks run:** None; identity confirmation only.
@@ -104,7 +104,7 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 ### Re-reviewing the specification
 
 - **Teammate:** User 2
-- **Name (`git config user.name`):** Omni
+- **Name:** User 2
 - **Prompt (verbatim):**
   ```text
   **Read root spec.md. Do spec review only. Summarize the contractor’s workflow and the owner’s decision. Identify gaps or contradictions in the rubric sections: Purpose, Users, Inputs, Calculations, Outputs, Screens, Out of Scope, Design Review, Validation Plan, and Platform/Structure/Team Workflow. Give us decisions to discuss. Build no app code.
@@ -188,3 +188,23 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Checks run:** Pull reported up to date. Repository validation cases 1-6 passed after this log update; `git diff --check` passed.
 - **Unverified:** GitHub Pages deployment.
 - **Worked:** No application changes were pending; this request's validated log update was committed and pushed.
+
+### Updating historical User 2 labels
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** change those entries to user 2
+- **Changed:** Changed the historical User 2 name fields in this log to “User 2” as requested; no other logs or app files were changed.
+- **Checks run:** Setup validation cases 1-6 passed; the identity check confirmed the User 2 log uses the requested display identity throughout.
+- **Unverified:** GitHub Pages deployment.
+- **Worked:** The historical User 2 entries now use the requested identity.
+
+### Asking about the prompt index
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** is all of this also being recorded in prompts.md
+- **Changed:** Clarified that prompts.md is the index and User 2 request details are stored in this numbered log.
+- **Checks run:** Setup validation cases 1-6 passed after this log update; the identity check confirmed the User 2 log uses the requested display identity throughout.
+- **Unverified:** GitHub Pages deployment.
+- **Worked:** The log location and index purpose were clarified.
