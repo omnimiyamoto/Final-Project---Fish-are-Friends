@@ -53,3 +53,30 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Checks run:** Setup cases 1-6 passed: required files and folders exist; the prompt index links to all logs and chat archives; AGENTS.md maps team identities and export handling; index.html and spec.md describe the setup-stage web app; this entry records the request and outcome; all chat archives retain their empty-export notices.
 - **Unverified:** App behavior checks remain unverified until implementation.
 - **Worked:** Yes; the pull and setup checks completed successfully.
+
+### Reviewing the rubric
+
+- **Teammate:** User 2
+- **Name (`git config user.name`):** Omni
+- **Prompt (verbatim):**
+  ```text
+  **Read root spec.md. Do spec review only. Summarize the contractor’s workflow and the owner’s decision. Identify gaps or contradictions in the rubric sections: Purpose, Users, Inputs, Calculations, Outputs, Screens, Out of Scope, Design Review, Validation Plan, and Platform/Structure/Team Workflow. Give us decisions to discuss. Build no app code.
+
+  Run the next prompt once per section. Replace [SECTION] with Inputs, Calculations, Outputs, Screens and Look and Feel, Validation Plan, or Out of Scope.
+
+  **
+  ```
+- **Changed:** Reviewed root spec.md against the requested rubric and recorded section-by-section suggestions in its Design Review table; no app code was built.
+- **Checks run:** Read the latest root spec.md; setup validation cases were rerun after recording this entry.
+- **Unverified:** App behavior tests remain unverified until the mockup implementation.
+- **Worked:** Review findings are recorded in the spec and summarized in the response.
+
+### Pulling before adding the rubric review
+
+- **Teammate:** User 2
+- **Name (`git config user.name`):** Omni
+- **Prompt (verbatim):** but before, pull the latest version so its up to date then add it
+- **Changed:** Pulled the latest main branch before adding User 2's rubric suggestions to the Design Review table in spec.md.
+- **Checks run:** Fast-forward pull succeeded; read the latest root spec.md; setup validation cases were rerun after recording this entry.
+- **Unverified:** App behavior checks remain unverified until implementation.
+- **Worked:** The latest spec was pulled and the review was added.
