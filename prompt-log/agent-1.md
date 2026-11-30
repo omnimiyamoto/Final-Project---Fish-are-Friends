@@ -42,3 +42,13 @@ Show me the resulting structure and identify any setup items that need a team de
 - **Checks run:** All five setup validation cases in `spec.md` passed using a Python standard-library check: required files/directories, prompt-log links, workflow/ownership requirements, root HTML placeholder, and required prompt-log fields.
 - **Unverified:** Direct-browser rendering and GitHub Pages publication have not been tested; there is no calculator implementation at this setup stage.
 - **Worked:** Yes; all setup validation cases passed.
+
+## Entry 2
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):** `commit changes`
+- **Changed:** Committed the validated setup files and rebased the setup commit onto the latest `main`, preserving the existing project-spec draft and prompt-log entry found during sync.
+- **Checks run:** All five setup validation cases passed after integrating the existing project-spec draft.
+- **Unverified:** The final push retry is pending; direct-browser rendering and GitHub Pages publication have not been tested.
+- **Worked:** Yes; the requested commit completed. The push is being retried after remote changes were synchronized.
