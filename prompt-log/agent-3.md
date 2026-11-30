@@ -11,3 +11,13 @@ Append each User 3 request as a new entry. Include the teammate name, submitted 
 - **Checks run:**
 - **Unverified:**
 - **Worked:**
+
+## Entry 1
+
+- **Teammate:** User 3
+- **Name (`git config user.name`):** Alakai Gonsalves
+- **Prompt (verbatim):** `i'm user 3`
+- **Changed:** Recorded User 3's identity for this session; no application files changed.
+- **Checks run:** All five setup validation cases in `spec.md` passed using Python standard-library assertions.
+- **Unverified:** Direct-browser rendering and GitHub Pages publication have not been tested.
+- **Worked:** Yes; all five setup validation cases passed.
