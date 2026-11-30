@@ -2,9 +2,15 @@
 
 ## Purpose
 
-Help a contractor explain how a proposed construction change affects the project budget and planned finish date. The app shows where the extra dollars come from and how much of the requested delay affects the finish date after accounting for available float.
+Help a contractor explain to an owner how a proposed construction change affects the project budget and planned finish date. Show where the extra dollars come from and how much of the requested delay affects the finish date after accounting for available float—the schedule time available to absorb a delay.
 
 The app is a web app: use plain HTML, CSS, and JavaScript in the root `index.html`. It must open directly in a browser and be publishable through GitHub Pages without a build step.
+
+## Design Review
+
+| Reviewer and date | Suggestion | Team decision | Reason |
+|---|---|---|---|
+| User 1 (Jakob), 2026-11-30 | Name the owner as the audience and explain available float in plain language. | Revise Purpose to say the contractor explains impacts to the owner and define available float as schedule time available to absorb a delay. | Pending; the team has not provided a reason. |
 
 ## Setup scope
 
