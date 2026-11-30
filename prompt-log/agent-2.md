@@ -40,6 +40,6 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Name (`git config user.name`):** Omni
 - **Prompt (verbatim):** commit and push
 - **Changed:** Resolved documentation conflicts from the pull, preserved the setup spec and historical calculator concept, and prepared the documentation for publication.
-- **Checks run:** Setup cases 1-4 passed: required files and folders exist, the prompt index links to all teammate logs, AGENTS.md contains the required team guidance, and index.html is a minimal setup placeholder. Confirmed no conflict markers remain.
-- **Unverified:** Setup case 5 is pending the final commit and push outcome. No runtime tests apply to these documentation changes.
-- **Worked:** Local setup checks passed; commit and push are in progress.
+- **Checks run:** Setup cases 1-5 passed: required files and folders exist, the prompt index links to all teammate logs, AGENTS.md contains the required team guidance, index.html is a minimal setup placeholder, and this entry records the prompt, changes, checks, unverified items, and outcome. `git diff --cached --check` passed; the commit was rebased onto the latest main and pushed.
+- **Unverified:** Runtime tests; no app code changed.
+- **Worked:** Yes; the documentation commit is on the remote main branch.
