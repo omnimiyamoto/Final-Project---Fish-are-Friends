@@ -1,10 +1,14 @@
 # Construction Change Order Cost Calculator - Setup Spec
 
-## Setup-stage scope
+## Purpose
 
-This stage establishes the team workflow and repository structure only. Do not implement calculator or schedule behavior yet. The initial app mockup is the first app implementation and begins in Step 4.
+Help a contractor explain how a proposed construction change affects the project budget and planned finish date. The app shows where the extra dollars come from and how much of the requested delay affects the finish date after accounting for available float.
 
-The eventual app must use plain HTML, CSS, and JavaScript in the root `index.html`, work when opened directly in a browser, and be publishable through GitHub Pages without a build step.
+The app is a web app: use plain HTML, CSS, and JavaScript in the root `index.html`. It must open directly in a browser and be publishable through GitHub Pages without a build step.
+
+## Setup scope
+
+This stage establishes the team workflow and repository structure. The root `index.html` stays a minimal placeholder while the team writes and reviews the spec. App implementation begins with the mockup in Step 4.
 
 ## Ownership and placement
 
@@ -12,27 +16,29 @@ The eventual app must use plain HTML, CSS, and JavaScript in the root `index.htm
 - User 1 owns cost functions and rendering.
 - User 2 owns schedule functions and rendering.
 - `00_planning/` holds design notes and team contributions.
-- `01_data/` holds only source inputs or fixtures actually used.
+- `01_data/` holds source inputs or fixtures actually used.
 - `02_validation/` holds hand calculations and test results.
 - `03_output/` holds screenshots and demo evidence.
 - `prompt-log/` holds one append-only prompt log for each user.
-- Root `prompts.md` links to all three logs.
+- `chats/` holds each team member's actual exported AI-agent conversations in their named archive file.
+- Root `prompts.md` links to all three prompt logs and all three chat archives.
 
 Merge the mockup before app implementation. For later work, sync with `main` and coordinate before editing the same region of the shared page. Each teammate reviews their own diff and explicitly authorizes Git commands before an agent runs them.
 
 ## Setup validation cases
 
-1. Confirm all required root files, numbered folders, numbered-folder READMEs, and three teammate logs exist.
-2. Confirm `prompts.md` links to `prompt-log/agent-1.md`, `prompt-log/agent-2.md`, and `prompt-log/agent-3.md`.
-3. Confirm `AGENTS.md` records identity/log mapping, append-only prompt logging, folder placement, feature ownership, mockup-first sequencing, coordination, and Git authorization.
-4. Confirm root `index.html` is a valid minimal HTML document with a setup-stage placeholder and no calculator implementation.
-5. Confirm the current request's prompt log contains the prompt verbatim, the changes made, checks actually run, unverified checks, and outcome.
+1. Confirm all required root files, numbered folders and READMEs, three prompt logs, and the `chats/` README and member files exist.
+2. Confirm `prompts.md` links to all three prompt logs and all three named chat archives.
+3. Confirm `AGENTS.md` maps each User 1/2/3 identity to its matching prompt log and Team Member 1/2/3 chat archive, and explains export handling.
+4. Confirm `index.html` remains a minimal setup placeholder and this spec defines a plain HTML/CSS/JavaScript web app in the root file.
+5. Confirm the active prompt log contains the submitted prompt verbatim, changes, checks run, unverified checks, and outcome.
+6. Confirm each chat archive is clearly marked as awaiting real exports; do not fabricate conversation transcripts.
 
-Record which cases were run and their outcomes in the active teammate log. If a case cannot be run, mark it **Unverified** rather than implying it passed.
+Record which setup cases were run and their outcomes in the active teammate log. App behavior checks remain unverified until the Step 4 implementation exists.
 
 ## Historical calculator concept
 
-The following concept was discussed before the setup-stage scope was written. It is background for the later mockup, not implementation authorization; the setup-stage scope above remains active.
+The following concept was discussed before the setup-stage scope was written. It is background for the later mockup, not implementation authorization; the setup scope above remains active.
 
 ### Problem
 

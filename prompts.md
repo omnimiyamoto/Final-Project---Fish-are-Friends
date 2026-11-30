@@ -4,6 +4,12 @@
 - [User 2 / Agent 2](./prompt-log/agent-2.md)
 - [User 3 / Agent 3](./prompt-log/agent-3.md)
 
+## Team member chat archives
+
+- [Team Member 1](./chats/team-member-1.md)
+- [Team Member 2](./chats/team-member-2.md)
+- [Team Member 3](./chats/team-member-3.md)
+
 ## Historical Prompt Log
 
 ### Team roster

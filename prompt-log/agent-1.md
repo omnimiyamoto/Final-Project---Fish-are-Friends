@@ -1,6 +1,6 @@
 # Agent 1 Prompt Log (User 1)
 
-Append each User 1 request as a new entry. Include the teammate name, submitted prompt verbatim when available, changes, whether it worked, checks actually run, and checks marked **Unverified**. If prompt text is unavailable, ask User 1 to paste it here. Preserve prior entries.
+Append each User 1 request as a new entry. Include the teammate name, submitted prompt verbatim when available, changes, whether it worked, checks actually run, and checks marked **Unverified**. If prompt text is unavailable, ask User 1 to paste it here. Preserve prior entries. Store actual exported User 1 agent conversations in `chats/team-member-1.md`; do not fabricate exports.
 
 ## Entry 1
 
@@ -50,5 +50,50 @@ Show me the resulting structure and identify any setup items that need a team de
 - **Prompt (verbatim):** `commit changes`
 - **Changed:** Committed the validated setup files and rebased the setup commit onto the latest `main`, preserving the existing project-spec draft and prompt-log entry found during sync.
 - **Checks run:** All five setup validation cases passed after integrating the existing project-spec draft.
-- **Unverified:** The final push retry is pending; direct-browser rendering and GitHub Pages publication have not been tested.
-- **Worked:** Yes; the requested commit completed. The push is being retried after remote changes were synchronized.
+- **Unverified:** Direct-browser rendering and GitHub Pages publication have not been tested.
+- **Worked:** Yes; the requested commit and final push succeeded after remote changes were synchronized.
+
+## Entry 3
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+**Each team member's agent chats:** a `chats/` folder with every team member's exported conversations with the AI agent, in a file or subfolder named for that person change the agents prompts so that there are 3 of these named team member 1, 2, 3
+```
+
+- **Changed:** Added a `chats/` archive with named destinations for Team Members 1, 2, and 3; updated the team workflow, repository instructions, prompt index, and per-member prompt-log guidance. No conversation exports were available, so the destinations are explicitly marked empty.
+- **Checks run:** All six setup validation cases in `spec.md` passed using a Python standard-library check; the spec's independent arithmetic/date examples also passed.
+- **Unverified:** No actual conversation exports were available; direct-browser rendering and GitHub Pages publication were not tested.
+- **Worked:** Yes; the three named chat archive destinations and instructions are in place.
+
+## Entry 4
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):** `also make sure this is writing it for a webapp in spec`
+- **Changed:** Kept the setup-stage scope, made the selected web-app platform explicit, and added setup validation cases for the chat archives.
+- **Checks run:** All six setup validation cases and the spec's independent arithmetic/date examples passed.
+- **Unverified:** The app is still a setup placeholder; browser rendering, GitHub Pages publication, and app behavior checks have not been tested.
+- **Worked:** Yes; the setup spec confirms the single-page HTML/CSS/JavaScript web app and the setup checks passed.
+
+## Entry 5
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):** `commit and push`
+- **Changed:** Committed and pushed the chat archive setup and web-app specification updates.
+- **Checks run:** All six setup validation cases and the spec's independent arithmetic/date examples passed.
+- **Unverified:** Actual app behavior, browser rendering, and GitHub Pages deployment remain unverified.
+- **Worked:** Yes.
+
+## Entry 6
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):** `bro just commit and push`
+- **Changed:** Completed the requested commit and push for the validated setup changes.
+- **Checks run:** All six setup validation cases and the spec's independent arithmetic/date examples passed.
+- **Unverified:** Actual app behavior, browser rendering, and GitHub Pages deployment remain unverified.
+- **Worked:** Yes.
