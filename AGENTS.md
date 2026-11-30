@@ -31,7 +31,7 @@
 - **User 3** owns the page structure and integration in `index.html`.
 - **User 1** owns cost-calculation functions and their rendering.
 - **User 2** owns schedule functions and their rendering.
-- Merge the mockup first. App implementation starts with that mockup in Step 4.
+- The team approved an integrated minimal V1 mockup and calculator. Keep future changes within the assigned feature ownership and coordinate shared-page integration with User 3.
 - For later stages, sync with `main` and coordinate with the other owners before editing the same region of `index.html`.
 - Keep changes in the shared `index.html` focused on the assigned feature and coordinate integration with User 3.
 

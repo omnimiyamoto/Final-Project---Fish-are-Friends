@@ -3,12 +3,607 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Construction Change Order Cost Calculator</title>
+    <meta name="theme-color" content="#f3f6fa">
+    <title>Construction Change Order Calculator</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #17243a;
+        background: #f3f6fa;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        padding: 2rem 1rem;
+        background:
+          radial-gradient(ellipse at top left, rgba(210, 228, 250, 0.72), transparent 36rem),
+          #f3f6fa;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .page {
+        width: min(100%, 58rem);
+        margin: 0 auto;
+      }
+
+      .intro {
+        margin: 0 0 1.5rem;
+      }
+
+      .eyebrow {
+        margin: 0 0 0.5rem;
+        color: #315d91;
+        font-size: 0.78rem;
+        font-weight: 750;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 42rem;
+        margin-bottom: 0.75rem;
+        font-size: clamp(2rem, 6vw, 3rem);
+        letter-spacing: -0.045em;
+        line-height: 1.08;
+      }
+
+      .intro-copy {
+        max-width: 43rem;
+        margin-bottom: 0;
+        color: #526178;
+        font-size: 1.05rem;
+        line-height: 1.65;
+      }
+
+      .card {
+        padding: clamp(1.1rem, 4vw, 2rem);
+        border: 1px solid #dce4ef;
+        border-radius: 1.25rem;
+        background: #ffffff;
+        box-shadow: 0 1.25rem 3.5rem rgba(23, 36, 58, 0.08);
+      }
+
+      .card h2 {
+        margin-bottom: 1.25rem;
+        font-size: 1.3rem;
+        letter-spacing: -0.02em;
+      }
+
+      .field-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+
+      .field {
+        min-width: 0;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 0.45rem;
+        color: #26364f;
+        font-size: 0.95rem;
+        font-weight: 700;
+      }
+
+      .unit {
+        color: #65748b;
+        font-weight: 550;
+      }
+
+      input {
+        display: block;
+        width: 100%;
+        min-height: 3rem;
+        padding: 0.7rem 0.8rem;
+        border: 1px solid #b9c6d8;
+        border-radius: 0.65rem;
+        background: #ffffff;
+        color: #17243a;
+      }
+
+      input:hover {
+        border-color: #7588a3;
+      }
+
+      input:focus-visible,
+      button:focus-visible {
+        outline: 3px solid rgba(47, 111, 190, 0.28);
+        outline-offset: 2px;
+      }
+
+      input[aria-invalid="true"] {
+        border-color: #b42318;
+      }
+
+      .hint {
+        margin: 0.4rem 0 0;
+        color: #65748b;
+        font-size: 0.82rem;
+        line-height: 1.45;
+      }
+
+      .field-error {
+        margin: 0.4rem 0 0;
+        color: #a11b12;
+        font-size: 0.85rem;
+        line-height: 1.4;
+      }
+
+      .form-error {
+        margin: 1rem 0 0;
+        padding: 0.8rem 0.9rem;
+        border: 1px solid #f1b5b1;
+        border-radius: 0.65rem;
+        background: #fff3f2;
+        color: #8d1b14;
+        line-height: 1.45;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+      }
+
+      button {
+        min-height: 2.9rem;
+        padding: 0.7rem 1.05rem;
+        border: 1px solid transparent;
+        border-radius: 0.65rem;
+        background: #205b9b;
+        color: #ffffff;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      button:hover {
+        background: #174979;
+      }
+
+      button.secondary {
+        border-color: #c7d2e0;
+        background: #ffffff;
+        color: #31435c;
+      }
+
+      button.secondary:hover {
+        background: #f3f6fa;
+      }
+
+      .empty-state {
+        margin: 1rem 0 0;
+        padding: 1rem;
+        border-radius: 0.75rem;
+        background: #f5f8fc;
+        color: #526178;
+        line-height: 1.5;
+      }
+
+      .results {
+        margin-top: 1.25rem;
+        padding: clamp(1.1rem, 4vw, 1.6rem);
+        border: 1px solid #c8dbee;
+        border-radius: 1rem;
+        background: #f2f8ff;
+      }
+
+      .results h2 {
+        margin-bottom: 1rem;
+      }
+
+      .result-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+        margin: 0;
+      }
+
+      .result-item {
+        min-width: 0;
+        padding: 1rem;
+        border: 1px solid #d8e6f4;
+        border-radius: 0.75rem;
+        background: #ffffff;
+      }
+
+      .result-item dt {
+        margin-bottom: 0.5rem;
+        color: #526178;
+        font-size: 0.88rem;
+        line-height: 1.4;
+      }
+
+      .result-item dd {
+        margin: 0;
+        color: #153f6c;
+        font-size: clamp(1.25rem, 4vw, 1.65rem);
+        font-weight: 760;
+        letter-spacing: -0.025em;
+        overflow-wrap: anywhere;
+      }
+
+      .method-note,
+      .scope-note {
+        margin: 1rem 0 0;
+        color: #526178;
+        font-size: 0.88rem;
+        line-height: 1.55;
+      }
+
+      .scope-note {
+        margin-top: 1.25rem;
+        font-size: 0.82rem;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      @media (max-width: 38rem) {
+        body {
+          padding: 1.25rem 0.8rem;
+        }
+
+        .field-grid,
+        .result-list {
+          grid-template-columns: 1fr;
+        }
+
+        .actions button {
+          flex: 1 1 9rem;
+        }
+      }
+    </style>
   </head>
   <body>
-    <main>
-      <h1>Construction Change Order Cost Calculator</h1>
-      <p>Setup stage only. The initial app mockup will be added in Step 4.</p>
+    <main class="page">
+      <header class="intro">
+        <p class="eyebrow">Change-order estimate</p>
+        <h1>Construction Change Order Calculator</h1>
+        <p class="intro-copy">
+          Explain the direct cost increase and schedule delay for a proposed change.
+          Available float is schedule time available to absorb a delay.
+        </p>
+      </header>
+
+      <section class="card" aria-labelledby="estimate-heading">
+        <h2 id="estimate-heading">Enter change details</h2>
+        <form id="calculator-form" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="material-cost">Material cost <span class="unit">(USD)</span></label>
+              <input
+                id="material-cost"
+                name="materialCost"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                required
+                aria-describedby="material-cost-hint material-cost-error"
+              >
+              <p class="hint" id="material-cost-hint">Enter a non-negative USD amount with up to two decimal places. Use a period for cents.</p>
+              <p class="field-error" id="material-cost-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="labor-cost">Labor cost <span class="unit">(USD)</span></label>
+              <input
+                id="labor-cost"
+                name="laborCost"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                required
+                aria-describedby="labor-cost-hint labor-cost-error"
+              >
+              <p class="hint" id="labor-cost-hint">Enter a non-negative USD amount with up to two decimal places. Use a period for cents.</p>
+              <p class="field-error" id="labor-cost-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="requested-delay">Requested delay <span class="unit">(calendar days)</span></label>
+              <input
+                id="requested-delay"
+                name="requestedDelayDays"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="1"
+                required
+                aria-describedby="requested-delay-hint requested-delay-error"
+              >
+              <p class="hint" id="requested-delay-hint">Enter a whole number of calendar days.</p>
+              <p class="field-error" id="requested-delay-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="available-float">Available float <span class="unit">(calendar days)</span></label>
+              <input
+                id="available-float"
+                name="availableFloatDays"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="1"
+                required
+                aria-describedby="available-float-hint available-float-error"
+              >
+              <p class="hint" id="available-float-hint">Schedule time available to absorb a delay.</p>
+              <p class="field-error" id="available-float-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit">Calculate impact</button>
+            <button class="secondary" type="reset">Clear</button>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+
+        <p class="empty-state" id="empty-state" role="status">
+          Enter all four values to see the estimate. Results appear after valid inputs are submitted.
+        </p>
+
+        <section class="results" id="results" aria-labelledby="results-heading" aria-live="polite" hidden>
+          <h2 id="results-heading">Estimate results</h2>
+          <dl class="result-list">
+            <div class="result-item">
+              <dt>Direct cost increase</dt>
+              <dd id="total-cost"></dd>
+            </div>
+            <div class="result-item">
+              <dt>Net schedule impact</dt>
+              <dd id="net-delay"></dd>
+            </div>
+          </dl>
+          <p class="method-note">
+            Direct cost is material cost plus labor cost. Net schedule impact is requested delay
+            minus available float, with a minimum result of zero calendar days.
+          </p>
+        </section>
+      </section>
+
+      <p class="scope-note">
+        This estimate includes direct material and labor costs only. It does not calculate taxes,
+        markup, a revised finish date, or owner approval.
+      </p>
     </main>
+    <script>
+      "use strict";
+
+      const maximumSafeCents = Number.MAX_SAFE_INTEGER;
+
+      function failure(code, message, field) {
+        return {
+          ok: false,
+          error: { code: code, message: message, field: field }
+        };
+      }
+
+      function calculateCost(inputs) {
+        if (!inputs || typeof inputs !== "object") {
+          return failure("INVALID_INPUT", "Provide material and labor costs.", null);
+        }
+
+        const materialCostCents = inputs.materialCostCents;
+        const laborCostCents = inputs.laborCostCents;
+
+        if (!Number.isSafeInteger(materialCostCents) || materialCostCents < 0) {
+          return failure("INVALID_MATERIAL_COST", "Material cost must be a non-negative amount in cents.", "materialCost");
+        }
+        if (!Number.isSafeInteger(laborCostCents) || laborCostCents < 0) {
+          return failure("INVALID_LABOR_COST", "Labor cost must be a non-negative amount in cents.", "laborCost");
+        }
+
+        const totalCents = materialCostCents + laborCostCents;
+        if (!Number.isSafeInteger(totalCents)) {
+          return failure("COST_OUT_OF_RANGE", "The combined cost exceeds the supported range.", null);
+        }
+
+        return { ok: true, totalCents: totalCents };
+      }
+
+      function calculateScheduleImpact(inputs) {
+        if (!inputs || typeof inputs !== "object") {
+          return failure("INVALID_INPUT", "Provide requested delay and available float in calendar days.", null);
+        }
+
+        const requestedDelayDays = inputs.requestedDelayDays;
+        const availableFloatDays = inputs.availableFloatDays;
+
+        if (!Number.isSafeInteger(requestedDelayDays) || requestedDelayDays < 0) {
+          return failure("INVALID_REQUESTED_DELAY", "Requested delay must be a non-negative whole number of calendar days.", "requestedDelayDays");
+        }
+        if (!Number.isSafeInteger(availableFloatDays) || availableFloatDays < 0) {
+          return failure("INVALID_AVAILABLE_FLOAT", "Available float must be a non-negative whole number of calendar days.", "availableFloatDays");
+        }
+
+        return {
+          ok: true,
+          netDelayDays: Math.max(0, requestedDelayDays - availableFloatDays)
+        };
+      }
+
+      window.calculateCost = calculateCost;
+      window.calculateScheduleImpact = calculateScheduleImpact;
+
+      function parseUsdCents(rawValue) {
+        const value = rawValue.trim();
+        if (value === "") {
+          return failure("REQUIRED", "Enter a material or labor cost in USD.", null);
+        }
+
+        const match = /^(\d+)(?:\.(\d{1,2}))?$/.exec(value);
+        if (!match) {
+          return failure("INVALID_MONEY_FORMAT", "Enter a non-negative USD amount with no more than two decimal places.", null);
+        }
+
+        const wholeDollars = Number(match[1]);
+        if (!Number.isSafeInteger(wholeDollars) || wholeDollars > Math.floor(maximumSafeCents / 100)) {
+          return failure("COST_OUT_OF_RANGE", "Enter a USD amount within the supported range.", null);
+        }
+
+        const fractionalCents = Number((match[2] || "").padEnd(2, "0"));
+        const cents = wholeDollars * 100 + fractionalCents;
+        if (!Number.isSafeInteger(cents)) {
+          return failure("COST_OUT_OF_RANGE", "Enter a USD amount within the supported range.", null);
+        }
+
+        return { ok: true, value: cents };
+      }
+
+      function parseCalendarDays(rawValue, label) {
+        const value = rawValue.trim();
+        if (value === "") {
+          return failure("REQUIRED", "Enter " + label + " in calendar days.", null);
+        }
+        if (!/^\d+$/.test(value)) {
+          return failure("INVALID_CALENDAR_DAYS", label + " must be a non-negative whole number of calendar days.", null);
+        }
+
+        const days = Number(value);
+        if (!Number.isSafeInteger(days)) {
+          return failure("CALENDAR_DAYS_OUT_OF_RANGE", label + " is outside the supported range.", null);
+        }
+
+        return { ok: true, value: days };
+      }
+
+      function formatUsd(cents) {
+        const wholeDollars = Math.floor(cents / 100);
+        const fractionalCents = String(cents % 100).padStart(2, "0");
+        return "$" + wholeDollars.toLocaleString("en-US") + "." + fractionalCents + " USD";
+      }
+
+      function formatCalendarDays(days) {
+        return days + (days === 1 ? " calendar day" : " calendar days");
+      }
+
+      const form = document.getElementById("calculator-form");
+      const results = document.getElementById("results");
+      const emptyState = document.getElementById("empty-state");
+      const formError = document.getElementById("form-error");
+      const fieldIds = ["material-cost", "labor-cost", "requested-delay", "available-float"];
+
+      function setFieldError(inputId, message) {
+        const input = document.getElementById(inputId);
+        const error = document.getElementById(inputId + "-error");
+        if (message) {
+          input.setAttribute("aria-invalid", "true");
+          error.textContent = message;
+          error.hidden = false;
+        } else {
+          input.removeAttribute("aria-invalid");
+          error.textContent = "";
+          error.hidden = true;
+        }
+      }
+
+      function showFormError(message) {
+        formError.textContent = message;
+        formError.hidden = false;
+        results.hidden = true;
+        emptyState.hidden = true;
+      }
+
+      function showEmptyState() {
+        formError.hidden = true;
+        results.hidden = true;
+        emptyState.hidden = false;
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        formError.hidden = true;
+        fieldIds.forEach(function (inputId) {
+          setFieldError(inputId, "");
+        });
+
+        const material = parseUsdCents(document.getElementById("material-cost").value);
+        const labor = parseUsdCents(document.getElementById("labor-cost").value);
+        const delay = parseCalendarDays(document.getElementById("requested-delay").value, "Requested delay");
+        const float = parseCalendarDays(document.getElementById("available-float").value, "Available float");
+        const parsed = [
+          ["material-cost", material],
+          ["labor-cost", labor],
+          ["requested-delay", delay],
+          ["available-float", float]
+        ];
+        let hasErrors = false;
+
+        parsed.forEach(function (entry) {
+          if (!entry[1].ok) {
+            setFieldError(entry[0], entry[1].error.message);
+            hasErrors = true;
+          }
+        });
+
+        if (hasErrors) {
+          showFormError("Please correct the highlighted fields. No estimate is shown until all values are valid.");
+          return;
+        }
+
+        const cost = calculateCost({
+          materialCostCents: material.value,
+          laborCostCents: labor.value
+        });
+        if (!cost.ok) {
+          showFormError(cost.error.message);
+          return;
+        }
+
+        const schedule = calculateScheduleImpact({
+          requestedDelayDays: delay.value,
+          availableFloatDays: float.value
+        });
+        if (!schedule.ok) {
+          showFormError(schedule.error.message);
+          return;
+        }
+
+        document.getElementById("total-cost").textContent = formatUsd(cost.totalCents);
+        document.getElementById("net-delay").textContent = formatCalendarDays(schedule.netDelayDays);
+        formError.hidden = true;
+        emptyState.hidden = true;
+        results.hidden = false;
+      });
+
+      form.addEventListener("input", function (event) {
+        const input = event.target;
+        if (input instanceof HTMLInputElement && fieldIds.indexOf(input.id) !== -1) {
+          setFieldError(input.id, "");
+          showEmptyState();
+        }
+      });
+
+      form.addEventListener("reset", function () {
+        fieldIds.forEach(function (inputId) {
+          setFieldError(inputId, "");
+        });
+        showEmptyState();
+      });
+    </script>
   </body>
 </html>

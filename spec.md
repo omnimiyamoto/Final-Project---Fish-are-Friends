@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Help a contractor explain to an owner how a proposed construction change affects the project budget and planned finish date. Show where the extra dollars come from and how much of the requested delay affects the finish date after accounting for available float—the schedule time available to absorb a delay.
+Help a contractor explain to an owner how a proposed construction change affects direct material and labor costs and net schedule delay. Available float is schedule time available to absorb a delay. V1 reports net delay after float; it does not calculate a revised finish date.
 
 The app is a web app: use plain HTML, CSS, and JavaScript in the root `index.html`. It must open directly in a browser and be publishable through GitHub Pages without a build step.
 
@@ -30,6 +30,11 @@ The app is a web app: use plain HTML, CSS, and JavaScript in the root `index.htm
 | User 2, 2026-11-30 | Integration contract: Agree on input keys and formats, function names, result and error shapes, and how cost/schedule functions are exercised before integration. | Pending team decision. | No shared JavaScript interface or pre-integration test method is documented. |
 | User 2, 2026-11-30 | Validation V1-V3: For every case, record inputs, synthetic source, independent arithmetic/calendar answer, and verification method. | Pending team decision. | No V1-V3 cases or calculation validation fixtures are present in the repository. |
 | User 2, 2026-11-30 | Design Review audit: Compare numbered team logs with this table and record each real suggestion, decision, and reason without inferring consensus. | Pending team check. | User 1's Purpose decision is reflected in the table, its reason is still pending, User 2 decisions remain pending, and no User 3 design suggestion is recorded in the reviewed log. |
+| User 2, 2026-11-30 | Minimal V1: Implement the direct-cost and net-delay calculator with a shared single-page interface. | User 2 confirmed team approval to implement and integrate all sections. V1 direct cost is material plus labor; net delay is `max(0, requested delay - available float)`. Use calendar-day inputs, user-entered float, and report net duration only. | User 2 selected minimal V1 and both formulas, and confirmed team coordination. These decisions resolve the V1 calculation and schedule-output questions; broader product decisions remain open. |
+| User 2, 2026-11-30 | V1 inputs, interface, and errors: Define the shared input keys, integer-cent handling, function names, result/error shapes, blank state, and invalid-data behavior. | V1 implementation uses required blank-by-default inputs; USD amounts are parsed to integer cents; delay and float are non-negative whole calendar days. Calculation functions return structured success/error values and are callable independently before UI integration. | These are implementation choices needed for the authorized V1. Inputs are labeled, errors are shown, and stale results are cleared on edits. |
+| User 2, 2026-11-30 | V1 validation: Fill V1-V3 with synthetic inputs, independently calculated expected results, and browser/function verification. | V1-V3 are defined below with hand-checkable expected values and browser verification. | Fixtures are synthetic and expected values are independently calculated from the approved V1 formulas. |
+
+Earlier Pending entries record the review state before this V1 approval. The decisions above resolve technical items only for minimal V1; owner approval workflow, broader team review, and any future features remain pending.
 
 ## Build Stages and Integration Plan
 
@@ -38,20 +43,20 @@ The app is a web app: use plain HTML, CSS, and JavaScript in the root `index.htm
 - Keep the app in the root `index.html`, using plain HTML, CSS, and JavaScript; it should open directly and publish through GitHub Pages without a build step.
 - Merge the mockup before app implementation.
 - User 3 owns page structure and integration; User 1 owns cost calculations and rendering; User 2 owns schedule calculations and rendering.
-- The four-stage breakdown, edit regions, and acceptance checks below are proposals based on those constraints. They are **pending team approval**, not an agreed plan.
+- User 2 confirmed that the team approved implementing and integrating all sections for minimal V1. The stage owners follow the existing feature assignments.
 
 ### Proposed four stages
 
 | Stage | Owner | Browser acceptance check | Status |
 |---|---|---|---|
-| Mockup and page shell | User 3 | Open the root page directly in a browser. Confirm the approved mockup renders, labels and initial/empty states are visible, the narrow-phone layout is usable, and there are no runtime errors. Exact elements and visual criteria await mockup approval. | Proposed; pending team approval. |
-| Cost calculation | User 1 | Exercise the cost function with the approved synthetic V1 fixture before connecting it to the UI; then confirm the browser-rendered amount and validation state match the independent expected answer and agreed cent format. V1 values and contract are pending. | Proposed; pending team approval. |
-| Schedule calculation | User 2 | Exercise the schedule function with the approved synthetic V2 fixture before connecting it to the UI; then confirm the rendered delay/date result and validation state match the independently calculated result. Units, date behavior, and V2 values are pending. | Proposed; pending team approval. |
-| Integration and release check | User 3, with User 1 and User 2 verifying their features | Open the integrated page directly and, when published, through GitHub Pages. Run V1-V3 in the browser at desktop and narrow-phone widths; confirm labels, outputs, errors, and empty states, and check for runtime errors. Exact cases and release criteria are pending. | Proposed; pending team approval. |
+| Mockup and page shell | User 3 | Open the root page directly in a browser. Confirm the V1 page renders, labels and initial/empty states are visible, the narrow-phone layout is usable, and there are no runtime errors. | Approved for minimal V1; browser check run for this implementation. |
+| Cost calculation | User 1 | Exercise `calculateCost` with V1 before connecting it to the UI; confirm the browser-rendered amount and validation state match the independent expected answer in integer cents and USD. | Approved for minimal V1; browser check run for this implementation. |
+| Schedule calculation | User 2 | Exercise `calculateScheduleImpact` with V2 before connecting it to the UI; confirm the rendered net delay matches the independently calculated calendar-day result. | Approved for minimal V1; browser check run for this implementation. |
+| Integration and release check | User 3, with User 1 and User 2 verifying their features | Open the integrated page directly in a browser. Run V1-V3 at desktop and narrow-phone widths; confirm labels, outputs, errors, empty states, and no horizontal overflow or runtime errors. | Approved for minimal V1; direct-browser checks run. GitHub Pages publication remains unverified. |
 
 ### Proposed index.html edit regions
 
-The following boundaries are suggested to reduce conflicts in the shared file; teammates must confirm them before editing:
+The following boundaries reduce conflicts in the shared file and were used for this coordinated V1:
 
 - **User 3:** document shell, shared styles, page structure, accessibility, and integration/event wiring.
 - **User 1:** cost calculation function and cost-specific result rendering.
@@ -60,46 +65,46 @@ The following boundaries are suggested to reduce conflicts in the shared file; t
 
 ### Proposed JavaScript contract
 
-All entries in this table are **pending team agreement**. Candidate names and formats are suggestions, not implementation decisions.
+The following V1 contract is implemented. Function and result names are implementation choices; the team may revise them during review.
 
 | Item | Candidate for team discussion | Status |
 |---|---|---|
-| Input keys | `materialCostCents`, `laborCostCents`, `requestedDelayDays`, `availableFloatDays`, and `plannedFinishDate` only if a baseline date is approved. | Pending. |
-| Money and date formats | Store money as integer cents and display USD with two decimal places. If dates are needed, accept an ISO `YYYY-MM-DD` date and agree on the display format and calendar-day rules. | Pending. |
-| Function names | `calculateCost(inputs)` and `calculateScheduleImpact(inputs)`. Keep calculation functions independent of DOM rendering so they can be exercised before integration. | Pending. |
-| Result and error shapes | Return a structured success result or a structured error with a stable code and user-facing message; agree on exact keys and whether multiple field errors are supported. | Pending. |
-| Error and empty states | Agree how blank, malformed, non-finite, negative, and out-of-range values behave; define the initial empty state and ensure stale results are not presented as current. | Pending. |
-| Pre-integration exercise | Call each calculation function independently in a browser with synthetic fixtures; compare its result to a separately prepared hand calculation/calendar count before connecting it to the page. Agree on exact invocation and evidence to retain in `02_validation/`. | Pending. |
+| Input keys | `materialCostCents`, `laborCostCents`, `requestedDelayDays`, and `availableFloatDays`; all are required for calculation. | Implemented. |
+| Money and date formats | Parse USD text with up to two decimal places into integer cents; display USD with two decimal places. V1 has no date input or date calculation. | Implemented. |
+| Function names | `calculateCost(inputs)` and `calculateScheduleImpact(inputs)`, independent of DOM rendering and exposed for browser-console testing. | Implemented. |
+| Result and error shapes | Success: `{ ok: true, totalCents }` or `{ ok: true, netDelayDays }`. Error: `{ ok: false, error: { code, message, field } }`. | Implemented. |
+| Error and empty states | Blank inputs are required; reject malformed money, more than two decimal places, negative values, fractional days, and values beyond safe integer representation. Show field errors, clear stale results on edits, and start with an empty state. | Implemented. |
+| Pre-integration exercise | Call each pure function independently with synthetic fixtures, compare against the hand calculations below, then verify the same values through the form. | Browser function and form checks passed. |
 
 ### Validation case register
 
-No app validation cases are approved yet. V1-V3 below are proposed categories only; each case needs concrete inputs, a synthetic source, an independently derived expected answer, and a repeatable verification method before it can be used as acceptance evidence.
+V1-V3 use synthetic data. Expected results are independent hand calculations from the V1 formulas, and the functions and form were exercised in a browser.
 
 | Case | Proposed coverage | Inputs | Synthetic source | Independent expected arithmetic or calendar count | Verification method |
 |---|---|---|---|---|---|
-| V1 | Cost calculation, including a normal and a boundary/zero case. | Pending cost fields, valid ranges, and values. | Pending; create and label a synthetic fixture in `02_validation/`. | Pending approved cost formula and independent hand calculation in cents. | Pending; proposed browser invocation of the pure function followed by UI comparison. |
-| V2 | Schedule calculation with delay relative to available float; include date/count behavior only if approved. | Pending delay, float, units, and any baseline date. | Pending; create and label synthetic schedule data in `02_validation/`. | Pending approved schedule rule and independent calendar count or net-duration calculation. | Pending; proposed independent hand count, browser function invocation, and UI comparison. |
-| V3 | Integrated boundary, invalid-input, and empty/result states across the approved features. | Pending approved boundary and invalid values. | Pending; use synthetic values only. | Pending independently derived expected values, errors, and calendar counts if date behavior is in scope. | Pending; proposed direct-browser end-to-end check at desktop and narrow-phone widths. |
+| V1 | Direct cost and zero-cost boundary. | Material USD `125.50`, labor USD `74.25`; boundary case uses USD `0.00` for both. | Synthetic fixture authored in this spec. | `12550 + 7425 = 19975` cents, displayed as `$199.75 USD`; zero plus zero displays `$0.00 USD`. | Call `calculateCost`, then enter the same values in the browser form and compare the result. Passed. |
+| V2 | Requested delay below, equal to, and above available float. | Requested/float calendar days: `3/5`, `5/5`, and `8/5`. | Synthetic schedule fixture authored in this spec. | `max(0, 3 - 5) = 0`, `max(0, 5 - 5) = 0`, and `max(0, 8 - 5) = 3` calendar days. | Call `calculateScheduleImpact`, then submit `8` requested calendar days and `5` available float calendar days in the browser form. Passed. |
+| V3 | Invalid inputs, initial empty state, and stale-result clearing. | Blank cost; USD `1.001`; negative cost; negative, fractional, and blank schedule values. | Synthetic invalid values authored in this spec. | Each invalid submission returns a structured error, displays field/form guidance, and shows no estimate. Editing after a valid result hides the stale result. | Browser form checks for invalid USD precision, negative function input, empty state, and clearing after input. Passed. |
 
 ### Missing items and design submission checklist
 
-The following checklist is not complete until the team has resolved the pending items and supplied evidence:
+The minimal V1 checklist records completed items and remaining release work:
 
-- [ ] Approve the four stages, owners, and browser acceptance check for each stage.
-- [ ] Approve the `index.html` edit regions and shared-boundary coordination with User 3.
-- [ ] Agree on input keys, controls, units, defaults, limits, and invalid-input behavior.
-- [ ] Agree on integer-cent handling, USD display/rounding, date format, and calendar rules.
-- [ ] Agree on calculation function names, input/output shapes, and structured error states.
-- [ ] Agree on how each function is independently exercised before UI integration.
-- [ ] Complete V1-V3 with concrete inputs, labeled synthetic sources, independent expected arithmetic/calendar counts, edge/property checks, and repeatable verification methods.
-- [ ] Approve exact output labels, chart/timeline requirements or exclusions, empty states, and phone layout.
-- [ ] Record first-release Out of Scope decisions.
-- [ ] Verify every actual team suggestion and decision in Design Review, with the real reviewer, decision, and reason; keep unresolved items explicitly pending.
-- [ ] Run and record the browser acceptance checks; direct-browser and GitHub Pages behavior remain unverified until tested.
+- [x] Confirm stage owners, browser checks, and team coordination for minimal V1.
+- [x] Document the `index.html` edit regions and shared integration boundary.
+- [x] Define required input keys, controls, units, blank defaults, valid formats, and invalid-input behavior.
+- [x] Define integer-cent handling, USD display, and calendar-day rules; V1 does not perform date arithmetic.
+- [x] Define calculation function names, result shapes, and error states.
+- [x] Exercise pure calculation functions before checking the form integration.
+- [x] Complete V1-V3 with synthetic inputs, independent expected results, and browser verification.
+- [x] Specify direct-cost/net-delay labels, empty/error states, and narrow-phone layout; charts, timelines, and revised finish dates are not part of V1.
+- [x] Record minimal V1 exclusions: taxes, markup, dates, charts/timelines, accounts, saved estimates, integrations, full critical-path analysis, automatic approval, and contract generation.
+- [ ] Record any additional team review of implementation choices; User 1's Design Review rationale is still not supplied.
+- [x] Run and record direct-browser acceptance checks. GitHub Pages publication remains unverified.
 
 ## Setup scope
 
-This stage establishes the team workflow and repository structure. The root `index.html` stays a minimal placeholder while the team writes and reviews the spec. App implementation begins with the mockup in Step 4.
+The initial setup stage is complete. Team approval was confirmed for a minimal V1 that combines the mockup and calculator in the root `index.html`. The page uses plain HTML, CSS, and JavaScript and opens directly in a browser.
 
 ## Ownership and placement
 
@@ -121,15 +126,15 @@ Merge the mockup before app implementation. For later work, sync with `main` and
 1. Confirm all required root files, numbered folders and READMEs, three prompt logs, and the `chats/` README and member files exist.
 2. Confirm `prompts.md` links to all three prompt logs and all three named chat archives.
 3. Confirm `AGENTS.md` maps each User 1/2/3 identity to its matching prompt log and Team Member 1/2/3 chat archive, and explains export handling.
-4. Confirm `index.html` remains a minimal setup placeholder and this spec defines a plain HTML/CSS/JavaScript web app in the root file.
+4. Confirm `index.html` is a single-file plain HTML/CSS/JavaScript V1 app and its visible inputs and results match the approved V1 scope.
 5. Confirm the active prompt log contains the submitted prompt verbatim, changes, checks run, unverified checks, and outcome.
 6. Confirm each chat archive is clearly marked as awaiting real exports; do not fabricate conversation transcripts.
 
-Record which setup cases were run and their outcomes in the active teammate log. App behavior checks remain unverified until the Step 4 implementation exists.
+Record which repository cases and V1-V3 app checks were run and their outcomes in the active teammate log. GitHub Pages publication remains unverified until deployed.
 
 ## Historical calculator concept
 
-The following concept was discussed before the setup-stage scope was written. It is background for the later mockup, not implementation authorization; the setup scope above remains active.
+The following concept was discussed before the setup-stage scope was written. It is historical background; the approved V1 implementation decisions above now define the active behavior.
 
 ### Problem
 

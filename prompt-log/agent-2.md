@@ -167,3 +167,14 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Checks run:** Setup validation cases 1-6 and the design-plan check passed after this entry was added.
 - **Unverified:** App behavior and browser acceptance remain unverified; commit and push will be confirmed by this request's Git results.
 - **Worked:** Yes; the validated documentation changes were committed and pushed.
+
+### Implementing minimal V1
+
+- **Teammate:** User 2
+- **Name:** User 2 (requested display identity)
+- **Prompt (verbatim):** you can add in all the app code that was necessary
+- **Implementation decisions supplied:** Minimal V1; direct cost is material plus labor; net delay is the requested delay minus available float, floored at zero; use calendar days, user-entered float, and net-duration output; User 2 confirmed team approval to implement and integrate all sections; remaining formulas may be made as needed.
+- **Changed:** Replaced the placeholder with a responsive single-page calculator, pure cost and schedule functions, validation/error states, and results. Updated spec.md, README.md, and AGENTS.md to reflect V1 scope and decisions.
+- **Checks run:** Setup validation cases 1-6 passed. Browser tests covered V1 normal and zero costs; V2 delay below/equal/above float; V3 invalid and blank inputs, stale-result clearing, and error states. Direct file open, narrow-phone width with no horizontal overflow, and zero runtime errors were confirmed.
+- **Unverified:** GitHub Pages deployment; any later team revisions to implementation details.
+- **Worked:** Minimal V1 implementation and browser/repository checks passed.
