@@ -301,6 +301,15 @@ commit and push then Design a print-ready owner summary with the change name, ba
 ```
 
 - **Changed:** Recorded the request. No owner-summary design or spec changes have been made; implementation is paused pending team approval and a spec update.
-- **Checks run:** None yet for this request.
-- **Unverified:** Push status, design proposal, print layout, and print-preview behavior remain unverified.
-- **Worked:** Pending authorized push and team review/approval of the proposed behavior and spec changes.
+- **Changed (update):** Committed this request as `4c72e3b` and pushed `user1-cost-calculator` to `origin`, setting upstream tracking. Prepared a Stage 2/owner-summary behavior proposal for team review; did not edit `spec.md` or app code.
+- **Checks run:** `git status --short --branch` and `git log --oneline origin/main..HEAD` were read; `git push -u origin user1-cost-calculator` succeeded.
+- **Unverified:** Print layout, browser rendering, print-preview behavior, and team approval of the proposed behavior/spec updates.
+- **Worked:** Push succeeded. Design/spec work is awaiting team approval; no coding has started.
+
+## Entry 17 - Team approval and spec update
+
+- **Team decision:** User 1 confirmed the team approved the proposal as written.
+- **Changed:** Updated `spec.md` with the approved print-ready owner-summary behavior and inputs, baseline/revised cost and finish formulas, date-only arithmetic, float assumption, print behavior, Stage 5 owner/check table, function boundaries for coordination, and synthetic V4-V6 browser/print validation cases. No app code was changed.
+- **Checks run:** Read the existing Purpose, Design Review, build-stage, and V1-V3 validation sections before editing; reviewed the resulting Stage 5 section and validation cases with workspace reads.
+- **Unverified:** The Stage 5 behavior has not been implemented; browser results, date-function execution, and US Letter print-preview checks have not been run.
+- **Worked:** Yes; the approved design was written into the spec before coding, as requested.
