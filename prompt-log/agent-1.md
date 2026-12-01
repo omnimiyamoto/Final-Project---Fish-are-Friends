@@ -330,3 +330,30 @@ Verify V1 and print preview at [LIVE URL]. Record actual results, list my verifi
 - **Checks run:** None yet for this request.
 - **Unverified:** Owner-summary code, live URL and print-preview results, V1 rerun, commit/PR/review inventory, contribution report, and demo evidence remain unverified. Option B implementation remains conditional on separate team approval.
 - **Worked:** Pending implementation and validation.
+
+## Entry 19
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):** `log commits on main branch as well as my indidvidual section`
+- **Changed:** Recorded the request. Commit-history comparison and contribution-report placement are pending.
+- **Checks run:** None yet for this request.
+- **Unverified:** User 1 commits on `main`, feature-branch commits, PR/review status, and final report placement remain unverified.
+- **Worked:** Pending history verification.
+
+## Entry 19 - History and contribution update
+
+- **Changed:** Added [00_planning/user-1-contribution.md](../00_planning/user-1-contribution.md) with GitHub-verified User 1 commits on `main` and `user1-cost-calculator`, PR #1 status, review status, prompt/archive link status, and demo arithmetic.
+- **Checks run:** GitHub commit queries verified four User 1 commits on `main` and nine User 1 commits on the remote feature branch. PR #1 is open and unmerged; the review and review-thread queries returned none. Read `prompts.md` and `chats/team-member-1.md`; both links are present and the archive remains empty with its notice. Hand arithmetic: `120050 + 79950 = 200000` cents.
+- **Unverified:** The local commit `78707c2` was not on the remote branch when queried; no live URL was provided. Owner summary, print preview, and browser validation are unverified. Option B is pending and User 3 has not coordinated.
+- **Worked:** Contribution history and demo arithmetic are documented. Code implementation is blocked on shared-page coordination; live validation is blocked on the missing URL and browser access was denied.
+
+## Entry 20
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):** `just take a note in a new md called note.md that has a list of things we need to discuss. then commit and push`
+- **Changed:** Created root `note.md` with the open coordination, Option B, live URL, browser/print check, schedule interface, and acceptance-review items.
+- **Checks run:** None yet for this request.
+- **Unverified:** Commit and push are pending explicit terminal-command authorization.
+- **Worked:** Note created; awaiting authorized commit and push.
