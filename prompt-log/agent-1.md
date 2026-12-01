@@ -267,3 +267,25 @@ commit thenCompare V1 and V3 to my hand calculations, then verify the chart uses
 - **Checks run:** `git diff --check` passed; status showed branch `user1-cost-calculator`; post-commit status showed only `index.html` modified.
 - **Unverified:** Executable cost/chart and schedule checks remain unverified.
 - **Worked:** Validation review and report commit succeeded; remaining CSS cleanup is pending explicit commit authorization.
+
+## Entry 16
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+Compare V1 and V3 to my hand calculations, then verify the chart uses the same results. Test zero baseline, zero cost, $0.10 + $0.20, blank input, and invalid precision. Check that revised minus baseline equals the increase in cents and that $1 more in materials adds $1 to both increase and revised budget. Save source, inputs, hand calculation, expected and observed values, status, and reproduction steps in 02_validation/cost.md. Review User 2’s schedule work using V2 or V3 and record actual feedback.
+```
+
+- **Changed:** Recorded the request. No validation or implementation changes have been made yet.
+- **Checks run:** None yet for this request.
+- **Unverified:** Runtime V1/V3 comparisons, chart consistency, required properties, and User 2 schedule review remain unverified.
+- **Worked:** Pending validation execution and commit.
+
+## Entry 16 - Validation update
+
+- **Changed:** Updated `02_validation/cost.md` with Python-independent integer-cent observations and source checks for the cost/chart functions. Node.js execution was attempted but unavailable because `node` is not installed.
+- **Checks run:** Python 3 integer-cent arithmetic passed: V1 zero 0/0 cents, V1 $125.50 + $74.25 19975 cents, $0.10 + $0.20 30 cents, revised-minus-baseline 19975 cents, and $1 more in materials added 100 cents to both increase and revised. V2/V3 schedule arithmetic passed: 0, 0, and 3 calendar days. Source checks found all cost/chart function and output identifiers.
+- **Unverified:** Browser rendering and executed chart behavior remain unverified; direct Node.js execution is unavailable.
+- **Worked:** Hand-arithmetic and source consistency checks passed; runtime chart and form behavior remain pending.
