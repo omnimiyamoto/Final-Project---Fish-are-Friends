@@ -230,3 +230,18 @@ commit then After the mockup merges, implement only Build Stage 2 in my agreed r
 - **Checks run:** `git diff --cached --check` passed before commit. Post-commit `git status --short --branch` showed branch `user1-cost-calculator` with no uncommitted files; `git show --stat --oneline -1` reported `index.html` and `prompt-log/agent-1.md`.
 - **Unverified:** Browser/function fixture checks, JavaScript syntax parsing, direct-browser rendering, and GitHub Pages publication remain unverified.
 - **Worked:** Yes; the implementation and log update were committed cleanly.
+
+## Entry 14
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+commit thenCompare V1 and V3 to my hand calculations, then verify the chart uses the same results. Test zero baseline, zero cost, $0.10 + $0.20, blank input, and invalid precision. Check that revised minus baseline equals the increase in cents and that $1 more in materials adds $1 to both increase and revised budget. Save source, inputs, hand calculation, expected and observed values, status, and reproduction steps in 02_validation/cost.md. Review User 2’s schedule work using V2 or V3 and record actual feedback.
+```
+
+- **Changed:** Recorded the request. No validation or implementation changes have been made yet.
+- **Checks run:** None yet for this request.
+- **Unverified:** V1/V3 hand calculations, chart observations, fixtures, validation document, and User 2 schedule review remain unverified.
+- **Worked:** Pending validation and review.
