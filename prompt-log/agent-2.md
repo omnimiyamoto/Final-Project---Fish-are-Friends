@@ -218,3 +218,61 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Checks run:** Repository validation cases 1-6 passed after this log update; `git diff --check` passed.
 - **Unverified:** GitHub Pages deployment.
 - **Worked:** No app/spec changes were pending; this validated prompt-log update was committed and pushed.
+
+
+### Catching up on the current project
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** well catch yourself up, I am user 2
+- **Changed:** Reviewed the current V1 spec, app, README, prompt index, User 2 prompt log, and User 2 chat archive. Confirmed the app implements direct cost as materials plus labor and net delay as requested calendar days minus user-entered float, floored at zero. No app files changed.
+- **Checks run:** Read the current project files and reviewed the setup validation requirements; setup cases are being checked after this log update.
+- **Unverified:** Git synchronization (no Git commands run; explicit authorization is required); GitHub Pages publication; runtime browser behavior in this session.
+- **Worked:** Catch-up completed; current app and spec status are summarized to User 2.
+
+
+### Explaining prompt and chat archive locations
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** do you understand where to upload all the prompts and the chat logs, are you familiar with eveyrthing that was going on with the copilot chats as well? Bascially do you know everything
+- **Changed:** Read the chat archive README and all three member archive files. Confirmed prompts belong in the matching append-only `prompt-log/agent-#.md`, actual exported chat conversations belong in matching `chats/team-member-#.md`, and `prompts.md` is the index. All three chat files still contain empty-destination notices; no chat exports were supplied or added.
+- **Checks run:** Setup cases 1-6 are being checked after this log update.
+- **Unverified:** The contents of prior Copilot conversations that have not been exported into the repository or provided in this conversation.
+- **Worked:** Locations and limits of the available history were clarified to User 2.
+
+
+### Prioritizing prompt-log accuracy
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** okay well the big things are that the prompt logs are all kept in the right places and that they are recorded.
+- **Changed:** Recorded User 2's priority that each teammate's requests stay in the matching prompt log and are documented there. No app or archive files changed.
+- **Checks run:** Setup cases 1-6 are being checked after this log update.
+- **Unverified:** Whether future requests from other teammates will be supplied in this workspace; their entries must be added to their own matching logs when known.
+- **Worked:** User 2's recordkeeping priority is noted.
+
+
+### Checking whether the design submission is in the spec
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):**
+  ```text
+  is this in? Review the four build stages. Give each stage an owner and a browser acceptance check. Document where each person edits index.html. Agree with the team on input keys, cent and date formats, function names, result shapes, error states, and how to exercise calculation functions before integration. Check that V1–V3 list inputs, synthetic sources, independent expected arithmetic or calendar counts, and verification methods. Check that actual team suggestions and decisions are in Design Review. Record the approved plan and list missing items. Show me the design submission checklist.
+  ```
+- **Changed:** Checked the current spec against each requested item. No spec or app changes made.
+- **Checks run:** Read the Design Review, build stage table, index.html edit boundaries, JavaScript contract, V1-V3 register, and design submission checklist.
+- **Unverified:** Whether all teammates have reviewed or agreed to the implementation choices; the spec still leaves User 1's Design Review rationale and broader product decisions open.
+- **Worked:** The requested plan and checklist are present in spec.md; remaining gaps are reported to User 2.
+
+
+### Committing and pushing the User 2 log updates
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** commit and push to github
+- **Changed:** Prepared the outstanding User 2 prompt-log entries for commit and push. Pulled `origin/main` first as required; it was already up to date. The only changed file is `prompt-log/agent-2.md`.
+- **Checks run:** Setup validation cases 1-6 and `git diff --check` are being run before committing.
+- **Unverified:** GitHub Pages publication; no application code changed.
+- **Worked:** The log update is ready for commit and push under User 2's authorization.
