@@ -245,3 +245,18 @@ commit thenCompare V1 and V3 to my hand calculations, then verify the chart uses
 - **Checks run:** None yet for this request.
 - **Unverified:** V1/V3 hand calculations, chart observations, fixtures, validation document, and User 2 schedule review remain unverified.
 - **Worked:** Pending validation and review.
+
+## Entry 15
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+commit thenCompare V1 and V3 to my hand calculations, then verify the chart uses the same results. Test zero baseline, zero cost, $0.10 + $0.20, blank input, and invalid precision. Check that revised minus baseline equals the increase in cents and that $1 more in materials adds $1 to both increase and revised budget. Save source, inputs, hand calculation, expected and observed values, status, and reproduction steps in 02_validation/cost.md. Review User 2’s schedule work using V2 or V3 and record actual feedback.
+```
+
+- **Changed:** Added `02_validation/cost.md` with the source, reproduction steps, hand calculations, expected values, observed/runtime status, required integer-cent properties, chart consistency method, and User 2 schedule review. Reviewed `calculateScheduleImpact` statically for V2 cases.
+- **Checks run:** Read-only source/spec/function inspection; static `git diff --check` has not yet been run after creating the validation file.
+- **Unverified:** Browser, Node.js, direct chart rendering, and observed runtime values remain unverified because executable validation was denied. GitHub Pages publication remains unverified.
+- **Worked:** The validation record and schedule feedback are saved, but runtime verification is not complete.
