@@ -1,6 +1,6 @@
 # User 1 Contribution Record
 
-GitHub history verified on 2026-12-01 for `jbronin` in `omnimiyamoto/Final-Project---Fish-are-Friends`.
+GitHub history verified on 2026-12-01 for `jbronin` in `omnimiyamoto/Final-Project---Fish-are-Friends`, at remote branch head `2550b67`.
 
 ## Commits on `main`
 
@@ -13,7 +13,7 @@ GitHub history verified on 2026-12-01 for `jbronin` in `omnimiyamoto/Final-Proje
 
 ## User 1 feature-branch contributions
 
-These eleven commits are present on the remotely verified `user1-cost-calculator` branch, which is the head of PR #1:
+These eleven substantive feature, validation, and specification commits are present on the remotely verified `user1-cost-calculator` branch:
 
 | Commit | Contribution |
 |---|---|
@@ -29,12 +29,13 @@ These eleven commits are present on the remotely verified `user1-cost-calculator
 | [`78707c2`](https://github.com/omnimiyamoto/Final-Project---Fish-are-Friends/commit/78707c25a0f4233d2ca6e20eea566dea4519dffa) | Log owner summary implementation request |
 | [`58df5e8`](https://github.com/omnimiyamoto/Final-Project---Fish-are-Friends/commit/58df5e864e741cac897b57a50017fbc72684b1c4) | Record owner summary discussion items |
 
+Two later bookkeeping commits are also on the remote branch: [`4b97b6c`](https://github.com/omnimiyamoto/Final-Project---Fish-are-Friends/commit/4b97b6c2db3ca6cbbc8a0551292e53a38f6ae5c4) updated this contribution record, and [`2550b67`](https://github.com/omnimiyamoto/Final-Project---Fish-are-Friends/commit/2550b6741773b27f9e8c5d8e4ab5046340e302d4) logged its publication.
+
 ## Pull request and reviews
 
 - [PR #1 — User1 cost calculator](https://github.com/omnimiyamoto/Final-Project---Fish-are-Friends/pull/1) is open and unmerged.
-- GitHub reports the PR head at `58df5e8` with 11 commits.
+- At the verified snapshot, GitHub reports the PR head at `2550b67` with 13 commits.
 - The GitHub review query returned no submitted reviews and no review threads at the time checked.
-- Commits `78707c2` and `58df5e8` were pushed after the initial history query and are now included in the remote inventory.
 
 ## Team prompt and chat archive
 
