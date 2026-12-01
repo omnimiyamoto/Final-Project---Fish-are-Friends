@@ -289,3 +289,18 @@ Compare V1 and V3 to my hand calculations, then verify the chart uses the same r
 - **Checks run:** Python 3 integer-cent arithmetic passed: V1 zero 0/0 cents, V1 $125.50 + $74.25 19975 cents, $0.10 + $0.20 30 cents, revised-minus-baseline 19975 cents, and $1 more in materials added 100 cents to both increase and revised. V2/V3 schedule arithmetic passed: 0, 0, and 3 calendar days. Source checks found all cost/chart function and output identifiers.
 - **Unverified:** Browser rendering and executed chart behavior remain unverified; direct Node.js execution is unavailable.
 - **Worked:** Hand-arithmetic and source consistency checks passed; runtime chart and form behavior remain pending.
+
+## Entry 17
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+commit and push then Design a print-ready owner summary with the change name, baseline, revised costs and finish, material/labor visual, timeline, and float assumption. Describe the behavior, spec updates, and print-preview checks. Wait for the team to approve and update spec.md before coding.
+```
+
+- **Changed:** Recorded the request. No owner-summary design or spec changes have been made; implementation is paused pending team approval and a spec update.
+- **Checks run:** None yet for this request.
+- **Unverified:** Push status, design proposal, print layout, and print-preview behavior remain unverified.
+- **Worked:** Pending authorized push and team review/approval of the proposed behavior and spec changes.
