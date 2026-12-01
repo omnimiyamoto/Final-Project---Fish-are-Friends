@@ -149,3 +149,62 @@ After I give you the team’s decisions, update that section and the Design Revi
 - **Checks run:** All six setup validation cases in `spec.md` passed.
 - **Unverified:** No other spec sections were reviewed or changed; app behavior is not implemented.
 - **Worked:** Yes; the Purpose and Design Review update passed setup validation.
+
+## Entry 10
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+I am User 1. You are Agent 1. Read AGENTS.md. Append my exact prompts, changes, actual checks, and outcomes to prompt-log/agent-1.md starting now. Keep my named chats/ archive for my actual export. Ask before executing terminal commands. My work is cost calculation, cost visuals, owner summary, and cost validation. Use my own feature branch.
+```
+
+- **Changed:** Identified as User 1/Agent 1 and read [AGENTS.md](../AGENTS.md). Located the User 1 prompt log and named chat archive, and began append-only recording with this entry. No project files or branch state were changed.
+- **Checks run:** Read `AGENTS.md`, `spec.md`, `prompt-log/agent-1.md`, `chats/team-member-1.md`, and `prompts.md` with workspace file reads.
+- **Unverified:** Repository branch state and remote synchronization are unverified because no terminal command was run; no app implementation or app validation has been performed.
+- **Worked:** Yes; repository instructions and the existing User 1 destinations were identified, and the prompt was appended verbatim.
+
+## Entry 10 - Check update
+
+- **Changed:** The prompt-log entry was preserved as an uncommitted modification. No app files or branches were changed.
+- **Checks run:** Read-only Git status and branch checks ran: `git status --short --branch`; `git branch --show-current`. The working tree showed `main...origin/main [behind 9]` and an uncommitted modification to `prompt-log/agent-1.md`; the current branch was `main`.
+- **Unverified:** Remote contents were not pulled, and no feature branch has been created or switched yet.
+- **Worked:** Yes; the requested branch state was inspected without changing it.
+
+## Entry 11
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+I am User 1. You are Agent 1. Read AGENTS.md. Append my exact prompts, changes, actual checks, and outcomes to prompt-log/agent-1.md starting now. Keep my named chats/ archive for my actual export. Ask before executing terminal commands. My work is cost calculation, cost visuals, owner summary, and cost validation. Use my own feature branch.
+```
+
+- **Changed:** Read the synced User 1 scope and the approved V1 implementation in the root `index.html`. Pulled `main` only after explicit authorization and created/switched to the User 1 feature branch `user1-cost-calculator`. No cost, visual, summary, or validation implementation was changed in this pass.
+- **Checks run:** `git pull --ff-only origin main` completed from commit `9a44a4b` to `bf5fdc8`; `git switch -c user1-cost-calculator` created and switched to the feature branch. Workspace reads confirmed the current spec and existing cost/schedule functions and markup.
+- **Unverified:** Direct cost edge cases, cost visuals, owner-summary behavior, browser rendering, and GitHub Pages publication remain unverified. No actual chat export was available, so `chats/team-member-1.md` was left unchanged.
+- **Worked:** Yes; `main` was synchronized and `user1-cost-calculator` was established as the User 1 working branch.
+
+## Entry 11 - Check update
+
+- **Changed:** No project files were changed in this status check.
+- **Checks run:** Read-only `git status --short --branch` confirmed the active branch is `user1-cost-calculator` and only `prompt-log/agent-1.md` is modified.
+- **Unverified:** No implementation or browser checks were run; GitHub Pages publication remains unverified.
+- **Worked:** Yes; the User 1 feature branch state and current log-only modification were confirmed.
+
+## Entry 12
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+commit then After the mockup merges, implement only Build Stage 2 in my agreed region of index.html. Separate money validation, cost calculation, and rendering. Use integer cents, guard the supported ranges and derived totals, accept explicit zero, and return field errors for invalid input. Implement the materials/labor stacked bar and baseline/revised budget bars with exact amounts beside them. Keep zero and very small increases readable. Give User 3 the actual function names, inputs, and outputs. Show me how to check this stage independently before integration.
+```
+
+- **Changed:** Recorded the request. No implementation changes have been made yet.
+- **Checks run:** None beyond workspace instruction and existing mockup review before this entry.
+- **Unverified:** Stage 2 implementation and browser/function checks remain unverified.
+- **Worked:** Pending implementation and validation.
