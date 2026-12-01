@@ -260,3 +260,10 @@ commit thenCompare V1 and V3 to my hand calculations, then verify the chart uses
 - **Checks run:** Read-only source/spec/function inspection; static `git diff --check` has not yet been run after creating the validation file.
 - **Unverified:** Browser, Node.js, direct chart rendering, and observed runtime values remain unverified because executable validation was denied. GitHub Pages publication remains unverified.
 - **Worked:** The validation record and schedule feedback are saved, but runtime verification is not complete.
+
+## Entry 15 - Commit and status update
+
+- **Changed:** Committed `02_validation/cost.md` and Entry 15 as commit `fec53f0`. A two-line CSS cleanup removing forced minimum widths from cost-bar segments remains in `index.html` and must be committed separately.
+- **Checks run:** `git diff --check` passed; status showed branch `user1-cost-calculator`; post-commit status showed only `index.html` modified.
+- **Unverified:** Executable cost/chart and schedule checks remain unverified.
+- **Worked:** Validation review and report commit succeeded; remaining CSS cleanup is pending explicit commit authorization.
