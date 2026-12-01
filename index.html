@@ -244,6 +244,108 @@
         overflow-wrap: anywhere;
       }
 
+      .cost-visual {
+        grid-column: 1 / -1;
+        min-width: 0;
+        padding: 1rem;
+        border: 1px solid #d8e6f4;
+        border-radius: 0.75rem;
+        background: #ffffff;
+      }
+
+      .cost-visual h3 {
+        margin: 0 0 0.85rem;
+        font-size: 1rem;
+      }
+
+      .cost-bar {
+        display: flex;
+        width: 100%;
+        height: 1.15rem;
+        overflow: hidden;
+        border: 1px solid #a9b7c9;
+        border-radius: 999px;
+        background: #edf2f7;
+      }
+
+      .cost-bar-material,
+      .cost-bar-labor {
+        min-width: 0;
+      }
+
+      .cost-bar-material {
+        min-width: 0.25rem;
+        background: #315d91;
+      }
+
+      .cost-bar-labor {
+        min-width: 0.25rem;
+        background: #6c96c4;
+      }
+
+      .cost-breakdown {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+        margin: 0.75rem 0 0;
+      }
+
+      .cost-breakdown p {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin: 0;
+        color: #526178;
+        font-size: 0.88rem;
+      }
+
+      .budget-bars {
+        display: grid;
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+
+      .budget-row {
+        display: grid;
+        grid-template-columns: 5.5rem minmax(5rem, 1fr) max-content;
+        align-items: center;
+        gap: 0.65rem;
+        color: #526178;
+        font-size: 0.88rem;
+      }
+
+      .budget-track {
+        height: 0.85rem;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #edf2f7;
+      }
+
+      .budget-fill {
+        height: 100%;
+        min-width: 0;
+        border-radius: 999px;
+        background: #205b9b;
+      }
+
+      .budget-fill-zero {
+        width: 0;
+      }
+
+      .budget-amount {
+        min-width: 7.5rem;
+        color: #153f6c;
+        font-weight: 750;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .owner-cost-summary {
+        margin: 1rem 0 0;
+        color: #26364f;
+        line-height: 1.55;
+      }
+
       .method-note,
       .scope-note {
         margin: 1rem 0 0;
@@ -269,6 +371,20 @@
         .field-grid,
         .result-list {
           grid-template-columns: 1fr;
+        }
+
+        .cost-breakdown {
+          grid-template-columns: 1fr;
+        }
+
+        .budget-row {
+          grid-template-columns: 5.5rem minmax(4rem, 1fr);
+        }
+
+        .budget-amount {
+          grid-column: 2;
+          min-width: 0;
+          text-align: left;
         }
 
         .actions button {
@@ -377,6 +493,30 @@
               <dt>Net schedule impact</dt>
               <dd id="net-delay"></dd>
             </div>
+            <div class="cost-visual" id="cost-visual">
+              <h3>Direct cost breakdown</h3>
+              <div class="cost-bar" aria-label="Materials and labor cost breakdown">
+                <span class="cost-bar-material" id="material-bar"></span>
+                <span class="cost-bar-labor" id="labor-bar"></span>
+              </div>
+              <div class="cost-breakdown">
+                <p><span>Materials</span><strong id="material-cost-amount">$0.00 USD</strong></p>
+                <p><span>Labor</span><strong id="labor-cost-amount">$0.00 USD</strong></p>
+              </div>
+              <div class="budget-bars">
+                <div class="budget-row">
+                  <span>Baseline</span>
+                  <div class="budget-track"><div class="budget-fill budget-fill-zero" id="baseline-budget-bar"></div></div>
+                  <strong class="budget-amount" id="baseline-budget-amount">$0.00 USD</strong>
+                </div>
+                <div class="budget-row">
+                  <span>Revised</span>
+                  <div class="budget-track"><div class="budget-fill" id="revised-budget-bar"></div></div>
+                  <strong class="budget-amount" id="revised-budget-amount">$0.00 USD</strong>
+                </div>
+              </div>
+              <p class="owner-cost-summary" id="owner-cost-summary"></p>
+            </div>
           </dl>
           <p class="method-note">
             Direct cost is material cost plus labor cost. Net schedule impact is requested delay
@@ -409,6 +549,9 @@
 
         const materialCostCents = inputs.materialCostCents;
         const laborCostCents = inputs.laborCostCents;
+        const baselineBudgetCents = Object.prototype.hasOwnProperty.call(inputs, "baselineBudgetCents")
+          ? inputs.baselineBudgetCents
+          : 0;
 
         if (!Number.isSafeInteger(materialCostCents) || materialCostCents < 0) {
           return failure("INVALID_MATERIAL_COST", "Material cost must be a non-negative amount in cents.", "materialCost");
@@ -416,13 +559,27 @@
         if (!Number.isSafeInteger(laborCostCents) || laborCostCents < 0) {
           return failure("INVALID_LABOR_COST", "Labor cost must be a non-negative amount in cents.", "laborCost");
         }
+        if (!Number.isSafeInteger(baselineBudgetCents) || baselineBudgetCents < 0) {
+          return failure("INVALID_BASELINE_BUDGET", "Baseline budget must be a non-negative amount in cents.", "baselineBudget");
+        }
 
         const totalCents = materialCostCents + laborCostCents;
         if (!Number.isSafeInteger(totalCents)) {
           return failure("COST_OUT_OF_RANGE", "The combined cost exceeds the supported range.", null);
         }
+        const revisedBudgetCents = baselineBudgetCents + totalCents;
+        if (!Number.isSafeInteger(revisedBudgetCents)) {
+          return failure("COST_OUT_OF_RANGE", "The revised budget exceeds the supported range.", null);
+        }
 
-        return { ok: true, totalCents: totalCents };
+        return {
+          ok: true,
+          totalCents: totalCents,
+          materialCostCents: materialCostCents,
+          laborCostCents: laborCostCents,
+          baselineBudgetCents: baselineBudgetCents,
+          revisedBudgetCents: revisedBudgetCents
+        };
       }
 
       function calculateScheduleImpact(inputs) {
@@ -501,6 +658,75 @@
         return days + (days === 1 ? " calendar day" : " calendar days");
       }
 
+      function validateCostInputs(materialRawValue, laborRawValue) {
+        const material = parseUsdCents(materialRawValue);
+        const labor = parseUsdCents(laborRawValue);
+        if (!material.ok || !labor.ok) {
+          return {
+            ok: false,
+            material: material,
+            labor: labor,
+            errors: {
+              materialCost: material.ok ? null : material.error.message,
+              laborCost: labor.ok ? null : labor.error.message
+            }
+          };
+        }
+        return {
+          ok: true,
+          material: material,
+          labor: labor,
+          materialCostCents: material.value,
+          laborCostCents: labor.value
+        };
+      }
+
+      function renderCostVisual(cost) {
+        const materialCostCents = cost.materialCostCents;
+        const laborCostCents = cost.laborCostCents;
+        const totalCents = cost.totalCents;
+        const baselineBudgetCents = cost.baselineBudgetCents;
+        const revisedBudgetCents = cost.revisedBudgetCents;
+
+        document.getElementById("material-cost-amount").textContent = formatUsd(materialCostCents);
+        document.getElementById("labor-cost-amount").textContent = formatUsd(laborCostCents);
+        document.getElementById("baseline-budget-amount").textContent = formatUsd(baselineBudgetCents);
+        document.getElementById("revised-budget-amount").textContent = formatUsd(revisedBudgetCents);
+
+        if (totalCents === 0) {
+          document.getElementById("material-bar").style.width = "0%";
+          document.getElementById("labor-bar").style.width = "0%";
+        } else {
+          const materialPercent = materialCostCents / totalCents * 100;
+          const laborPercent = laborCostCents / totalCents * 100;
+          document.getElementById("material-bar").style.width =
+            materialCostCents === 0 ? "0%" : materialPercent + "%";
+          document.getElementById("labor-bar").style.width =
+            laborCostCents === 0 ? "0%" : laborPercent + "%";
+        }
+
+        const baselineBar = document.getElementById("baseline-budget-bar");
+        baselineBar.style.width = "0%";
+        baselineBar.classList.add("budget-fill-zero");
+
+        const revisedBar = document.getElementById("revised-budget-bar");
+        if (revisedBudgetCents === 0) {
+          revisedBar.style.width = "0%";
+          revisedBar.classList.add("budget-fill-zero");
+        } else {
+          revisedBar.style.width = "100%";
+          revisedBar.classList.remove("budget-fill-zero");
+        }
+
+        document.getElementById("owner-cost-summary").textContent =
+          "Owner summary: direct cost increase is " + formatUsd(totalCents) +
+          ", with " + formatUsd(materialCostCents) + " in materials and " +
+          formatUsd(laborCostCents) + " in labor.";
+      }
+
+      window.validateCostInputs = validateCostInputs;
+      window.renderCostVisual = renderCostVisual;
+
       const form = document.getElementById("calculator-form");
       const results = document.getElementById("results");
       const emptyState = document.getElementById("empty-state");
@@ -541,13 +767,15 @@
           setFieldError(inputId, "");
         });
 
-        const material = parseUsdCents(document.getElementById("material-cost").value);
-        const labor = parseUsdCents(document.getElementById("labor-cost").value);
+        const costInputs = validateCostInputs(
+          document.getElementById("material-cost").value,
+          document.getElementById("labor-cost").value
+        );
         const delay = parseCalendarDays(document.getElementById("requested-delay").value, "Requested delay");
         const float = parseCalendarDays(document.getElementById("available-float").value, "Available float");
         const parsed = [
-          ["material-cost", material],
-          ["labor-cost", labor],
+          ["material-cost", costInputs.material],
+          ["labor-cost", costInputs.labor],
           ["requested-delay", delay],
           ["available-float", float]
         ];
@@ -566,13 +794,15 @@
         }
 
         const cost = calculateCost({
-          materialCostCents: material.value,
-          laborCostCents: labor.value
+          materialCostCents: costInputs.materialCostCents,
+          laborCostCents: costInputs.laborCostCents,
+          baselineBudgetCents: 0
         });
         if (!cost.ok) {
           showFormError(cost.error.message);
           return;
         }
+        renderCostVisual(cost);
 
         const schedule = calculateScheduleImpact({
           requestedDelayDays: delay.value,

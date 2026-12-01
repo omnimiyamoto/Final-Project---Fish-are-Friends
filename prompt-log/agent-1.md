@@ -208,3 +208,18 @@ commit then After the mockup merges, implement only Build Stage 2 in my agreed r
 - **Checks run:** None beyond workspace instruction and existing mockup review before this entry.
 - **Unverified:** Stage 2 implementation and browser/function checks remain unverified.
 - **Worked:** Pending implementation and validation.
+
+## Entry 13
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+commit then After the mockup merges, implement only Build Stage 2 in my agreed region of index.html. Separate money validation, cost calculation, and rendering. Use integer cents, guard the supported ranges and derived totals, accept explicit zero, and return field errors for invalid input. Implement the materials/labor stacked bar and baseline/revised budget bars with exact amounts beside them. Keep zero and very small increases readable. Give User 3 the actual function names, inputs, and outputs. Show me how to check this stage independently before integration.
+```
+
+- **Changed:** Implemented Stage 2 cost validation, calculation, cost breakdown, budget bars, and owner summary in `index.html`; the approved baseline is $0.00 USD and the revised budget is the direct-cost increase. Added separate `validateCostInputs`, `calculateCost`, and `renderCostVisual` functions. No schedule or page-integration logic was changed.
+- **Checks run:** Read-only `git diff --check` passed; `git diff --stat` showed `index.html` as the only implementation file changed.
+- **Unverified:** Browser/function fixture checks, independent JavaScript syntax checks, and direct-browser rendering were not run because the user declined the Node.js validation command.
+- **Worked:** Implementation is present but not yet verified.
