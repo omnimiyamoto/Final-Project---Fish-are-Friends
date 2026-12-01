@@ -313,3 +313,20 @@ commit and push then Design a print-ready owner summary with the change name, ba
 - **Checks run:** Read the existing Purpose, Design Review, build-stage, and V1-V3 validation sections before editing; reviewed the resulting Stage 5 section and validation cases with workspace reads.
 - **Unverified:** The Stage 5 behavior has not been implemented; browser results, date-function execution, and US Letter print-preview checks have not been run.
 - **Worked:** Yes; the approved design was written into the spec before coding, as requested.
+
+## Entry 18
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+Implement only the approved owner summary. Reuse the validated results. Verify print preview for accurate values, readable labels, no clipping, and no stale summary after invalid input. Rerun cost checks and record findings. Once the team separately approves Option B, coordinate with User 3 on shared cost scales and verify equal values and small differences are displayed accurately.
+
+Verify V1 and print preview at [LIVE URL]. Record actual results, list my verified commits/PRs and reviews for the contribution report, and check the Agent 1 link and archive status in prompts.md. Prepare my demo portion showing how $1,200.50 materials and $799.50 labor add $2,000.
+```
+
+- **Changed:** Recorded the request. Implementation and verification have not yet been performed.
+- **Checks run:** None yet for this request.
+- **Unverified:** Owner-summary code, live URL and print-preview results, V1 rerun, commit/PR/review inventory, contribution report, and demo evidence remain unverified. Option B implementation remains conditional on separate team approval.
+- **Worked:** Pending implementation and validation.
