@@ -376,7 +376,7 @@
         </form>
 
         <p class="empty-state" id="empty-state" role="status">
-          Enter all four values to see the estimate. Results appear after valid inputs are submitted.
+          Enter all five values to see the estimate. Results appear after valid inputs are submitted.
         </p>
 
         <section class="results" id="results" aria-labelledby="results-heading" aria-live="polite" hidden>
@@ -392,8 +392,9 @@
             </div>
           </dl>
           <p class="method-note">
-            Direct cost is material cost plus labor cost. Net schedule impact is requested delay
-            minus available float, with a minimum result of zero calendar days.
+            Direct cost is material cost plus labor cost. Float used is the smaller of requested delay
+            and available float. Net days added equal requested delay minus float used; the revised
+            finish date is the planned finish date plus net days added.
           </p>
           <section aria-labelledby="schedule-timeline-heading">
             <h3 id="schedule-timeline-heading">Schedule timeline</h3>
@@ -432,7 +433,7 @@
 
       <p class="scope-note">
         This estimate includes direct material and labor costs only. It does not calculate taxes,
-        markup, a revised finish date, or owner approval.
+        markup, full critical-path impacts, or owner approval.
       </p>
     </main>
     <script>

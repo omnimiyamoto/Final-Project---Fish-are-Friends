@@ -388,3 +388,46 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Checks run:** Push succeeded; setup validation cases 1-6 passed before the push; `git diff --check` passed before the push.
 - **Unverified:** Pull request creation/merge, Stage 3 runtime/browser execution, app checks V1-V3, GitHub Pages publication.
 - **Worked:** Yes; the User 2 feature branch is on GitHub.
+
+### Verify Stage 3 and V1-V3 in headless Chrome
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Verify then
+- **Terminal authorization (verbatim):** Yes, run verification commands
+- **Changed:** No application code changed. Recorded the requested verification results in this log.
+- **Checks run:** Headless Chrome passed 13 checks: Stage 3 float/date arithmetic, impossible dates and invalid day counts, date-range protection, coincident markers and explanation, V1 cost/zero-cost, V3 initial empty state, successful integrated rendering, stale-result clearing, invalid submission guidance, and narrow-screen overflow. A second headless Chrome run passed six checks at each viewport (390×844 px and 1280×900 px): V2 delay below/equal/above float, distinct markers, visible timeline after submit, and no horizontal overflow. Setup validation cases 1-6 and `git diff --check` are being rerun after this log entry.
+- **Unverified:** GitHub Pages publication; real-device browser behavior beyond the tested Chrome viewports.
+- **Worked:** Yes; all executed browser checks passed.
+
+### Compare calendar checks and review User 3 integration
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Compare V2 and V3 with my independent calendar checks. Verify coincident dates, zero delay, exact float, invalid dates and fractional days, leap day, and year rollover. Verify more float never increases the finish delay. Check that timeline markers match the numeric dates. Save sources, hand counts, expected and observed values, status, and reproduction steps in 02_validation/schedule.md. Review User 3’s integration for stale or inconsistent timeline results and record actual feedback.
+- **Terminal authorization (verbatim):** Yes, run them
+- **Changed:** Added `02_validation/schedule.md` with calendar sources, independent hand counts, expected/observed results, statuses, reproduction steps, browser evidence, monotonicity results, and concrete User 3 integration feedback.
+- **Checks run:** Awaiting repository setup cases 1-6 and final report diff check after this update. Headless Chrome passed `10` focused Stage 3 assertions; six V2/responsive assertions passed at each viewport `390×844 px` and `1280×900 px`; earlier integrated browser run passed `13` assertions.
+- **Unverified:** GitHub Pages publication and real-device behavior beyond the tested Chrome viewports.
+- **Worked:** Requested schedule cases passed; integration review identified stale User 3 copy and recorded actionable feedback.
+
+### Fix stale schedule integration messages
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** fix those 3 messages
+- **Terminal authorization (verbatim):** Yes, run them
+- **Changed:** Updated the empty-state message to refer to all five required values; revised the scope note so it no longer contradicts the revised finish date; clarified float used, net days added, and the planned-to-revised date formula in the method note. Updated `02_validation/schedule.md` to mark the three review findings corrected and record the rendered copy and observed checks.
+- **Checks run:** Headless Chrome passed five assertions at each viewport `390×844 px` and `1280×900 px`: five-field empty-state copy, method calculation explanation, scope note consistency, updated copy accompanying a matching revised date result, and no horizontal overflow. `git diff --check` passed. Setup validation cases 1-6 are being rerun after this log update.
+- **Unverified:** GitHub Pages publication and real-device behavior outside the tested Chrome viewports.
+- **Worked:** Yes; all three messages were corrected and passed both viewport checks.
+
+### Commit and push integration-copy fixes and schedule report
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** okay, commit and push now
+- **Changed:** Reviewed the three User 3 integration-copy corrections and the schedule validation report. Synced with `origin/main`; it was already up to date. Preparing to commit `index.html`, `02_validation/schedule.md`, and the User 2 log on `user-2/schedule-timeline-readme`.
+- **Checks run:** `git diff --check` passed; the copy assertions passed at both tested Chrome viewports (`390×844 px` and `1280×900 px`); setup cases 1-6 are being rerun after this log update.
+- **Unverified:** Commit and push outcomes.
+- **Worked:** Changes are reviewed and ready for the requested commit and push.
