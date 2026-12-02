@@ -596,6 +596,7 @@
 
         .timeline-panel {
           grid-column: auto;
+        }
 
         .cost-breakdown {
           grid-template-columns: 1fr;
@@ -841,48 +842,46 @@
 
         <section class="results" id="results" aria-labelledby="results-heading" aria-live="polite" hidden>
           <h2 id="results-heading">Estimate results</h2>
-          <dl class="result-list">
-            <div class="result-item">
-              <dt>Direct cost increase</dt>
-              <dd id="total-cost"></dd>
-            </div>
-            <div class="result-item">
-              <dt>Net schedule impact</dt>
-              <dd id="net-delay"></dd>
-            </div>
-            <div class="cost-visual" id="cost-visual">
-              <h3>Direct cost breakdown</h3>
-              <div class="cost-bar" aria-label="Materials and labor cost breakdown">
-                <span class="cost-bar-material" id="material-bar"></span>
-                <span class="cost-bar-labor" id="labor-bar"></span>
-              </div>
-              <div class="cost-breakdown">
-                <p><span>Materials</span><strong id="material-cost-amount">$0.00 USD</strong></p>
-                <p><span>Labor</span><strong id="labor-cost-amount">$0.00 USD</strong></p>
-              </div>
-              <div class="budget-bars">
-                <div class="budget-row">
-                  <span>Baseline</span>
-                  <div class="budget-track"><div class="budget-fill budget-fill-zero" id="baseline-budget-bar"></div></div>
-                  <strong class="budget-amount" id="baseline-budget-amount">$0.00 USD</strong>
-                </div>
-                <div class="budget-row">
-                  <span>Revised</span>
-                  <div class="budget-track"><div class="budget-fill" id="revised-budget-bar"></div></div>
-                  <strong class="budget-amount" id="revised-budget-amount">$0.00 USD</strong>
-                </div>
-              </div>
-              <p class="owner-cost-summary" id="owner-cost-summary"></p>
-            </div>
-          </dl>
-          <p class="method-note">
-            Direct cost is material cost plus labor cost. Float used is the smaller of requested delay
-            and available float. Net days added equal requested delay minus float used; the revised
-            finish date is the planned finish date plus net days added.
-          </p>
-          <section aria-labelledby="schedule-timeline-heading">
-            <h3 id="schedule-timeline-heading">Schedule timeline</h3>
+          <section id="cost-results" aria-labelledby="cost-results-heading" hidden>
+            <h3 id="cost-results-heading">Cost impact</h3>
             <dl class="result-list">
+              <div class="result-item">
+                <dt>Direct cost increase</dt>
+                <dd id="total-cost"></dd>
+              </div>
+              <div class="cost-visual" id="cost-visual">
+                <h3>Direct cost breakdown</h3>
+                <div class="cost-bar" aria-label="Materials and labor cost breakdown">
+                  <span class="cost-bar-material" id="material-bar"></span>
+                  <span class="cost-bar-labor" id="labor-bar"></span>
+                </div>
+                <div class="cost-breakdown">
+                  <p><span>Materials</span><strong id="material-cost-amount">$0.00 USD</strong></p>
+                  <p><span>Labor</span><strong id="labor-cost-amount">$0.00 USD</strong></p>
+                </div>
+                <div class="budget-bars">
+                  <div class="budget-row">
+                    <span>Baseline</span>
+                    <div class="budget-track"><div class="budget-fill budget-fill-zero" id="baseline-budget-bar"></div></div>
+                    <strong class="budget-amount" id="baseline-budget-amount">$0.00 USD</strong>
+                  </div>
+                  <div class="budget-row">
+                    <span>Revised</span>
+                    <div class="budget-track"><div class="budget-fill" id="revised-budget-bar"></div></div>
+                    <strong class="budget-amount" id="revised-budget-amount">$0.00 USD</strong>
+                  </div>
+                </div>
+                <p class="owner-cost-summary" id="owner-cost-summary"></p>
+              </div>
+            </dl>
+          </section>
+          <section id="schedule-results" aria-labelledby="schedule-results-heading" hidden>
+            <h3 id="schedule-results-heading">Schedule impact</h3>
+            <dl class="result-list">
+              <div class="result-item">
+                <dt>Net schedule impact</dt>
+                <dd id="net-delay"></dd>
+              </div>
               <div class="result-item">
                 <dt>Requested delay</dt>
                 <dd id="requested-delay-result"></dd>
@@ -896,21 +895,29 @@
                 <dd id="net-days-added-result"></dd>
               </div>
             </dl>
-            <p id="coincident-date-note" class="empty-state" role="status" hidden>
-              Planned and revised finish dates coincide; both markers are shown at the same position.
+            <p class="method-note">
+              Float used is the smaller of requested delay and available float. Net days added equal
+              requested delay minus float used; the revised finish date is the planned finish date
+              plus net days added.
             </p>
-            <div id="schedule-timeline" role="img" aria-label="Timeline comparing planned and revised finish dates" hidden>
-              <div style="position:relative; height:4.5rem; margin:1rem 0 0; border-bottom:2px solid #9aabc0;">
-                <span id="planned-date-marker" style="position:absolute; bottom:-0.4rem; left:0; width:0.75rem; height:1.1rem; border-left:3px solid #205b9b;"></span>
-                <span id="revised-date-marker" style="position:absolute; bottom:-0.4rem; left:100%; width:0.75rem; height:1.1rem; border-left:3px solid #b54708;"></span>
-                <span id="planned-date-label" style="position:absolute; top:0; left:0; color:#205b9b; font-weight:700;"></span>
-                <span id="revised-date-label" style="position:absolute; top:2rem; right:0; color:#b54708; font-weight:700; text-align:right;"></span>
+            <section aria-labelledby="schedule-timeline-heading">
+              <h3 id="schedule-timeline-heading">Schedule timeline</h3>
+              <p id="coincident-date-note" class="empty-state" role="status" hidden>
+                Planned and revised finish dates coincide; both markers are shown at the same position.
+              </p>
+              <div id="schedule-timeline" role="img" aria-label="Timeline comparing planned and revised finish dates" hidden>
+                <div style="position:relative; height:4.5rem; margin:1rem 0 0; border-bottom:2px solid #9aabc0;">
+                  <span id="planned-date-marker" style="position:absolute; bottom:-0.4rem; left:0; width:0.75rem; height:1.1rem; border-left:3px solid #205b9b;"></span>
+                  <span id="revised-date-marker" style="position:absolute; bottom:-0.4rem; left:100%; width:0.75rem; height:1.1rem; border-left:3px solid #b54708;"></span>
+                  <span id="planned-date-label" style="position:absolute; top:0; left:0; color:#205b9b; font-weight:700;"></span>
+                  <span id="revised-date-label" style="position:absolute; top:2rem; right:0; color:#b54708; font-weight:700; text-align:right;"></span>
+                </div>
+                <div style="display:flex; justify-content:space-between; gap:1rem; margin-top:0.5rem; color:#526178; font-size:0.88rem;">
+                  <span>Planned finish: <time id="planned-finish-label"></time></span>
+                  <span>Revised finish: <time id="revised-finish-label"></time></span>
+                </div>
               </div>
-              <div style="display:flex; justify-content:space-between; gap:1rem; margin-top:0.5rem; color:#526178; font-size:0.88rem;">
-                <span>Planned finish: <time id="planned-finish-label"></time></span>
-                <span>Revised finish: <time id="revised-finish-label"></time></span>
-              </div>
-            </div>
+            </section>
           </section>
         </section>
       </section>
@@ -1179,9 +1186,13 @@
 
       const form = document.getElementById("calculator-form");
       const results = document.getElementById("results");
+      const costResults = document.getElementById("cost-results");
+      const scheduleResults = document.getElementById("schedule-results");
       const emptyState = document.getElementById("empty-state");
       const formError = document.getElementById("form-error");
       const fieldIds = ["material-cost", "labor-cost", "planned-finish-date", "requested-delay", "available-float"];
+      const costFieldIds = ["material-cost", "labor-cost"];
+      const scheduleFieldIds = ["planned-finish-date", "requested-delay", "available-float"];
 
       function setFieldError(inputId, message) {
         const input = document.getElementById(inputId);
@@ -1200,19 +1211,27 @@
       function showFormError(message) {
         formError.textContent = message;
         formError.hidden = false;
-        results.hidden = true;
-        emptyState.hidden = true;
+        syncResultsVisibility();
       }
 
       function showEmptyState() {
+        costResults.hidden = true;
+        scheduleResults.hidden = true;
         formError.hidden = true;
-        results.hidden = true;
-        emptyState.hidden = false;
+        formError.textContent = "";
+        syncResultsVisibility();
+      }
+
+      function syncResultsVisibility() {
+        const hasResults = !costResults.hidden || !scheduleResults.hidden;
+        results.hidden = !hasResults;
+        emptyState.hidden = hasResults || !formError.hidden;
       }
 
       form.addEventListener("submit", function (event) {
         event.preventDefault();
         formError.hidden = true;
+        formError.textContent = "";
         fieldIds.forEach(function (inputId) {
           setFieldError(inputId, "");
         });
@@ -1231,57 +1250,75 @@
           ["requested-delay", delay],
           ["available-float", float]
         ];
-        let hasErrors = false;
+        let hasFieldErrors = false;
 
         parsed.forEach(function (entry) {
           if (!entry[1].ok) {
             setFieldError(entry[0], entry[1].error.message);
-            hasErrors = true;
+            hasFieldErrors = true;
           }
         });
 
-        if (hasErrors) {
-          showFormError("Please correct the highlighted fields. No estimate is shown until all values are valid.");
-          return;
+        costResults.hidden = true;
+        scheduleResults.hidden = true;
+        const errorMessages = [];
+        if (hasFieldErrors) {
+          errorMessages.push("Please correct the highlighted fields.");
         }
 
-        const cost = calculateCost({
-          materialCostCents: costInputs.materialCostCents,
-          laborCostCents: costInputs.laborCostCents,
-          baselineBudgetCents: 0
-        });
-        if (!cost.ok) {
-          showFormError(cost.error.message);
-          return;
-        }
-        renderCostVisual(cost);
-
-        const schedule = calculateScheduleImpact({
-          plannedFinishDate: plannedDate.value,
-          requestedDelayDays: delay.value,
-          availableFloatDays: float.value
-        });
-        if (!schedule.ok) {
-          showFormError(schedule.error.message);
-          return;
+        if (costInputs.ok) {
+          const cost = calculateCost({
+            materialCostCents: costInputs.materialCostCents,
+            laborCostCents: costInputs.laborCostCents,
+            baselineBudgetCents: 0
+          });
+          if (cost.ok) {
+            renderCostVisual(cost);
+            document.getElementById("total-cost").textContent = formatUsd(cost.totalCents);
+            costResults.hidden = false;
+          } else {
+            errorMessages.push(cost.error.message);
+          }
         }
 
-        document.getElementById("total-cost").textContent = formatUsd(cost.totalCents);
-        document.getElementById("net-delay").textContent = formatCalendarDays(schedule.netDelayDays);
-        document.getElementById("requested-delay-result").textContent = formatCalendarDays(schedule.requestedDelayDays);
-        document.getElementById("float-used-result").textContent = formatCalendarDays(schedule.floatUsedDays);
-        document.getElementById("net-days-added-result").textContent = formatCalendarDays(schedule.netDelayDays);
-        renderScheduleTimeline(schedule);
-        formError.hidden = true;
-        emptyState.hidden = true;
-        results.hidden = false;
+        if (plannedDate.ok && delay.ok && float.ok) {
+          const schedule = calculateScheduleImpact({
+            plannedFinishDate: plannedDate.value,
+            requestedDelayDays: delay.value,
+            availableFloatDays: float.value
+          });
+          if (schedule.ok) {
+            document.getElementById("net-delay").textContent = formatCalendarDays(schedule.netDelayDays);
+            document.getElementById("requested-delay-result").textContent = formatCalendarDays(schedule.requestedDelayDays);
+            document.getElementById("float-used-result").textContent = formatCalendarDays(schedule.floatUsedDays);
+            document.getElementById("net-days-added-result").textContent = formatCalendarDays(schedule.netDelayDays);
+            renderScheduleTimeline(schedule);
+            scheduleResults.hidden = false;
+          } else {
+            errorMessages.push(schedule.error.message);
+          }
+        }
+
+        if (errorMessages.length > 0) {
+          showFormError(errorMessages.join(" "));
+        } else {
+          syncResultsVisibility();
+        }
       });
 
       form.addEventListener("input", function (event) {
         const input = event.target;
         if (input instanceof HTMLInputElement && fieldIds.indexOf(input.id) !== -1) {
           setFieldError(input.id, "");
-          showEmptyState();
+          formError.hidden = true;
+          formError.textContent = "";
+          if (costFieldIds.indexOf(input.id) !== -1) {
+            costResults.hidden = true;
+          }
+          if (scheduleFieldIds.indexOf(input.id) !== -1) {
+            scheduleResults.hidden = true;
+          }
+          syncResultsVisibility();
         }
       });
 
