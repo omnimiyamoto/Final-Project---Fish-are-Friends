@@ -388,3 +388,26 @@ Verify V1 and print preview at [LIVE URL]. Record actual results, list my verifi
 - **Checks run:** `git diff --check` and `git diff --cached --check` passed; `git push` succeeded from `2550b67` to `6054ed9`.
 - **Unverified:** Owner-summary app implementation, live URL verification, and print-preview checks remain pending.
 - **Worked:** Yes; the requested commit and push succeeded.
+
+## Entry 22
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+pull
+```
+
+```text
+pull the final project fish are friends
+```
+
+```text
+finish and merge my sections with the project
+```
+
+- **Changed:** Pulled the repository, located `Final-Project---Fish-are-Friends`, and merged the `user1-cost-calculator` section into `main` as merge commit `5c21371`. The attempted merge of a teammate branch was aborted to keep this integration limited to User 1's section.
+- **Checks run:** Repository status and branch checks passed; the merge conflict in the responsive `index.html` CSS was resolved by retaining both mobile rule sets; `git diff --check` and conflict-marker checks passed before committing the merge.
+- **Unverified:** Node.js syntax execution was unavailable because `node` is not installed; browser rendering and print-preview checks remain unverified.
+- **Worked:** User 1's section is integrated into the local `main` branch. Final commit and push of this prompt-log entry are pending.
