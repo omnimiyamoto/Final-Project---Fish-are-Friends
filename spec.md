@@ -102,6 +102,29 @@ The minimal V1 checklist records completed items and remaining release work:
 - [ ] Record any additional team review of implementation choices; User 1's Design Review rationale is still not supplied.
 - [x] Run and record direct-browser acceptance checks. GitHub Pages publication remains unverified.
 
+## Stage 3 schedule date and timeline extension
+
+Stage 3 extends User 2's schedule-owned region after the mockup, cost, and V1 schedule stages were accepted. It adds a planned finish date and compares it with the revised finish date derived from net calendar days. It does not perform critical-path analysis or use working-day calendars.
+
+- `validateCalendarDate(value)` accepts only real Gregorian dates formatted `YYYY-MM-DD`, with years 0001 through 9999.
+- `validateCalendarDays(value, label)` accepts non-negative whole calendar-day counts within JavaScript's safe integer range. Fractions, negatives, nonnumeric values, and unsafe integers are errors.
+- `addCalendarDays(date, days)` adds calendar days using date-only UTC fields and returns a date-only `YYYY-MM-DD` value; it does not parse timestamps or apply local time zones.
+- `calculateScheduleImpact({ plannedFinishDate, requestedDelayDays, availableFloatDays })` computes `floatUsedDays = min(requestedDelayDays, availableFloatDays)`, `netDelayDays = requestedDelayDays - floatUsedDays`, and `revisedFinishDate = plannedFinishDate + netDelayDays`.
+- The successful calculation returns `{ ok: true, plannedFinishDate, requestedDelayDays, availableFloatDays, floatUsedDays, netDelayDays, revisedFinishDate }`. Invalid input returns the existing structured `{ ok: false, error: { code, message, field } }` shape.
+- The timeline places planned and revised finish markers on the same two-date scale. If both dates coincide, both markers share the midpoint and an explicit note explains the overlap.
+- The rendered schedule details are labeled requested delay, float used, and net days added. Cost behavior is outside this extension.
+
+### Stage 3 independent validation
+
+| Case | Inputs | Expected result | Independent check |
+|---|---|---|---|
+| S3-1 | Planned finish `2026-01-31`; requested/available float `8/5` calendar days. | Float used `5`; net days added `3`; revised finish `2026-02-03`. | `min(8, 5) = 5`; `8 - 5 = 3`; January 31 plus three calendar days is February 3, 2026. |
+| S3-2 | Planned finish `2026-01-31`; requested/available float `3/5` calendar days. | Float used `3`; net days added `0`; revised finish equals planned finish. Timeline note appears and both markers are at 50%. | `min(3, 5) = 3`; `3 - 3 = 0`; adding zero days preserves the input date. |
+| S3-3 | Planned finish `2024-02-28`; requested/available float `1/0` calendar days. | Revised finish `2024-02-29`. | 2024 is a leap year; adding one calendar day crosses to February 29. |
+| S3-4 | Impossible date `2025-02-29`, year `0000`, fractional day `1.5`, negative day `-1`, blank date, and an addition past `9999-12-31`. | Each invalid input returns a structured error; no estimate or timeline is shown. | Calendar validation rejects non-existent dates and unsupported years; day validation rejects fractional and negative counts; date addition rejects years past the supported range. |
+
+The schedule functions can be checked independently from the browser console using the examples in [README.md](./README.md#user-2-schedule-stage). Browser layout acceptance still requires checking the integrated page at desktop and narrow-phone widths.
+
 ## Setup scope
 
 The initial setup stage is complete. Team approval was confirmed for a minimal V1 that combines the mockup and calculator in the root `index.html`. The page uses plain HTML, CSS, and JavaScript and opens directly in a browser.

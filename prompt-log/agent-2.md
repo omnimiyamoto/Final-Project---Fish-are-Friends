@@ -328,3 +328,53 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Checks run:** Setup validation cases 1-6 passed: required files/folders exist; `prompts.md` links to all six named logs/archives; AGENTS identity and export guidance is present; `index.html` has the single-file V1 markers; this User 2 log contains the prompt and required record fields; all three named chat archives contain an awaiting-export notice. Current branch confirmed as `user-2/schedule-timeline-readme`.
 - **Unverified:** App checks V1-V3 and GitHub Pages publication; no app code changed.
 - **Worked:** Yes; all repository setup cases passed.
+
+### Commit and push User 2 workflow record
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** commit and push
+- **Changed:** Reviewed the User 2 prompt-log diff, synced `user-2/schedule-timeline-readme` with `origin/main` (already up to date), and committed the log update as `a8024df` (`Record User 2 schedule workflow`). The push to `origin` was rejected by automatic approval review because the prompt log contains non-public user-provided material and the destination was not explicitly authorized for that payload. No workaround was attempted.
+- **Checks run:** `git diff --check` passed; setup validation cases 1-6 had passed immediately before this request; pull from `origin/main` succeeded and reported already up to date; commit `a8024df` succeeded.
+- **Unverified:** Push to GitHub, app checks V1-V3, GitHub Pages publication.
+- **Worked:** Commit succeeded. Push remains blocked by automatic approval review.
+
+### Build User 2 Stage 3 schedule timeline
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Sync with the accepted earlier stages. Build only Stage 3 in my region of index.html. Separate date/day validation, date-only calculation, and timeline rendering. Reject impossible dates and invalid day counts. Show requested delay, float used, and net days added. Place planned and revised markers on a common date scale, including a readable coincident-date state. Give User 3 the actual function names, inputs, and outputs. Show me how to check the stage independently.
+- **Changed:** Synced the User 2 feature branch with `origin/main` (already up to date). In `index.html`, added a planned finish date, independent date and calendar-day validators, date-only day addition, revised schedule results, and a schedule timeline with a midpoint coincident-date state. Documented the Stage 3 API, expected results, invalid-input coverage, and browser-console check in README.md and spec.md. The actual integration contract is in README.md for User 3. No cost calculation code changed. The shared scope note still says revised finish dates are not calculated and needs User 3's integration review.
+- **Checks run:** `git diff --check` passed. Static checks confirmed all Stage 3 functions, result keys, timeline state, README console instructions, and S3 validation cases are present. Pull from `origin/main` succeeded and reported already up to date.
+- **Unverified:** Stage 3 runtime/browser execution and narrow-phone visual acceptance; this environment did not expose a JavaScript runtime or shared browser tool. Setup validation cases 1-6 are being rerun after this log update. GitHub Pages publication.
+- **Worked:** Implementation and independent-check instructions are in place; runtime behavior still needs the documented browser-console and integrated-page checks.
+
+### Commit and push Stage 3 changes
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** commit and push
+- **Changed:** Reviewed Stage 3 changes in `index.html`, `README.md`, and `spec.md`, plus this User 2 log. Preparing a local commit on `user-2/schedule-timeline-readme`. A previous automatic review rejected pushing the User 2 prompt log to GitHub because that external transfer was not explicitly authorized; no push retry is planned without that specific authorization.
+- **Checks run:** `git status --short --branch` confirmed the User 2 feature branch and four changed files; `git diff --check` passed. Setup cases 1-6 and static Stage 3 checks passed in the prior request.
+- **Unverified:** Local commit result, push to GitHub, Stage 3 browser execution, app checks V1-V3, GitHub Pages publication.
+- **Worked:** Changes are reviewed and ready for local commit; external push remains blocked pending explicit authorization for the prompt-log transfer.
+
+### Stage 3 local commit outcome
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** commit and push
+- **Changed:** Committed the reviewed Stage 3 implementation, README/spec documentation, and User 2 log as `737deb6` (`Add User 2 Stage 3 schedule timeline`). No push retry was made because the prior automatic review rejected transferring the prompt log to GitHub `origin` without explicit authorization for that payload.
+- **Checks run:** Setup validation cases 1-6 passed; `git diff --check` passed; commit `737deb6` succeeded.
+- **Unverified:** Push to GitHub, Stage 3 runtime/browser execution, app checks V1-V3, GitHub Pages publication.
+- **Worked:** Local commit succeeded; push remains blocked pending explicit authorization for the prompt-log transfer.
+
+### Authorize push to GitHub origin
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Yes I authorize the push, its just like all the other pushes, it gets pushed to github
+- **Changed:** Recorded User 2's explicit authorization to push the feature branch, including `prompt-log/agent-2.md`, to the repository's GitHub `origin`.
+- **Checks run:** Awaiting setup validation cases 1-6 after this log update; the preceding Stage 3 commit was `cb94195` and the working tree was clean.
+- **Unverified:** Push outcome.
+- **Worked:** Push authorization is explicit; proceeding with repository checks and push.
