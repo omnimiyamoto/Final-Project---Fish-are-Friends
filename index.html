@@ -257,6 +257,225 @@
         font-size: 0.82rem;
       }
 
+      .mockup-card {
+        margin-bottom: 1.25rem;
+      }
+
+      .mockup-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .mockup-heading h2 {
+        margin-bottom: 0.35rem;
+      }
+
+      .mockup-badge {
+        flex: 0 0 auto;
+        padding: 0.35rem 0.6rem;
+        border: 1px solid #e8c982;
+        border-radius: 999px;
+        background: #fff8e8;
+        color: #704b0b;
+        font-size: 0.75rem;
+        font-weight: 750;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .mockup-description,
+      .mockup-footnote,
+      .chart-note {
+        color: #526178;
+        font-size: 0.88rem;
+        line-height: 1.5;
+      }
+
+      .mockup-description {
+        margin-bottom: 1.25rem;
+      }
+
+      .mockup-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .mockup-panel {
+        min-width: 0;
+        padding: 1rem;
+        border: 1px solid #dce4ef;
+        border-radius: 0.85rem;
+        background: #fbfcfe;
+      }
+
+      .mockup-panel h3 {
+        margin: 0 0 0.85rem;
+        color: #26364f;
+        font-size: 1rem;
+      }
+
+      .mockup-values {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin: 0;
+      }
+
+      .mockup-value {
+        min-width: 0;
+        padding: 0.75rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.65rem;
+        background: #ffffff;
+      }
+
+      .mockup-value dt {
+        margin-bottom: 0.35rem;
+        color: #526178;
+        font-size: 0.78rem;
+        line-height: 1.4;
+      }
+
+      .mockup-value dd {
+        margin: 0;
+        color: #153f6c;
+        font-size: 1.05rem;
+        font-weight: 750;
+        overflow-wrap: anywhere;
+      }
+
+      .mockup-outputs .mockup-value {
+        background: #f2f8ff;
+        border-color: #c8dbee;
+      }
+
+      .mockup-chart {
+        margin: 0;
+      }
+
+      .mockup-chart figcaption {
+        margin-bottom: 0.3rem;
+        color: #26364f;
+        font-weight: 750;
+      }
+
+      .chart-note {
+        margin: 0 0 0.8rem;
+        font-size: 0.8rem;
+      }
+
+      .bar-list {
+        display: grid;
+        gap: 0.8rem;
+      }
+
+      .bar-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.35rem 0.75rem;
+        align-items: center;
+        color: #31435c;
+        font-size: 0.82rem;
+      }
+
+      .bar-row strong {
+        color: #17243a;
+        font-size: 0.82rem;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .bar-track {
+        grid-column: 1 / -1;
+        height: 0.7rem;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #e7edf5;
+      }
+
+      .bar-fill {
+        height: 100%;
+        border-radius: inherit;
+      }
+
+      .material-fill {
+        width: 83.3%;
+        background: #3576b9;
+      }
+
+      .labor-fill {
+        width: 50%;
+        background: #58a68a;
+      }
+
+      .budget-before-fill {
+        width: 83.3%;
+        background: #8797ad;
+      }
+
+      .budget-change-fill {
+        width: 6.7%;
+        background: #e3a73c;
+      }
+
+      .budget-after-fill {
+        width: 90%;
+        background: #3576b9;
+      }
+
+      .timeline-panel {
+        grid-column: 1 / -1;
+      }
+
+      .timeline-track {
+        display: flex;
+        min-height: 2.8rem;
+        overflow: hidden;
+        border: 1px solid #c8d3e2;
+        border-radius: 0.65rem;
+        background: #ffffff;
+      }
+
+      .timeline-float,
+      .timeline-net {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        padding: 0.45rem;
+        color: #17243a;
+        font-size: 0.78rem;
+        font-weight: 750;
+        text-align: center;
+      }
+
+      .timeline-float {
+        width: 62.5%;
+        background: #dcefe8;
+      }
+
+      .timeline-net {
+        width: 37.5%;
+        background: #f9e7c4;
+      }
+
+      .timeline-labels {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-top: 0.45rem;
+        color: #526178;
+        font-size: 0.78rem;
+      }
+
+      .mockup-footnote {
+        margin: 1rem 0 0;
+        font-size: 0.8rem;
+      }
+
       [hidden] {
         display: none !important;
       }
@@ -271,8 +490,26 @@
           grid-template-columns: 1fr;
         }
 
+        .mockup-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .timeline-panel {
+          grid-column: auto;
+        }
+
         .actions button {
           flex: 1 1 9rem;
+        }
+
+        .mockup-heading {
+          flex-direction: column;
+          gap: 0.65rem;
+        }
+
+        .timeline-float,
+        .timeline-net {
+          font-size: 0.7rem;
         }
       }
     </style>
@@ -288,6 +525,116 @@
         </p>
       </header>
 
+      <!-- User 3 owns this static Stage 1 presentation. Existing User 1 and User 2 V1 calculations remain separate below. -->
+      <section class="card mockup-card" aria-labelledby="mockup-heading">
+        <div class="mockup-heading">
+          <div>
+            <h2 id="mockup-heading">Stage 1 visual mockup</h2>
+            <p class="mockup-description">
+              A static example of the inputs and results an owner could review.
+            </p>
+          </div>
+          <span class="mockup-badge">Illustrative only · no calculations</span>
+        </div>
+
+        <div class="mockup-grid">
+          <section class="mockup-panel" aria-labelledby="mockup-inputs-heading">
+            <h3 id="mockup-inputs-heading">Example inputs</h3>
+            <dl class="mockup-values">
+              <div class="mockup-value">
+                <dt>Material cost (USD)</dt>
+                <dd>$12,500.00</dd>
+              </div>
+              <div class="mockup-value">
+                <dt>Labor cost (USD)</dt>
+                <dd>$7,500.00</dd>
+              </div>
+              <div class="mockup-value">
+                <dt>Requested delay</dt>
+                <dd>8 calendar days</dd>
+              </div>
+              <div class="mockup-value">
+                <dt>Available float</dt>
+                <dd>5 calendar days</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="mockup-panel mockup-outputs" aria-labelledby="mockup-outputs-heading">
+            <h3 id="mockup-outputs-heading">Example outputs</h3>
+            <dl class="mockup-values">
+              <div class="mockup-value">
+                <dt>Direct cost increase</dt>
+                <dd>$20,000.00 USD</dd>
+              </div>
+              <div class="mockup-value">
+                <dt>Net schedule impact</dt>
+                <dd>3 calendar days</dd>
+              </div>
+            </dl>
+          </section>
+
+          <figure class="mockup-panel mockup-chart" aria-labelledby="cost-chart-caption">
+            <figcaption id="cost-chart-caption">Material and labor comparison</figcaption>
+            <p class="chart-note">Static scale: $0 to $15,000 USD.</p>
+            <div class="bar-list">
+              <div class="bar-row">
+                <span>Material cost</span>
+                <strong>$12,500.00 USD</strong>
+                <div class="bar-track" aria-hidden="true"><div class="bar-fill material-fill"></div></div>
+              </div>
+              <div class="bar-row">
+                <span>Labor cost</span>
+                <strong>$7,500.00 USD</strong>
+                <div class="bar-track" aria-hidden="true"><div class="bar-fill labor-fill"></div></div>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="mockup-panel mockup-chart" aria-labelledby="budget-chart-caption">
+            <figcaption id="budget-chart-caption">Illustrative project budget</figcaption>
+            <p class="chart-note">Static scale: $0 to $300,000 USD; values are not calculated.</p>
+            <div class="bar-list">
+              <div class="bar-row">
+                <span>Original budget</span>
+                <strong>$250,000 USD</strong>
+                <div class="bar-track" aria-hidden="true"><div class="bar-fill budget-before-fill"></div></div>
+              </div>
+              <div class="bar-row">
+                <span>Change order</span>
+                <strong>$20,000 USD</strong>
+                <div class="bar-track" aria-hidden="true"><div class="bar-fill budget-change-fill"></div></div>
+              </div>
+              <div class="bar-row">
+                <span>Example budget with change</span>
+                <strong>$270,000 USD</strong>
+                <div class="bar-track" aria-hidden="true"><div class="bar-fill budget-after-fill"></div></div>
+              </div>
+            </div>
+          </figure>
+
+          <section class="mockup-panel timeline-panel" aria-labelledby="timeline-heading">
+            <h3 id="timeline-heading">Schedule timeline example</h3>
+            <p class="chart-note">
+              Requested delay: 8 calendar days. Available float: 5 calendar days.
+            </p>
+            <div class="timeline-track" role="img" aria-label="Illustrative requested delay split into 5 calendar days of available float and 3 calendar days of net schedule impact">
+              <span class="timeline-float">5 calendar days · float</span>
+              <span class="timeline-net">3 calendar days · net impact</span>
+            </div>
+            <div class="timeline-labels">
+              <span>Planned finish baseline</span>
+              <span>Finish-date change not calculated</span>
+            </div>
+          </section>
+        </div>
+
+        <p class="mockup-footnote">
+          Static placeholder values are for visual review only and are not connected to the working calculator below.
+        </p>
+      </section>
+
+      <!-- Existing integrated V1 calculator: User 1 owns cost calculation/rendering; User 2 owns schedule calculation/rendering. -->
       <section class="card" aria-labelledby="estimate-heading">
         <h2 id="estimate-heading">Enter change details</h2>
         <form id="calculator-form" novalidate>

@@ -56,3 +56,19 @@ I am User 3. You are Agent 3. Read AGENTS.md. Append my exact prompts, changes, 
 - **Checks run:** All six setup validation cases passed after this entry was added. Browser checks for V1-V3 passed: direct cost and zero-cost, delay below/equal/above float, invalid and empty inputs, stale-result clearing, and a 390 px viewport with no horizontal overflow or runtime errors. `git diff --check` passed. `git fetch origin` confirmed `main` was current before switching to the feature branch.
 - **Unverified:** GitHub Pages publication.
 - **Worked:** Yes; the identity, feature ownership, archive handling, and feature branch are recorded, and all setup and browser checks passed.
+
+## Entry 5
+
+- **Teammate:** User 3
+- **Name (`git config user.name`):** Alakai Gonsalves
+- **Prompt (verbatim):**
+
+```text
+Build only Stage 1 from spec.md. Use a single root index.html with plain HTML, CSS, and JavaScript. Show every base input and output with realistic placeholders, including the material/labor chart, budget bars, and timeline. Keep calculations out of the mockup. Identify the ownership regions and verify layout at laptop and phone widths. Show the diff for review and merge before Users 1 and 2 build.
+```
+
+- **Clarification (verbatim):** `stage1_scope=Preserve the existing functional V1 calculator and all User 1 and User 2 code. Do not remove or replace working functionality. Identify the conflict between my Step 4A assignment and the current spec.md. Keep any proposed mockup additions separate from existing calculations and do not implement out-of-scope features until the team approves them., baseline_visuals=static_examples, spec_update=no`
+- **Changed:** Added a separate, static Stage 1 preview in `index.html` with sample inputs/outputs, material/labor bars, budget comparisons, and a schedule timeline. Labeled it illustrative and not calculated; left the existing calculator and User 1/2 JavaScript untouched. The preview identifies User 3 ownership; spec conflict is that V1 currently excludes charts/timelines and revised finish dates. No spec changes.
+- **Checks run:** All six setup validation cases passed after this entry was added. Browser checks passed at 1366x900, 390x844, and 320x740 with no horizontal overflow; the mockup has no interactive controls, and the existing V1 calculation and form still work. One initial browser assertion was case-sensitive against the uppercase CSS badge; the corrected assertion passed. `git diff --check` passed.
+- **Unverified:** Team approval and merge; GitHub Pages publication.
+- **Worked:** The static preview is separate from the working V1 calculator and responsive checks passed; awaiting diff review and team approval of the out-of-scope visuals before merge.
