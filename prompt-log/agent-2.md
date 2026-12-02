@@ -441,3 +441,34 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Checks run:** Setup validation cases 1-6 passed before commit; copy assertions passed at both tested Chrome viewports; `git diff --check` passed. Commit and push succeeded.
 - **Unverified:** Pull request merge and GitHub Pages publication.
 - **Worked:** Yes; the fixes and report are pushed to the User 2 feature branch.
+
+### Check Option B approval gate
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** After Option B is approved in spec.md, implement only its timeline changes. Use one date domain across both options and label their revised dates. Verify the earlier finish, coincident dates, and a return to single-option mode. A partial Option B must not leave stale B markers. Rerun schedule regressions and review User 3’s use of the shared schedule function.
+- **Terminal authorization (verbatim):** Yes, run the gated work
+- **Changed:** Read the relevant spec and current branch state. `spec.md` contains no Option B proposal or approval, so no app changes were made under the requested approval gate.
+- **Checks run:** Searched `spec.md` for Option B, Option A, timeline, approval, and approved statuses; confirmed Option B is absent. Confirmed current branch `user-2/schedule-timeline-readme`.
+- **Unverified:** Option B timeline behavior, schedule regressions for Option B, and User 3 integration review; work is gated on Option B approval in `spec.md`.
+- **Worked:** No implementation was started because the required approval is not present.
+
+### Acknowledge Option B approval gate
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Sure,
+- **Changed:** No files changed in response to this acknowledgment. Option B remains gated on its explicit approval and definition in `spec.md`.
+- **Checks run:** Confirmed the existing log entry records that Option B is absent from `spec.md`.
+- **Unverified:** Option B timeline implementation and regression behavior.
+- **Worked:** No code changes were made while waiting for the spec approval.
+
+### Commit and push Option B gate record
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** commit and push
+- **Changed:** Reviewed the pending Option B gate record. Synced with `origin/main`; it was already up to date. Preparing to commit and push the User 2 prompt-log record to the existing feature branch.
+- **Checks run:** `git diff --check` passed; setup validation cases 1-6 are being rerun after this log update.
+- **Unverified:** Commit and push outcomes.
+- **Worked:** Record is ready for the requested commit and push.
