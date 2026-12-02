@@ -431,3 +431,13 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Checks run:** `git diff --check` passed; the copy assertions passed at both tested Chrome viewports (`390×844 px` and `1280×900 px`); setup cases 1-6 are being rerun after this log update.
 - **Unverified:** Commit and push outcomes.
 - **Worked:** Changes are reviewed and ready for the requested commit and push.
+
+### Commit and push integration-copy fixes completed
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** okay, commit and push now
+- **Changed:** Committed the three integration-copy fixes and `02_validation/schedule.md` as `95e0939` (`Fix schedule timeline integration copy`), then pushed it to `origin/user-2/schedule-timeline-readme`.
+- **Checks run:** Setup validation cases 1-6 passed before commit; copy assertions passed at both tested Chrome viewports; `git diff --check` passed. Commit and push succeeded.
+- **Unverified:** Pull request merge and GitHub Pages publication.
+- **Worked:** Yes; the fixes and report are pushed to the User 2 feature branch.
