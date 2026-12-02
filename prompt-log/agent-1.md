@@ -149,3 +149,242 @@ After I give you the team’s decisions, update that section and the Design Revi
 - **Checks run:** All six setup validation cases in `spec.md` passed.
 - **Unverified:** No other spec sections were reviewed or changed; app behavior is not implemented.
 - **Worked:** Yes; the Purpose and Design Review update passed setup validation.
+
+## Entry 10
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+I am User 1. You are Agent 1. Read AGENTS.md. Append my exact prompts, changes, actual checks, and outcomes to prompt-log/agent-1.md starting now. Keep my named chats/ archive for my actual export. Ask before executing terminal commands. My work is cost calculation, cost visuals, owner summary, and cost validation. Use my own feature branch.
+```
+
+- **Changed:** Identified as User 1/Agent 1 and read [AGENTS.md](../AGENTS.md). Located the User 1 prompt log and named chat archive, and began append-only recording with this entry. No project files or branch state were changed.
+- **Checks run:** Read `AGENTS.md`, `spec.md`, `prompt-log/agent-1.md`, `chats/team-member-1.md`, and `prompts.md` with workspace file reads.
+- **Unverified:** Repository branch state and remote synchronization are unverified because no terminal command was run; no app implementation or app validation has been performed.
+- **Worked:** Yes; repository instructions and the existing User 1 destinations were identified, and the prompt was appended verbatim.
+
+## Entry 10 - Check update
+
+- **Changed:** The prompt-log entry was preserved as an uncommitted modification. No app files or branches were changed.
+- **Checks run:** Read-only Git status and branch checks ran: `git status --short --branch`; `git branch --show-current`. The working tree showed `main...origin/main [behind 9]` and an uncommitted modification to `prompt-log/agent-1.md`; the current branch was `main`.
+- **Unverified:** Remote contents were not pulled, and no feature branch has been created or switched yet.
+- **Worked:** Yes; the requested branch state was inspected without changing it.
+
+## Entry 11
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+I am User 1. You are Agent 1. Read AGENTS.md. Append my exact prompts, changes, actual checks, and outcomes to prompt-log/agent-1.md starting now. Keep my named chats/ archive for my actual export. Ask before executing terminal commands. My work is cost calculation, cost visuals, owner summary, and cost validation. Use my own feature branch.
+```
+
+- **Changed:** Read the synced User 1 scope and the approved V1 implementation in the root `index.html`. Pulled `main` only after explicit authorization and created/switched to the User 1 feature branch `user1-cost-calculator`. No cost, visual, summary, or validation implementation was changed in this pass.
+- **Checks run:** `git pull --ff-only origin main` completed from commit `9a44a4b` to `bf5fdc8`; `git switch -c user1-cost-calculator` created and switched to the feature branch. Workspace reads confirmed the current spec and existing cost/schedule functions and markup.
+- **Unverified:** Direct cost edge cases, cost visuals, owner-summary behavior, browser rendering, and GitHub Pages publication remain unverified. No actual chat export was available, so `chats/team-member-1.md` was left unchanged.
+- **Worked:** Yes; `main` was synchronized and `user1-cost-calculator` was established as the User 1 working branch.
+
+## Entry 11 - Check update
+
+- **Changed:** No project files were changed in this status check.
+- **Checks run:** Read-only `git status --short --branch` confirmed the active branch is `user1-cost-calculator` and only `prompt-log/agent-1.md` is modified.
+- **Unverified:** No implementation or browser checks were run; GitHub Pages publication remains unverified.
+- **Worked:** Yes; the User 1 feature branch state and current log-only modification were confirmed.
+
+## Entry 12
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+commit then After the mockup merges, implement only Build Stage 2 in my agreed region of index.html. Separate money validation, cost calculation, and rendering. Use integer cents, guard the supported ranges and derived totals, accept explicit zero, and return field errors for invalid input. Implement the materials/labor stacked bar and baseline/revised budget bars with exact amounts beside them. Keep zero and very small increases readable. Give User 3 the actual function names, inputs, and outputs. Show me how to check this stage independently before integration.
+```
+
+- **Changed:** Recorded the request. No implementation changes have been made yet.
+- **Checks run:** None beyond workspace instruction and existing mockup review before this entry.
+- **Unverified:** Stage 2 implementation and browser/function checks remain unverified.
+- **Worked:** Pending implementation and validation.
+
+## Entry 13
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+commit then After the mockup merges, implement only Build Stage 2 in my agreed region of index.html. Separate money validation, cost calculation, and rendering. Use integer cents, guard the supported ranges and derived totals, accept explicit zero, and return field errors for invalid input. Implement the materials/labor stacked bar and baseline/revised budget bars with exact amounts beside them. Keep zero and very small increases readable. Give User 3 the actual function names, inputs, and outputs. Show me how to check this stage independently before integration.
+```
+
+- **Changed:** Implemented Stage 2 cost validation, calculation, cost breakdown, budget bars, and owner summary in `index.html`; the approved baseline is $0.00 USD and the revised budget is the direct-cost increase. Added separate `validateCostInputs`, `calculateCost`, and `renderCostVisual` functions. No schedule or page-integration logic was changed.
+- **Checks run:** Read-only `git diff --check` passed; `git diff --stat` showed `index.html` as the only implementation file changed.
+- **Unverified:** Browser/function fixture checks, independent JavaScript syntax checks, and direct-browser rendering were not run because the user declined the Node.js validation command.
+- **Worked:** Implementation is present but not yet verified.
+
+## Entry 13 - Check update
+
+- **Changed:** Committed the Stage 2 implementation and its latest log entry on `user1-cost-calculator` as commit `7d9b3ae`.
+- **Checks run:** `git diff --cached --check` passed before commit. Post-commit `git status --short --branch` showed branch `user1-cost-calculator` with no uncommitted files; `git show --stat --oneline -1` reported `index.html` and `prompt-log/agent-1.md`.
+- **Unverified:** Browser/function fixture checks, JavaScript syntax parsing, direct-browser rendering, and GitHub Pages publication remain unverified.
+- **Worked:** Yes; the implementation and log update were committed cleanly.
+
+## Entry 14
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+commit thenCompare V1 and V3 to my hand calculations, then verify the chart uses the same results. Test zero baseline, zero cost, $0.10 + $0.20, blank input, and invalid precision. Check that revised minus baseline equals the increase in cents and that $1 more in materials adds $1 to both increase and revised budget. Save source, inputs, hand calculation, expected and observed values, status, and reproduction steps in 02_validation/cost.md. Review User 2’s schedule work using V2 or V3 and record actual feedback.
+```
+
+- **Changed:** Recorded the request. No validation or implementation changes have been made yet.
+- **Checks run:** None yet for this request.
+- **Unverified:** V1/V3 hand calculations, chart observations, fixtures, validation document, and User 2 schedule review remain unverified.
+- **Worked:** Pending validation and review.
+
+## Entry 15
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+commit thenCompare V1 and V3 to my hand calculations, then verify the chart uses the same results. Test zero baseline, zero cost, $0.10 + $0.20, blank input, and invalid precision. Check that revised minus baseline equals the increase in cents and that $1 more in materials adds $1 to both increase and revised budget. Save source, inputs, hand calculation, expected and observed values, status, and reproduction steps in 02_validation/cost.md. Review User 2’s schedule work using V2 or V3 and record actual feedback.
+```
+
+- **Changed:** Added `02_validation/cost.md` with the source, reproduction steps, hand calculations, expected values, observed/runtime status, required integer-cent properties, chart consistency method, and User 2 schedule review. Reviewed `calculateScheduleImpact` statically for V2 cases.
+- **Checks run:** Read-only source/spec/function inspection; static `git diff --check` has not yet been run after creating the validation file.
+- **Unverified:** Browser, Node.js, direct chart rendering, and observed runtime values remain unverified because executable validation was denied. GitHub Pages publication remains unverified.
+- **Worked:** The validation record and schedule feedback are saved, but runtime verification is not complete.
+
+## Entry 15 - Commit and status update
+
+- **Changed:** Committed `02_validation/cost.md` and Entry 15 as commit `fec53f0`. A two-line CSS cleanup removing forced minimum widths from cost-bar segments remains in `index.html` and must be committed separately.
+- **Checks run:** `git diff --check` passed; status showed branch `user1-cost-calculator`; post-commit status showed only `index.html` modified.
+- **Unverified:** Executable cost/chart and schedule checks remain unverified.
+- **Worked:** Validation review and report commit succeeded; remaining CSS cleanup is pending explicit commit authorization.
+
+## Entry 16
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+Compare V1 and V3 to my hand calculations, then verify the chart uses the same results. Test zero baseline, zero cost, $0.10 + $0.20, blank input, and invalid precision. Check that revised minus baseline equals the increase in cents and that $1 more in materials adds $1 to both increase and revised budget. Save source, inputs, hand calculation, expected and observed values, status, and reproduction steps in 02_validation/cost.md. Review User 2’s schedule work using V2 or V3 and record actual feedback.
+```
+
+- **Changed:** Recorded the request. No validation or implementation changes have been made yet.
+- **Checks run:** None yet for this request.
+- **Unverified:** Runtime V1/V3 comparisons, chart consistency, required properties, and User 2 schedule review remain unverified.
+- **Worked:** Pending validation execution and commit.
+
+## Entry 16 - Validation update
+
+- **Changed:** Updated `02_validation/cost.md` with Python-independent integer-cent observations and source checks for the cost/chart functions. Node.js execution was attempted but unavailable because `node` is not installed.
+- **Checks run:** Python 3 integer-cent arithmetic passed: V1 zero 0/0 cents, V1 $125.50 + $74.25 19975 cents, $0.10 + $0.20 30 cents, revised-minus-baseline 19975 cents, and $1 more in materials added 100 cents to both increase and revised. V2/V3 schedule arithmetic passed: 0, 0, and 3 calendar days. Source checks found all cost/chart function and output identifiers.
+- **Unverified:** Browser rendering and executed chart behavior remain unverified; direct Node.js execution is unavailable.
+- **Worked:** Hand-arithmetic and source consistency checks passed; runtime chart and form behavior remain pending.
+
+## Entry 17
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+commit and push then Design a print-ready owner summary with the change name, baseline, revised costs and finish, material/labor visual, timeline, and float assumption. Describe the behavior, spec updates, and print-preview checks. Wait for the team to approve and update spec.md before coding.
+```
+
+- **Changed:** Recorded the request. No owner-summary design or spec changes have been made; implementation is paused pending team approval and a spec update.
+- **Changed (update):** Committed this request as `4c72e3b` and pushed `user1-cost-calculator` to `origin`, setting upstream tracking. Prepared a Stage 2/owner-summary behavior proposal for team review; did not edit `spec.md` or app code.
+- **Checks run:** `git status --short --branch` and `git log --oneline origin/main..HEAD` were read; `git push -u origin user1-cost-calculator` succeeded.
+- **Unverified:** Print layout, browser rendering, print-preview behavior, and team approval of the proposed behavior/spec updates.
+- **Worked:** Push succeeded. Design/spec work is awaiting team approval; no coding has started.
+
+## Entry 17 - Team approval and spec update
+
+- **Team decision:** User 1 confirmed the team approved the proposal as written.
+- **Changed:** Updated `spec.md` with the approved print-ready owner-summary behavior and inputs, baseline/revised cost and finish formulas, date-only arithmetic, float assumption, print behavior, Stage 5 owner/check table, function boundaries for coordination, and synthetic V4-V6 browser/print validation cases. No app code was changed.
+- **Checks run:** Read the existing Purpose, Design Review, build-stage, and V1-V3 validation sections before editing; reviewed the resulting Stage 5 section and validation cases with workspace reads.
+- **Unverified:** The Stage 5 behavior has not been implemented; browser results, date-function execution, and US Letter print-preview checks have not been run.
+- **Worked:** Yes; the approved design was written into the spec before coding, as requested.
+
+## Entry 18
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+Implement only the approved owner summary. Reuse the validated results. Verify print preview for accurate values, readable labels, no clipping, and no stale summary after invalid input. Rerun cost checks and record findings. Once the team separately approves Option B, coordinate with User 3 on shared cost scales and verify equal values and small differences are displayed accurately.
+
+Verify V1 and print preview at [LIVE URL]. Record actual results, list my verified commits/PRs and reviews for the contribution report, and check the Agent 1 link and archive status in prompts.md. Prepare my demo portion showing how $1,200.50 materials and $799.50 labor add $2,000.
+```
+
+- **Changed:** Recorded the request. Implementation and verification have not yet been performed.
+- **Checks run:** None yet for this request.
+- **Unverified:** Owner-summary code, live URL and print-preview results, V1 rerun, commit/PR/review inventory, contribution report, and demo evidence remain unverified. Option B implementation remains conditional on separate team approval.
+- **Worked:** Pending implementation and validation.
+
+## Entry 19
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):** `log commits on main branch as well as my indidvidual section`
+- **Changed:** Recorded the request. Commit-history comparison and contribution-report placement are pending.
+- **Checks run:** None yet for this request.
+- **Unverified:** User 1 commits on `main`, feature-branch commits, PR/review status, and final report placement remain unverified.
+- **Worked:** Pending history verification.
+
+## Entry 19 - History and contribution update
+
+- **Changed:** Added [00_planning/user-1-contribution.md](../00_planning/user-1-contribution.md) with GitHub-verified User 1 commits on `main` and `user1-cost-calculator`, PR #1 status, review status, prompt/archive link status, and demo arithmetic.
+- **Checks run:** GitHub commit queries verified four User 1 commits on `main` and nine User 1 commits on the remote feature branch. PR #1 is open and unmerged; the review and review-thread queries returned none. Read `prompts.md` and `chats/team-member-1.md`; both links are present and the archive remains empty with its notice. Hand arithmetic: `120050 + 79950 = 200000` cents.
+- **Unverified:** The local commit `78707c2` was not on the remote branch when queried; no live URL was provided. Owner summary, print preview, and browser validation are unverified. Option B is pending and User 3 has not coordinated.
+- **Worked:** Contribution history and demo arithmetic are documented. Code implementation is blocked on shared-page coordination; live validation is blocked on the missing URL and browser access was denied.
+
+## Entry 20
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):** `just take a note in a new md called note.md that has a list of things we need to discuss. then commit and push`
+- **Changed:** Created root `note.md` with the open coordination, Option B, live URL, browser/print check, schedule interface, and acceptance-review items.
+- **Checks run:** None yet for this request.
+- **Unverified:** Commit and push are pending explicit terminal-command authorization.
+- **Worked:** Note created; awaiting authorized commit and push.
+
+## Entry 20 - Commit/push and history update
+
+- **Changed:** Committed and pushed `note.md` and this log entry as `58df5e8`. Updated `00_planning/user-1-contribution.md` to reflect the now-pushed `78707c2` and `58df5e8` commits and latest PR #1 head.
+- **Checks run:** `git diff --check` initially flagged an extra blank line in `note.md`; removed it. A rerun passed, and commit `58df5e8` pushed successfully. GitHub then verified PR #1 open/unmerged at head `58df5e8` with 11 commits; the review query returned no reviews.
+- **Unverified:** The contribution report is currently untracked and has not been committed. No code or browser/print checks were performed.
+- **Worked:** Note and prompt-log entry were committed and pushed successfully.
+
+## Entry 20 - Final outcome
+
+- **Changed:** Committed and pushed `00_planning/user-1-contribution.md` and the corrected prompt-log outcome as `4b97b6c`.
+- **Checks run:** `git diff --check` passed; `git push` succeeded from `58df5e8` to `4b97b6c`.
+- **Unverified:** Owner-summary implementation, live V1 verification, browser print preview, and Option B remain pending; no live URL was provided, and the browser page-open request was declined.
+- **Worked:** The discussion note, contribution report, and prompt-log updates are committed and pushed.
+
+## Entry 21
+
+- **Teammate:** User 1
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):** `bro just commit and push`
+- **Changed:** Corrected the contribution report to reflect the latest verified remote branch head, PR commit count, and bookkeeping commits.
+- **Checks run:** GitHub verified remote head `2550b67`; PR #1 is open with 13 commits and has no submitted reviews.
+- **Unverified:** The report correction commit and push are pending.
+- **Worked:** Pending commit and push.
+
+## Entry 21 - Outcome
+
+- **Changed:** Committed the report correction and Entry 21 as `6054ed9`, then pushed it to `origin/user1-cost-calculator`.
+- **Checks run:** `git diff --check` and `git diff --cached --check` passed; `git push` succeeded from `2550b67` to `6054ed9`.
+- **Unverified:** Owner-summary app implementation, live URL verification, and print-preview checks remain pending.
+- **Worked:** Yes; the requested commit and push succeeded.
