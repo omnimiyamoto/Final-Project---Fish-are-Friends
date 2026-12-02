@@ -783,6 +783,19 @@
             </div>
 
             <div class="field">
+              <label for="planned-finish-date">Planned finish date <span class="unit">(date)</span></label>
+              <input
+                id="planned-finish-date"
+                name="plannedFinishDate"
+                type="date"
+                required
+                aria-describedby="planned-finish-date-hint planned-finish-date-error"
+              >
+              <p class="hint" id="planned-finish-date-hint">Enter the current planned finish date. The revised date adds net calendar days.</p>
+              <p class="field-error" id="planned-finish-date-error" hidden></p>
+            </div>
+
+            <div class="field">
               <label for="requested-delay">Requested delay <span class="unit">(calendar days)</span></label>
               <input
                 id="requested-delay"
@@ -823,7 +836,7 @@
         </form>
 
         <p class="empty-state" id="empty-state" role="status">
-          Enter all four values to see the estimate. Results appear after valid inputs are submitted.
+          Enter all five values to see the estimate. Results appear after valid inputs are submitted.
         </p>
 
         <section class="results" id="results" aria-labelledby="results-heading" aria-live="polite" hidden>
@@ -863,15 +876,48 @@
             </div>
           </dl>
           <p class="method-note">
-            Direct cost is material cost plus labor cost. Net schedule impact is requested delay
-            minus available float, with a minimum result of zero calendar days.
+            Direct cost is material cost plus labor cost. Float used is the smaller of requested delay
+            and available float. Net days added equal requested delay minus float used; the revised
+            finish date is the planned finish date plus net days added.
           </p>
+          <section aria-labelledby="schedule-timeline-heading">
+            <h3 id="schedule-timeline-heading">Schedule timeline</h3>
+            <dl class="result-list">
+              <div class="result-item">
+                <dt>Requested delay</dt>
+                <dd id="requested-delay-result"></dd>
+              </div>
+              <div class="result-item">
+                <dt>Float used</dt>
+                <dd id="float-used-result"></dd>
+              </div>
+              <div class="result-item">
+                <dt>Net days added</dt>
+                <dd id="net-days-added-result"></dd>
+              </div>
+            </dl>
+            <p id="coincident-date-note" class="empty-state" role="status" hidden>
+              Planned and revised finish dates coincide; both markers are shown at the same position.
+            </p>
+            <div id="schedule-timeline" role="img" aria-label="Timeline comparing planned and revised finish dates" hidden>
+              <div style="position:relative; height:4.5rem; margin:1rem 0 0; border-bottom:2px solid #9aabc0;">
+                <span id="planned-date-marker" style="position:absolute; bottom:-0.4rem; left:0; width:0.75rem; height:1.1rem; border-left:3px solid #205b9b;"></span>
+                <span id="revised-date-marker" style="position:absolute; bottom:-0.4rem; left:100%; width:0.75rem; height:1.1rem; border-left:3px solid #b54708;"></span>
+                <span id="planned-date-label" style="position:absolute; top:0; left:0; color:#205b9b; font-weight:700;"></span>
+                <span id="revised-date-label" style="position:absolute; top:2rem; right:0; color:#b54708; font-weight:700; text-align:right;"></span>
+              </div>
+              <div style="display:flex; justify-content:space-between; gap:1rem; margin-top:0.5rem; color:#526178; font-size:0.88rem;">
+                <span>Planned finish: <time id="planned-finish-label"></time></span>
+                <span>Revised finish: <time id="revised-finish-label"></time></span>
+              </div>
+            </div>
+          </section>
         </section>
       </section>
 
       <p class="scope-note">
         This estimate includes direct material and labor costs only. It does not calculate taxes,
-        markup, a revised finish date, or owner approval.
+        markup, full critical-path impacts, or owner approval.
       </p>
     </main>
     <script>
@@ -928,27 +974,96 @@
 
       function calculateScheduleImpact(inputs) {
         if (!inputs || typeof inputs !== "object") {
-          return failure("INVALID_INPUT", "Provide requested delay and available float in calendar days.", null);
+          return failure("INVALID_INPUT", "Provide a planned finish date, requested delay, and available float.", null);
         }
 
-        const requestedDelayDays = inputs.requestedDelayDays;
-        const availableFloatDays = inputs.availableFloatDays;
-
-        if (!Number.isSafeInteger(requestedDelayDays) || requestedDelayDays < 0) {
-          return failure("INVALID_REQUESTED_DELAY", "Requested delay must be a non-negative whole number of calendar days.", "requestedDelayDays");
-        }
-        if (!Number.isSafeInteger(availableFloatDays) || availableFloatDays < 0) {
-          return failure("INVALID_AVAILABLE_FLOAT", "Available float must be a non-negative whole number of calendar days.", "availableFloatDays");
+        const plannedDate = validateCalendarDate(inputs.plannedFinishDate);
+        if (!plannedDate.ok) {
+          return failure("INVALID_PLANNED_FINISH_DATE", plannedDate.error.message, "plannedFinishDate");
         }
 
+        const requested = validateCalendarDays(inputs.requestedDelayDays, "Requested delay");
+        if (!requested.ok) {
+          return failure("INVALID_REQUESTED_DELAY", requested.error.message, "requestedDelayDays");
+        }
+
+        const availableFloat = validateCalendarDays(inputs.availableFloatDays, "Available float");
+        if (!availableFloat.ok) {
+          return failure("INVALID_AVAILABLE_FLOAT", availableFloat.error.message, "availableFloatDays");
+        }
+
+        const floatUsedDays = Math.min(requested.value, availableFloat.value);
+        const netDelayDays = requested.value - floatUsedDays;
+        const revisedDate = addCalendarDays(plannedDate.value, netDelayDays);
+        if (!revisedDate.ok) {
+          return failure("REVISED_DATE_OUT_OF_RANGE", revisedDate.error.message, null);
+        }
         return {
           ok: true,
-          netDelayDays: Math.max(0, requestedDelayDays - availableFloatDays)
+          plannedFinishDate: plannedDate.value,
+          requestedDelayDays: requested.value,
+          availableFloatDays: availableFloat.value,
+          floatUsedDays: floatUsedDays,
+          netDelayDays: netDelayDays,
+          revisedFinishDate: revisedDate.value
         };
+      }
+
+      function validateCalendarDate(value) {
+        if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+          return failure("INVALID_DATE_FORMAT", "Enter a valid date in YYYY-MM-DD format.", "plannedFinishDate");
+        }
+        const parts = value.split("-").map(Number);
+        const year = parts[0];
+        const month = parts[1];
+        const day = parts[2];
+        if (year < 1 || year > 9999) {
+          return failure("IMPOSSIBLE_DATE", "Enter a real calendar date between years 0001 and 9999.", "plannedFinishDate");
+        }
+        const date = new Date(0);
+        date.setUTCHours(0, 0, 0, 0);
+        date.setUTCFullYear(year, month - 1, day);
+        if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) {
+          return failure("IMPOSSIBLE_DATE", "Enter a real calendar date.", "plannedFinishDate");
+        }
+        return { ok: true, value: value };
+      }
+
+      function validateCalendarDays(value, label) {
+        const days = typeof value === "number" ? value : (typeof value === "string" && /^\d+$/.test(value) ? Number(value) : NaN);
+        if (!Number.isSafeInteger(days) || days < 0) {
+          return failure("INVALID_CALENDAR_DAYS", label + " must be a non-negative whole number of calendar days.", null);
+        }
+        return { ok: true, value: days };
+      }
+
+      function addCalendarDays(dateValue, days) {
+        const parsed = validateCalendarDate(dateValue);
+        if (!parsed.ok) {
+          return parsed;
+        }
+        const validatedDays = validateCalendarDays(days, "Days to add");
+        if (!validatedDays.ok) {
+          return validatedDays;
+        }
+        const parts = parsed.value.split("-").map(Number);
+        const date = new Date(0);
+        date.setUTCHours(0, 0, 0, 0);
+        date.setUTCFullYear(parts[0], parts[1] - 1, parts[2]);
+        date.setUTCDate(date.getUTCDate() + validatedDays.value);
+        const year = date.getUTCFullYear();
+        if (!Number.isFinite(date.getTime()) || year < 1 || year > 9999) {
+          return failure("DATE_OUT_OF_RANGE", "The revised finish date is outside the supported date range.", null);
+        }
+        const result = [String(year).padStart(4, "0"), String(date.getUTCMonth() + 1).padStart(2, "0"), String(date.getUTCDate()).padStart(2, "0")].join("-");
+        return { ok: true, value: result };
       }
 
       window.calculateCost = calculateCost;
       window.calculateScheduleImpact = calculateScheduleImpact;
+      window.validateCalendarDate = validateCalendarDate;
+      window.validateCalendarDays = validateCalendarDays;
+      window.addCalendarDays = addCalendarDays;
 
       function parseUsdCents(rawValue) {
         const value = rawValue.trim();
@@ -980,16 +1095,7 @@
         if (value === "") {
           return failure("REQUIRED", "Enter " + label + " in calendar days.", null);
         }
-        if (!/^\d+$/.test(value)) {
-          return failure("INVALID_CALENDAR_DAYS", label + " must be a non-negative whole number of calendar days.", null);
-        }
-
-        const days = Number(value);
-        if (!Number.isSafeInteger(days)) {
-          return failure("CALENDAR_DAYS_OUT_OF_RANGE", label + " is outside the supported range.", null);
-        }
-
-        return { ok: true, value: days };
+        return validateCalendarDays(value, label);
       }
 
       function formatUsd(cents) {
@@ -1075,7 +1181,7 @@
       const results = document.getElementById("results");
       const emptyState = document.getElementById("empty-state");
       const formError = document.getElementById("form-error");
-      const fieldIds = ["material-cost", "labor-cost", "requested-delay", "available-float"];
+      const fieldIds = ["material-cost", "labor-cost", "planned-finish-date", "requested-delay", "available-float"];
 
       function setFieldError(inputId, message) {
         const input = document.getElementById(inputId);
@@ -1115,11 +1221,13 @@
           document.getElementById("material-cost").value,
           document.getElementById("labor-cost").value
         );
+        const plannedDate = validateCalendarDate(document.getElementById("planned-finish-date").value);
         const delay = parseCalendarDays(document.getElementById("requested-delay").value, "Requested delay");
         const float = parseCalendarDays(document.getElementById("available-float").value, "Available float");
         const parsed = [
           ["material-cost", costInputs.material],
           ["labor-cost", costInputs.labor],
+          ["planned-finish-date", plannedDate],
           ["requested-delay", delay],
           ["available-float", float]
         ];
@@ -1149,6 +1257,7 @@
         renderCostVisual(cost);
 
         const schedule = calculateScheduleImpact({
+          plannedFinishDate: plannedDate.value,
           requestedDelayDays: delay.value,
           availableFloatDays: float.value
         });
@@ -1159,6 +1268,10 @@
 
         document.getElementById("total-cost").textContent = formatUsd(cost.totalCents);
         document.getElementById("net-delay").textContent = formatCalendarDays(schedule.netDelayDays);
+        document.getElementById("requested-delay-result").textContent = formatCalendarDays(schedule.requestedDelayDays);
+        document.getElementById("float-used-result").textContent = formatCalendarDays(schedule.floatUsedDays);
+        document.getElementById("net-days-added-result").textContent = formatCalendarDays(schedule.netDelayDays);
+        renderScheduleTimeline(schedule);
         formError.hidden = true;
         emptyState.hidden = true;
         results.hidden = false;
@@ -1178,6 +1291,35 @@
         });
         showEmptyState();
       });
+
+      function renderScheduleTimeline(schedule) {
+        const timeline = document.getElementById("schedule-timeline");
+        const plannedMarker = document.getElementById("planned-date-marker");
+        const revisedMarker = document.getElementById("revised-date-marker");
+        const plannedDateLabel = document.getElementById("planned-date-label");
+        const revisedDateLabel = document.getElementById("revised-date-label");
+        const plannedDate = document.getElementById("planned-finish-label");
+        const revisedDate = document.getElementById("revised-finish-label");
+        const coincident = schedule.plannedFinishDate === schedule.revisedFinishDate;
+
+        plannedDateLabel.textContent = "Planned";
+        revisedDateLabel.textContent = "Revised";
+        plannedDate.textContent = schedule.plannedFinishDate;
+        revisedDate.textContent = schedule.revisedFinishDate;
+        plannedDate.dateTime = schedule.plannedFinishDate;
+        revisedDate.dateTime = schedule.revisedFinishDate;
+        timeline.setAttribute("aria-label", "Planned finish " + schedule.plannedFinishDate + "; revised finish " + schedule.revisedFinishDate);
+        plannedMarker.style.left = coincident ? "50%" : "0%";
+        revisedMarker.style.left = coincident ? "50%" : "100%";
+        plannedDateLabel.style.left = coincident ? "50%" : "0%";
+        plannedDateLabel.style.transform = coincident ? "translateX(-100%)" : "none";
+        revisedDateLabel.style.right = coincident ? "auto" : "0";
+        revisedDateLabel.style.left = coincident ? "50%" : "auto";
+        revisedDateLabel.style.transform = coincident ? "translateX(0)" : "none";
+        document.getElementById("coincident-date-note").hidden = !coincident;
+        timeline.hidden = false;
+      }
+      window.renderScheduleTimeline = renderScheduleTimeline;
     </script>
   </body>
 </html>

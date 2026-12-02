@@ -298,3 +298,249 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Checks run:** Setup validation cases 1-6 passed; `git diff --check` passed; the push of commit `9330299` succeeded.
 - **Unverified:** GitHub Pages publication.
 - **Worked:** Yes; commit `9330299` was committed and pushed to GitHub on `origin/main`.
+
+### Pull latest `main`
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Pull the latest version
+- **Changed:** Pulled `origin/main`; Git reported that the local branch was already up to date. The first attempt was blocked because the sandbox could not write `.git/FETCH_HEAD`; the authorized retry with elevated filesystem access succeeded.
+- **Checks run:** `spec.md` read. Pull completed successfully; repository setup validation cases 1-6 and app checks V1-V3 were not rerun because no project files changed.
+- **Unverified:** Repository setup cases 1-6, app checks V1-V3, GitHub Pages publication.
+- **Worked:** Yes; `origin/main` was already up to date.
+
+### User 2 ownership and branch setup
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Read AGENTS.md. Append my exact prompts, changes, actual checks, and outcomes to prompt-log/agent-2.md starting now. Keep my named chats/ archive for my actual export. Ask before executing terminal commands. My work is schedule calculations, the timeline, schedule validation, and README. Use my own feature branch.
+- **Changed:** Read AGENTS.md, spec.md, the User 2 log, and README. Created and switched to `user-2/schedule-timeline-readme`. No app, README, or chat archive content changed; the chat archive remains reserved for an actual export. The existing spec confirms mockup, cost, and schedule stages were accepted for minimal V1, while timelines remain excluded from V1 and require design and User 3 integration coordination.
+- **Checks run:** Read the listed project files; `git status --short --branch` showed `main` with the pre-existing User 2 prompt-log modification; `git branch --show-current` reported `main` before branch creation; `git switch -c user-2/schedule-timeline-readme` succeeded.
+- **Unverified:** Setup validation cases 1-6 and app checks V1-V3 were not rerun after this log update. No schedule/timeline implementation or README change was requested in this message.
+- **Worked:** Yes; User 2's feature branch is active.
+
+### Run setup validation
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Yes
+- **Changed:** Ran the spec's repository setup validation against the current User 2 branch. No project files were changed by the checks.
+- **Checks run:** Setup validation cases 1-6 passed: required files/folders exist; `prompts.md` links to all six named logs/archives; AGENTS identity and export guidance is present; `index.html` has the single-file V1 markers; this User 2 log contains the prompt and required record fields; all three named chat archives contain an awaiting-export notice. Current branch confirmed as `user-2/schedule-timeline-readme`.
+- **Unverified:** App checks V1-V3 and GitHub Pages publication; no app code changed.
+- **Worked:** Yes; all repository setup cases passed.
+
+### Commit and push User 2 workflow record
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** commit and push
+- **Changed:** Reviewed the User 2 prompt-log diff, synced `user-2/schedule-timeline-readme` with `origin/main` (already up to date), and committed the log update as `a8024df` (`Record User 2 schedule workflow`). The push to `origin` was rejected by automatic approval review because the prompt log contains non-public user-provided material and the destination was not explicitly authorized for that payload. No workaround was attempted.
+- **Checks run:** `git diff --check` passed; setup validation cases 1-6 had passed immediately before this request; pull from `origin/main` succeeded and reported already up to date; commit `a8024df` succeeded.
+- **Unverified:** Push to GitHub, app checks V1-V3, GitHub Pages publication.
+- **Worked:** Commit succeeded. Push remains blocked by automatic approval review.
+
+### Build User 2 Stage 3 schedule timeline
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Sync with the accepted earlier stages. Build only Stage 3 in my region of index.html. Separate date/day validation, date-only calculation, and timeline rendering. Reject impossible dates and invalid day counts. Show requested delay, float used, and net days added. Place planned and revised markers on a common date scale, including a readable coincident-date state. Give User 3 the actual function names, inputs, and outputs. Show me how to check the stage independently.
+- **Changed:** Synced the User 2 feature branch with `origin/main` (already up to date). In `index.html`, added a planned finish date, independent date and calendar-day validators, date-only day addition, revised schedule results, and a schedule timeline with a midpoint coincident-date state. Documented the Stage 3 API, expected results, invalid-input coverage, and browser-console check in README.md and spec.md. The actual integration contract is in README.md for User 3. No cost calculation code changed. The shared scope note still says revised finish dates are not calculated and needs User 3's integration review.
+- **Checks run:** `git diff --check` passed. Static checks confirmed all Stage 3 functions, result keys, timeline state, README console instructions, and S3 validation cases are present. Pull from `origin/main` succeeded and reported already up to date.
+- **Unverified:** Stage 3 runtime/browser execution and narrow-phone visual acceptance; this environment did not expose a JavaScript runtime or shared browser tool. Setup validation cases 1-6 are being rerun after this log update. GitHub Pages publication.
+- **Worked:** Implementation and independent-check instructions are in place; runtime behavior still needs the documented browser-console and integrated-page checks.
+
+### Commit and push Stage 3 changes
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** commit and push
+- **Changed:** Reviewed Stage 3 changes in `index.html`, `README.md`, and `spec.md`, plus this User 2 log. Preparing a local commit on `user-2/schedule-timeline-readme`. A previous automatic review rejected pushing the User 2 prompt log to GitHub because that external transfer was not explicitly authorized; no push retry is planned without that specific authorization.
+- **Checks run:** `git status --short --branch` confirmed the User 2 feature branch and four changed files; `git diff --check` passed. Setup cases 1-6 and static Stage 3 checks passed in the prior request.
+- **Unverified:** Local commit result, push to GitHub, Stage 3 browser execution, app checks V1-V3, GitHub Pages publication.
+- **Worked:** Changes are reviewed and ready for local commit; external push remains blocked pending explicit authorization for the prompt-log transfer.
+
+### Stage 3 local commit outcome
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** commit and push
+- **Changed:** Committed the reviewed Stage 3 implementation, README/spec documentation, and User 2 log as `737deb6` (`Add User 2 Stage 3 schedule timeline`). No push retry was made because the prior automatic review rejected transferring the prompt log to GitHub `origin` without explicit authorization for that payload.
+- **Checks run:** Setup validation cases 1-6 passed; `git diff --check` passed; commit `737deb6` succeeded.
+- **Unverified:** Push to GitHub, Stage 3 runtime/browser execution, app checks V1-V3, GitHub Pages publication.
+- **Worked:** Local commit succeeded; push remains blocked pending explicit authorization for the prompt-log transfer.
+
+### Authorize push to GitHub origin
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Yes I authorize the push, its just like all the other pushes, it gets pushed to github
+- **Changed:** Recorded User 2's explicit authorization to push the feature branch, including `prompt-log/agent-2.md`, to the repository's GitHub `origin`.
+- **Checks run:** Awaiting setup validation cases 1-6 after this log update; the preceding Stage 3 commit was `cb94195` and the working tree was clean.
+- **Unverified:** Push outcome.
+- **Worked:** Push authorization is explicit; proceeding with repository checks and push.
+
+### Push Stage 3 branch completed
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Yes I authorize the push, its just like all the other pushes, it gets pushed to github
+- **Changed:** Pushed `c95d2eb` (`Add User 2 Stage 3 schedule timeline`) to GitHub as `origin/user-2/schedule-timeline-readme`; upstream tracking is configured.
+- **Checks run:** Push succeeded; setup validation cases 1-6 passed before the push; `git diff --check` passed before the push.
+- **Unverified:** Pull request creation/merge, Stage 3 runtime/browser execution, app checks V1-V3, GitHub Pages publication.
+- **Worked:** Yes; the User 2 feature branch is on GitHub.
+
+### Verify Stage 3 and V1-V3 in headless Chrome
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Verify then
+- **Terminal authorization (verbatim):** Yes, run verification commands
+- **Changed:** No application code changed. Recorded the requested verification results in this log.
+- **Checks run:** Headless Chrome passed 13 checks: Stage 3 float/date arithmetic, impossible dates and invalid day counts, date-range protection, coincident markers and explanation, V1 cost/zero-cost, V3 initial empty state, successful integrated rendering, stale-result clearing, invalid submission guidance, and narrow-screen overflow. A second headless Chrome run passed six checks at each viewport (390�844 px and 1280�900 px): V2 delay below/equal/above float, distinct markers, visible timeline after submit, and no horizontal overflow. Setup validation cases 1-6 and `git diff --check` are being rerun after this log entry.
+- **Unverified:** GitHub Pages publication; real-device browser behavior beyond the tested Chrome viewports.
+- **Worked:** Yes; all executed browser checks passed.
+
+### Compare calendar checks and review User 3 integration
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Compare V2 and V3 with my independent calendar checks. Verify coincident dates, zero delay, exact float, invalid dates and fractional days, leap day, and year rollover. Verify more float never increases the finish delay. Check that timeline markers match the numeric dates. Save sources, hand counts, expected and observed values, status, and reproduction steps in 02_validation/schedule.md. Review User 3�s integration for stale or inconsistent timeline results and record actual feedback.
+- **Terminal authorization (verbatim):** Yes, run them
+- **Changed:** Added `02_validation/schedule.md` with calendar sources, independent hand counts, expected/observed results, statuses, reproduction steps, browser evidence, monotonicity results, and concrete User 3 integration feedback.
+- **Checks run:** Awaiting repository setup cases 1-6 and final report diff check after this update. Headless Chrome passed `10` focused Stage 3 assertions; six V2/responsive assertions passed at each viewport `390�844 px` and `1280�900 px`; earlier integrated browser run passed `13` assertions.
+- **Unverified:** GitHub Pages publication and real-device behavior beyond the tested Chrome viewports.
+- **Worked:** Requested schedule cases passed; integration review identified stale User 3 copy and recorded actionable feedback.
+
+### Fix stale schedule integration messages
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** fix those 3 messages
+- **Terminal authorization (verbatim):** Yes, run them
+- **Changed:** Updated the empty-state message to refer to all five required values; revised the scope note so it no longer contradicts the revised finish date; clarified float used, net days added, and the planned-to-revised date formula in the method note. Updated `02_validation/schedule.md` to mark the three review findings corrected and record the rendered copy and observed checks.
+- **Checks run:** Headless Chrome passed five assertions at each viewport `390�844 px` and `1280�900 px`: five-field empty-state copy, method calculation explanation, scope note consistency, updated copy accompanying a matching revised date result, and no horizontal overflow. `git diff --check` passed. Setup validation cases 1-6 are being rerun after this log update.
+- **Unverified:** GitHub Pages publication and real-device behavior outside the tested Chrome viewports.
+- **Worked:** Yes; all three messages were corrected and passed both viewport checks.
+
+### Commit and push integration-copy fixes and schedule report
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** okay, commit and push now
+- **Changed:** Reviewed the three User 3 integration-copy corrections and the schedule validation report. Synced with `origin/main`; it was already up to date. Preparing to commit `index.html`, `02_validation/schedule.md`, and the User 2 log on `user-2/schedule-timeline-readme`.
+- **Checks run:** `git diff --check` passed; the copy assertions passed at both tested Chrome viewports (`390�844 px` and `1280�900 px`); setup cases 1-6 are being rerun after this log update.
+- **Unverified:** Commit and push outcomes.
+- **Worked:** Changes are reviewed and ready for the requested commit and push.
+
+### Commit and push integration-copy fixes completed
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** okay, commit and push now
+- **Changed:** Committed the three integration-copy fixes and `02_validation/schedule.md` as `95e0939` (`Fix schedule timeline integration copy`), then pushed it to `origin/user-2/schedule-timeline-readme`.
+- **Checks run:** Setup validation cases 1-6 passed before commit; copy assertions passed at both tested Chrome viewports; `git diff --check` passed. Commit and push succeeded.
+- **Unverified:** Pull request merge and GitHub Pages publication.
+- **Worked:** Yes; the fixes and report are pushed to the User 2 feature branch.
+
+### Check Option B approval gate
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** After Option B is approved in spec.md, implement only its timeline changes. Use one date domain across both options and label their revised dates. Verify the earlier finish, coincident dates, and a return to single-option mode. A partial Option B must not leave stale B markers. Rerun schedule regressions and review User 3�s use of the shared schedule function.
+- **Terminal authorization (verbatim):** Yes, run the gated work
+- **Changed:** Read the relevant spec and current branch state. `spec.md` contains no Option B proposal or approval, so no app changes were made under the requested approval gate.
+- **Checks run:** Searched `spec.md` for Option B, Option A, timeline, approval, and approved statuses; confirmed Option B is absent. Confirmed current branch `user-2/schedule-timeline-readme`.
+- **Unverified:** Option B timeline behavior, schedule regressions for Option B, and User 3 integration review; work is gated on Option B approval in `spec.md`.
+- **Worked:** No implementation was started because the required approval is not present.
+
+### Acknowledge Option B approval gate
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Sure,
+- **Changed:** No files changed in response to this acknowledgment. Option B remains gated on its explicit approval and definition in `spec.md`.
+- **Checks run:** Confirmed the existing log entry records that Option B is absent from `spec.md`.
+- **Unverified:** Option B timeline implementation and regression behavior.
+- **Worked:** No code changes were made while waiting for the spec approval.
+
+### Commit and push Option B gate record
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** commit and push
+- **Changed:** Reviewed the pending Option B gate record. Synced with `origin/main`; it was already up to date. Preparing to commit and push the User 2 prompt-log record to the existing feature branch.
+- **Checks run:** `git diff --check` passed; setup validation cases 1-6 are being rerun after this log update.
+- **Unverified:** Commit and push outcomes.
+- **Worked:** Record is ready for the requested commit and push.
+
+### Option B gate log push completed
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** commit and push
+- **Changed:** Committed the Option B gate log update as `c4f2530` (`Record Option B gate status`) and pushed it to `origin/user-2/schedule-timeline-readme`.
+- **Checks run:** Setup validation cases 1-6 passed before commit; `git diff --check` passed; commit and push succeeded.
+- **Unverified:** Option B timeline work remains gated because `spec.md` has no Option B approval.
+- **Worked:** Yes; the gate record is on the remote feature branch.
+
+### Prepare root README and demo evidence
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Write or update root README.md with what the app does, intended users, how to open index.html locally, the published URL, example usage, and how to reproduce validation. Add actual app screenshots from 03_output with relative links. Show both the cost bars and timeline in the README. Check the deployed schedule on a phone. List my verified contributions and check the Agent 2 log and archive links. Prepare my demo portion explaining why five delay days with two days of float adds three days to the finish.
+- **Terminal authorization (verbatim):** Yes, run the demo prep
+- **Clarification (verbatim):** Document current total and timeline
+- **Changed:** Rewrote root `README.md` with app purpose/users, local opening steps, expected GitHub Pages URL and unverified status, example/demo math, validation reproduction, verified User 2 contributions, and direct User 2 prompt-log/archive links. Added actual local app screenshots `03_output/calculator-desktop.png` and `03_output/calculator-phone.png`, plus evidence captions in `03_output/README.md`. Current app has no separate cost bars; following the clarification, README documents the existing direct-cost total and schedule timeline. Removed the accidental screenshot probe file.
+- **Checks run:** README local links and image targets exist; User 2 log/archive links exist and the chat archive notice is intact; screenshot PNG dimensions are `1280�1544 px` and `390�2076 px`. Chrome mobile emulation reported viewport/document width `390/390 px`, direct cost `$199.75 USD`, requested delay `5 calendar days`, float used `2 calendar days`, net `3 calendar days`, planned finish `2026-01-31`, revised finish `2026-02-03`, and planned/revised markers `0%/100%`. Screenshots visually inspected. `git diff --check` passed. Setup cases 1-6 are being rerun after this log update.
+- **Unverified:** Deployed GitHub Pages URL and deployed phone flow; connection attempts to the expected URL failed from this environment. Real-device behavior outside Chrome emulation.
+- **Worked:** README and actual local screenshots are ready; the 390-pixel local phone layout check passed. The demo states that five requested calendar days minus two days of available float leaves three net calendar days and moves January 31, 2026 to February 3, 2026.
+
+### Commit and push README demo package
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Commit and push
+- **Changed:** Reviewed the README, screenshot, evidence README, and User 2 prompt-log changes. Synced `user-2/schedule-timeline-readme` with `origin/main`; it was already up to date. Preparing to commit the README/demo package and push the feature branch.
+- **Checks run:** `git diff --check` passed; README local links and screenshots resolve; setup validation cases 1-6 are being rerun after this log update.
+- **Unverified:** Commit and push outcomes; deployed GitHub Pages remains unavailable from this environment.
+- **Worked:** Package is ready for commit and push.
+
+### README demo package push completed
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Commit and push
+- **Changed:** Committed the README, output-folder evidence note, full-page desktop and phone screenshots, and User 2 log as `02ef167` (`Document calculator demo and screenshots`). Pushed to `origin/user-2/schedule-timeline-readme`.
+- **Checks run:** Setup validation cases 1-6 passed before commit; README links and screenshot files passed checks; local phone emulation showed 390-pixel viewport/document width with expected demo results; `git diff --check` passed; commit and push succeeded.
+- **Unverified:** Published GitHub Pages URL availability and deployed phone flow.
+- **Worked:** Yes; README and screenshots are on the remote feature branch.
+
+### Confirm README demo package push
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Commit and push
+- **Changed:** Confirmed the README demo package and screenshots were already pushed to `origin/user-2/schedule-timeline-readme`. Synced with `origin/main`; it was already up to date. Recorded this request in the User 2 log; no app, README, or screenshot content changed in this request.
+- **Checks run:** `git diff --check` passed; setup validation cases 1-6 are being rerun after this log update.
+- **Unverified:** GitHub Pages deployment and phone behavior on the deployed site remain unverified.
+- **Worked:** The feature branch is current; only the User 2 log record needs a commit and push.
+
+### Pull latest GitHub changes
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** pull the latest everything from github
+- **Changed:** Pulled with `git pull --all`. Git fetched updates from configured remotes, including a new `origin/user3/agent3-work` branch and updates to `origin/main`; the current branch was already up to date. No application files changed.
+- **Checks run:** Pull completed successfully. The spec's V1-V3 browser validation cases were previously recorded as passed; they were not rerun for this pull.
+- **Unverified:** Whether any configured GitHub remotes beyond those fetched contain additional branches unavailable through the current Git configuration.
+- **Worked:** Yes; all configured remotes were fetched, and the current branch required no merge.
+
+### Merge User 2 work into main
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** well user 3 is waiting for me now so just merge and make it all connect
+- **Changed:** Updated local `main` to `origin/main`, merged `user-2/schedule-timeline-readme`, and resolved the `index.html` submit-handler conflict by retaining User 1's structured material/labor validation while adding User 2's planned finish-date validation and schedule timeline results. The cost and schedule results now use the same validated form submission. Included User 2's pending GitHub-pull log record.
+- **Checks run:** Setup validation cases 1-6 passed; `git diff --check` pending; browser V1-V6 validation pending.
+- **Unverified:** Browser interaction and print-preview checks for the merged page; GitHub publication until the merge is pushed.
+- **Worked:** Integration conflict was resolved locally; final merge commit and push are pending.
