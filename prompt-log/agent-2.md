@@ -504,3 +504,13 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Checks run:** `git diff --check` passed; README local links and screenshots resolve; setup validation cases 1-6 are being rerun after this log update.
 - **Unverified:** Commit and push outcomes; deployed GitHub Pages remains unavailable from this environment.
 - **Worked:** Package is ready for commit and push.
+
+### README demo package push completed
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Commit and push
+- **Changed:** Committed the README, output-folder evidence note, full-page desktop and phone screenshots, and User 2 log as `02ef167` (`Document calculator demo and screenshots`). Pushed to `origin/user-2/schedule-timeline-readme`.
+- **Checks run:** Setup validation cases 1-6 passed before commit; README links and screenshot files passed checks; local phone emulation showed 390-pixel viewport/document width with expected demo results; `git diff --check` passed; commit and push succeeded.
+- **Unverified:** Published GitHub Pages URL availability and deployed phone flow.
+- **Worked:** Yes; README and screenshots are on the remote feature branch.
