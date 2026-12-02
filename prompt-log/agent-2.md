@@ -554,3 +554,23 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Checks run:** Setup validation cases 1-6 passed; `git diff --check` passed; merge markers were absent after conflict resolution; `git push origin main` succeeded.
 - **Unverified:** Merged-page browser interaction for V1-V6 and print preview; browser runtime was unavailable in this environment.
 - **Worked:** Yes; User 2's branch and log entry are integrated into GitHub `main`.
+
+### Verify merged calculator integration
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** make sure that everything works and connects as it should
+- **Changed:** No application code changed. Verified the integrated cost parser/function/render path, planned date and delay/float schedule inputs, combined result fields, and input-edit error/stale-result clearing connections.
+- **Checks run:** Hand calculation confirmed material/labor `12550 + 7425 = 19975` cents (`$199.75 USD`); requested/float `8/5` produces `3` net calendar days; `2026-01-31 + 3 days = 2026-02-03`. Static source wiring checks passed for cost, schedule, combined outputs, and stale-result clearing.
+- **Unverified:** Live browser interactions, V1-V6 browser acceptance, and print preview. No browser automation/desktop tool or modern JavaScript runtime was available in this environment.
+- **Worked:** The static integration and hand-calculation checks passed; runtime behavior remains unverified.
+
+### Commit and push verification log
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Commit and push
+- **Changed:** Prepared the pending merged-integration verification log entry for commit and push to `main`.
+- **Checks run:** `git diff --check` passed; setup validation cases 1-6 rerun after this log update.
+- **Unverified:** Commit and push outcomes; browser behavior remains unverified as recorded above.
+- **Worked:** The verification entry is ready to publish.
