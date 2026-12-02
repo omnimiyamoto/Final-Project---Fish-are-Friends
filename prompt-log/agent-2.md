@@ -396,7 +396,7 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Prompt (verbatim):** Verify then
 - **Terminal authorization (verbatim):** Yes, run verification commands
 - **Changed:** No application code changed. Recorded the requested verification results in this log.
-- **Checks run:** Headless Chrome passed 13 checks: Stage 3 float/date arithmetic, impossible dates and invalid day counts, date-range protection, coincident markers and explanation, V1 cost/zero-cost, V3 initial empty state, successful integrated rendering, stale-result clearing, invalid submission guidance, and narrow-screen overflow. A second headless Chrome run passed six checks at each viewport (390×844 px and 1280×900 px): V2 delay below/equal/above float, distinct markers, visible timeline after submit, and no horizontal overflow. Setup validation cases 1-6 and `git diff --check` are being rerun after this log entry.
+- **Checks run:** Headless Chrome passed 13 checks: Stage 3 float/date arithmetic, impossible dates and invalid day counts, date-range protection, coincident markers and explanation, V1 cost/zero-cost, V3 initial empty state, successful integrated rendering, stale-result clearing, invalid submission guidance, and narrow-screen overflow. A second headless Chrome run passed six checks at each viewport (390ï¿½844 px and 1280ï¿½900 px): V2 delay below/equal/above float, distinct markers, visible timeline after submit, and no horizontal overflow. Setup validation cases 1-6 and `git diff --check` are being rerun after this log entry.
 - **Unverified:** GitHub Pages publication; real-device browser behavior beyond the tested Chrome viewports.
 - **Worked:** Yes; all executed browser checks passed.
 
@@ -404,10 +404,10 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 
 - **Teammate:** User 2
 - **Name:** User 2
-- **Prompt (verbatim):** Compare V2 and V3 with my independent calendar checks. Verify coincident dates, zero delay, exact float, invalid dates and fractional days, leap day, and year rollover. Verify more float never increases the finish delay. Check that timeline markers match the numeric dates. Save sources, hand counts, expected and observed values, status, and reproduction steps in 02_validation/schedule.md. Review User 3’s integration for stale or inconsistent timeline results and record actual feedback.
+- **Prompt (verbatim):** Compare V2 and V3 with my independent calendar checks. Verify coincident dates, zero delay, exact float, invalid dates and fractional days, leap day, and year rollover. Verify more float never increases the finish delay. Check that timeline markers match the numeric dates. Save sources, hand counts, expected and observed values, status, and reproduction steps in 02_validation/schedule.md. Review User 3ï¿½s integration for stale or inconsistent timeline results and record actual feedback.
 - **Terminal authorization (verbatim):** Yes, run them
 - **Changed:** Added `02_validation/schedule.md` with calendar sources, independent hand counts, expected/observed results, statuses, reproduction steps, browser evidence, monotonicity results, and concrete User 3 integration feedback.
-- **Checks run:** Awaiting repository setup cases 1-6 and final report diff check after this update. Headless Chrome passed `10` focused Stage 3 assertions; six V2/responsive assertions passed at each viewport `390×844 px` and `1280×900 px`; earlier integrated browser run passed `13` assertions.
+- **Checks run:** Awaiting repository setup cases 1-6 and final report diff check after this update. Headless Chrome passed `10` focused Stage 3 assertions; six V2/responsive assertions passed at each viewport `390ï¿½844 px` and `1280ï¿½900 px`; earlier integrated browser run passed `13` assertions.
 - **Unverified:** GitHub Pages publication and real-device behavior beyond the tested Chrome viewports.
 - **Worked:** Requested schedule cases passed; integration review identified stale User 3 copy and recorded actionable feedback.
 
@@ -418,7 +418,7 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Prompt (verbatim):** fix those 3 messages
 - **Terminal authorization (verbatim):** Yes, run them
 - **Changed:** Updated the empty-state message to refer to all five required values; revised the scope note so it no longer contradicts the revised finish date; clarified float used, net days added, and the planned-to-revised date formula in the method note. Updated `02_validation/schedule.md` to mark the three review findings corrected and record the rendered copy and observed checks.
-- **Checks run:** Headless Chrome passed five assertions at each viewport `390×844 px` and `1280×900 px`: five-field empty-state copy, method calculation explanation, scope note consistency, updated copy accompanying a matching revised date result, and no horizontal overflow. `git diff --check` passed. Setup validation cases 1-6 are being rerun after this log update.
+- **Checks run:** Headless Chrome passed five assertions at each viewport `390ï¿½844 px` and `1280ï¿½900 px`: five-field empty-state copy, method calculation explanation, scope note consistency, updated copy accompanying a matching revised date result, and no horizontal overflow. `git diff --check` passed. Setup validation cases 1-6 are being rerun after this log update.
 - **Unverified:** GitHub Pages publication and real-device behavior outside the tested Chrome viewports.
 - **Worked:** Yes; all three messages were corrected and passed both viewport checks.
 
@@ -428,7 +428,7 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Name:** User 2
 - **Prompt (verbatim):** okay, commit and push now
 - **Changed:** Reviewed the three User 3 integration-copy corrections and the schedule validation report. Synced with `origin/main`; it was already up to date. Preparing to commit `index.html`, `02_validation/schedule.md`, and the User 2 log on `user-2/schedule-timeline-readme`.
-- **Checks run:** `git diff --check` passed; the copy assertions passed at both tested Chrome viewports (`390×844 px` and `1280×900 px`); setup cases 1-6 are being rerun after this log update.
+- **Checks run:** `git diff --check` passed; the copy assertions passed at both tested Chrome viewports (`390ï¿½844 px` and `1280ï¿½900 px`); setup cases 1-6 are being rerun after this log update.
 - **Unverified:** Commit and push outcomes.
 - **Worked:** Changes are reviewed and ready for the requested commit and push.
 
@@ -446,7 +446,7 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 
 - **Teammate:** User 2
 - **Name:** User 2
-- **Prompt (verbatim):** After Option B is approved in spec.md, implement only its timeline changes. Use one date domain across both options and label their revised dates. Verify the earlier finish, coincident dates, and a return to single-option mode. A partial Option B must not leave stale B markers. Rerun schedule regressions and review User 3’s use of the shared schedule function.
+- **Prompt (verbatim):** After Option B is approved in spec.md, implement only its timeline changes. Use one date domain across both options and label their revised dates. Verify the earlier finish, coincident dates, and a return to single-option mode. A partial Option B must not leave stale B markers. Rerun schedule regressions and review User 3ï¿½s use of the shared schedule function.
 - **Terminal authorization (verbatim):** Yes, run the gated work
 - **Changed:** Read the relevant spec and current branch state. `spec.md` contains no Option B proposal or approval, so no app changes were made under the requested approval gate.
 - **Checks run:** Searched `spec.md` for Option B, Option A, timeline, approval, and approved statuses; confirmed Option B is absent. Confirmed current branch `user-2/schedule-timeline-readme`.
@@ -491,7 +491,7 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Terminal authorization (verbatim):** Yes, run the demo prep
 - **Clarification (verbatim):** Document current total and timeline
 - **Changed:** Rewrote root `README.md` with app purpose/users, local opening steps, expected GitHub Pages URL and unverified status, example/demo math, validation reproduction, verified User 2 contributions, and direct User 2 prompt-log/archive links. Added actual local app screenshots `03_output/calculator-desktop.png` and `03_output/calculator-phone.png`, plus evidence captions in `03_output/README.md`. Current app has no separate cost bars; following the clarification, README documents the existing direct-cost total and schedule timeline. Removed the accidental screenshot probe file.
-- **Checks run:** README local links and image targets exist; User 2 log/archive links exist and the chat archive notice is intact; screenshot PNG dimensions are `1280×1544 px` and `390×2076 px`. Chrome mobile emulation reported viewport/document width `390/390 px`, direct cost `$199.75 USD`, requested delay `5 calendar days`, float used `2 calendar days`, net `3 calendar days`, planned finish `2026-01-31`, revised finish `2026-02-03`, and planned/revised markers `0%/100%`. Screenshots visually inspected. `git diff --check` passed. Setup cases 1-6 are being rerun after this log update.
+- **Checks run:** README local links and image targets exist; User 2 log/archive links exist and the chat archive notice is intact; screenshot PNG dimensions are `1280ï¿½1544 px` and `390ï¿½2076 px`. Chrome mobile emulation reported viewport/document width `390/390 px`, direct cost `$199.75 USD`, requested delay `5 calendar days`, float used `2 calendar days`, net `3 calendar days`, planned finish `2026-01-31`, revised finish `2026-02-03`, and planned/revised markers `0%/100%`. Screenshots visually inspected. `git diff --check` passed. Setup cases 1-6 are being rerun after this log update.
 - **Unverified:** Deployed GitHub Pages URL and deployed phone flow; connection attempts to the expected URL failed from this environment. Real-device behavior outside Chrome emulation.
 - **Worked:** README and actual local screenshots are ready; the 390-pixel local phone layout check passed. The demo states that five requested calendar days minus two days of available float leaves three net calendar days and moves January 31, 2026 to February 3, 2026.
 
@@ -514,3 +514,13 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Checks run:** Setup validation cases 1-6 passed before commit; README links and screenshot files passed checks; local phone emulation showed 390-pixel viewport/document width with expected demo results; `git diff --check` passed; commit and push succeeded.
 - **Unverified:** Published GitHub Pages URL availability and deployed phone flow.
 - **Worked:** Yes; README and screenshots are on the remote feature branch.
+
+### Confirm README demo package push
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Commit and push
+- **Changed:** Confirmed the README demo package and screenshots were already pushed to `origin/user-2/schedule-timeline-readme`. Synced with `origin/main`; it was already up to date. Recorded this request in the User 2 log; no app, README, or screenshot content changed in this request.
+- **Checks run:** `git diff --check` passed; setup validation cases 1-6 are being rerun after this log update.
+- **Unverified:** GitHub Pages deployment and phone behavior on the deployed site remain unverified.
+- **Worked:** The feature branch is current; only the User 2 log record needs a commit and push.
