@@ -29,14 +29,14 @@ The app is a web app: use plain HTML, CSS, and JavaScript in the root `index.htm
 | User 2, 2026-11-30 | Build stages: Assign an owner and browser acceptance check to each of the four proposed stages, and document edit regions in index.html. | Pending team approval. | The spec records mockup-first sequencing and feature ownership, but does not define four build stages, browser checks, or file regions. |
 | User 2, 2026-11-30 | Integration contract: Agree on input keys and formats, function names, result and error shapes, and how cost/schedule functions are exercised before integration. | Pending team decision. | No shared JavaScript interface or pre-integration test method is documented. |
 | User 2, 2026-11-30 | Validation V1-V3: For every case, record inputs, synthetic source, independent arithmetic/calendar answer, and verification method. | Pending team decision. | No V1-V3 cases or calculation validation fixtures are present in the repository. |
-| User 2, 2026-11-30 | Design Review audit: Compare numbered team logs with this table and record each real suggestion, decision, and reason without inferring consensus. | Pending team check. | User 1's Purpose decision is reflected in the table, its reason is still pending, User 2 decisions remain pending, and no User 3 design suggestion is recorded in the reviewed log. |
+| User 2, 2026-11-30 | Design Review audit: Compare numbered team logs with this table and record each real suggestion, decision, and reason without inferring consensus. | Pending team check. | User 1's Purpose decision is reflected in the table, its reason is still pending, User 2 decisions remain pending, and User 3's Option B proposal is recorded below with approval still pending. |
 | User 2, 2026-11-30 | Minimal V1: Implement the direct-cost and net-delay calculator with a shared single-page interface. | User 2 confirmed team approval to implement and integrate all sections. V1 direct cost is material plus labor; net delay is `max(0, requested delay - available float)`. Use calendar-day inputs, user-entered float, and report net duration only. | User 2 selected minimal V1 and both formulas, and confirmed team coordination. These decisions resolve the V1 calculation and schedule-output questions; broader product decisions remain open. |
 | User 2, 2026-11-30 | V1 inputs, interface, and errors: Define the shared input keys, integer-cent handling, function names, result/error shapes, blank state, and invalid-data behavior. | V1 implementation uses required blank-by-default inputs; USD amounts are parsed to integer cents; delay and float are non-negative whole calendar days. Calculation functions return structured success/error values and are callable independently before UI integration. | These are implementation choices needed for the authorized V1. Inputs are labeled, errors are shown, and stale results are cleared on edits. |
 | User 2, 2026-11-30 | V1 validation: Fill V1-V3 with synthetic inputs, independently calculated expected results, and browser/function verification. | V1-V3 are defined below with hand-checkable expected values and browser verification. | Fixtures are synthetic and expected values are independently calculated from the approved V1 formulas. |
 | User 1 (Jakob), 2026-12-01 | Design a print-ready owner summary with the change name, baseline, revised costs and finish, material/labor visual, timeline, and float assumption. Define behavior, spec updates, and print-preview checks before coding. | Approved as proposed: require the change name, baseline budget, and planned finish date; calculate revised budget as baseline plus direct materials/labor and revised finish as planned finish plus net delay after available float; show exact cost values, material/labor visual, delay timeline, and float assumption in a print-ready owner summary. | The owner needs a clear comparison of project baseline and revised budget/finish; the approved inputs and formulas make those comparisons calculable. |
-| User 3, 2026-12-02 | Propose an optional Option B comparison using the same baseline; define shared scales, exact cost/date differences, ties, partial-B behavior, print output, and a synthetic electrical-substitution case. | Proposed in the Option B section below; pending explicit team approval. No implementation is authorized by this proposal. | Consistent shared inputs and comparison rules are needed to prevent misleading visual scales, incomplete comparisons, or implied overall winners. |
+| User 3, 2026-12-02 | Propose an optional Option B comparison using the same baseline; define shared scales, exact cost/date differences, ties, partial-B behavior, print output, and a synthetic electrical-substitution case. | The current User 3 requested a local implementation for review. Explicit team approval from User 1 and User 2 for their assigned comparison scales/timeline, and approval to merge, remain pending. | Consistent shared inputs and comparison rules are needed to prevent misleading visual scales, incomplete comparisons, or implied overall winners. |
 
-Earlier Pending entries record the review state before the relevant approvals. The decisions above resolve technical items only for minimal V1 and the approved owner-summary extension; owner approval workflow and unrelated future features remain pending.
+Earlier Pending entries record the review state before the relevant approvals. The decisions above resolve technical items for minimal V1 and the owner-summary extension. Option B remains provisional pending the owner approvals recorded above; owner approval workflow and unrelated future features remain pending.
 
 ## Build Stages and Integration Plan
 
@@ -58,7 +58,7 @@ Earlier Pending entries record the review state before the relevant approvals. T
 
 ### Approved next stage: Print-ready owner summary
 
-The team approved this extension on 2026-12-01. This is a specification update only; implementation must wait until the Stage 5 behavior and acceptance checks are reviewed and the owners coordinate their shared-file regions.
+The team approved this extension on 2026-12-01. Stage 5 is implemented locally. Browser checks V4-V5 and print-media visibility pass, but the actual US Letter print-preview check V6 remains unverified.
 
 #### Behavior and inputs
 
@@ -82,13 +82,12 @@ The team approved this extension on 2026-12-01. This is a specification update o
 
 | Stage | Owner | Browser/print acceptance check | Status |
 |---|---|---|---|
-| Print-ready owner summary | User 1: cost comparison and visuals; User 2: finish-date/timeline calculation; User 3: integration and print layout | With valid synthetic data, verify all fields, formulas, exact amounts, chart labels, float assumption, and date arithmetic in the browser. Open print preview at US Letter portrait; confirm the form is hidden, the complete summary prints without clipping or blank pages, labels remain readable in grayscale, charts remain with their amounts/legends, and all values match the screen. Verify invalid/blank fields do not print stale results. | Approved by the team; pending implementation and acceptance checks. |
+| Print-ready owner summary | User 1: cost comparison and visuals; User 2: finish-date/timeline calculation; User 3: integration and print layout | With valid synthetic data, verify all fields, formulas, exact amounts, chart labels, float assumption, and date arithmetic in the browser. Open print preview at US Letter portrait; confirm the form is hidden, the complete summary prints without clipping or blank pages, labels remain readable in grayscale, charts remain with their amounts/legends, and all values match the screen. Verify invalid/blank fields do not print stale results. | Implemented; V4-V5 and print-media visibility checks pass. Actual US Letter print-preview pagination, clipping, and grayscale checks remain unverified. |
 
 #### Function boundaries for coordination before implementation
 
 - Reuse `calculateCost({ materialCostCents, laborCostCents, baselineBudgetCents })`. Its success result contains `totalCents`, component cents, `baselineBudgetCents`, and `revisedBudgetCents`; reject invalid or unsafe totals.
-- Reuse `calculateScheduleImpact({ requestedDelayDays, availableFloatDays })`. Its success result contains `netDelayDays`; Stage 5 also shows `floatAbsorbedDays = min(requestedDelayDays, availableFloatDays)`.
-- Add a pure date function, proposed name `calculateRevisedFinishDate({ plannedFinishDate, netDelayDays })`, returning `{ ok: true, plannedFinishDate, revisedFinishDate }` or the standard structured error `{ ok: false, error: { code, message, field } }`. Inputs/outputs use ISO date-only strings and non-negative safe integer days.
+- Reuse the existing `calculateScheduleImpact({ plannedFinishDate, requestedDelayDays, availableFloatDays })`. Its success result contains requested/available/used float, `netDelayDays`, and both ISO date-only finish values; it already uses the date-only `addCalendarDays` helper. Do not add a second date calculation or duplicate the schedule formula.
 - `renderCostVisual(costResult)` receives the success object from `calculateCost`; both budget bars share a scale based on the greater of baseline and revised cents, while exact amounts and direct increase are text.
 - User 3 owns final form wiring, owner-summary integration, and print CSS. User 1 and User 2 coordinate changes to their respective cost and schedule functions with User 3 before integration.
 
@@ -98,13 +97,15 @@ The team approved this extension on 2026-12-01. This is a specification update o
 |---|---|---|---|
 | V4: Baseline/revised summary | Change name `Lobby finish revision`; baseline USD `250000.00`; material USD `125.50`; labor USD `74.25`; planned finish `2026-01-31`; requested delay/float `8/5` calendar days. | Direct increase `12550 + 7425 = 19975` cents (`$199.75 USD`); revised budget `25000000 + 19975 = 25019975` cents (`$250,199.75 USD`); net delay `3` calendar days; revised finish `2026-02-03`. | Compare pure-function values and browser summary to the hand calculation. |
 | V5: Zero and small values | Baseline USD `0.00`; material USD `0.10`; labor USD `0.20`; any valid planned finish; requested delay/float `0/0`. Also test all three costs as zero. | Revised budget is `$0.30 USD` for the first case and `$0.00 USD` for the second; revised finish equals planned finish when net delay is zero. | Confirm exact labels remain legible and zero/small bars are not misleading. |
-| V6: Print preview | V4 valid summary, US Letter portrait. | Print contains the same change name, baseline/revised amounts and dates, cost breakdown, timeline, and float assumption as the screen; no form controls, stale results, clipping, or color-only information. | Browser print-preview inspection; record observed page count and any layout defects. |
+| V6: Print preview | V4 valid summary, US Letter portrait. | Print contains the same change name, baseline/revised amounts and dates, cost breakdown, timeline, and float assumption as the screen; no form controls, stale results, clipping, or color-only information. | **Unverified:** actual preview and page count are not available in the current browser. Print-media visibility and stale-result gating pass. |
 
-The approved Stage 5 checks are not yet run. No print preview has been performed.
+V4-V5 and print-media visibility checks pass. Actual US Letter print-preview pagination, clipping, and grayscale output remain unverified because the browser could not generate a PDF.
 
-### Proposed optional Stage 6: Option B comparison
+### Provisional Stage 6: Option B comparison
 
-**Design proposal only; pending team approval. Do not implement until the Stage 5 owner summary passes its V4-V6 acceptance checks and the team explicitly approves this specification and comparison case.**
+The current User 3 requested a local Option B implementation for review, but explicit team approval from User 1 and User 2 for their assigned comparison scales/timeline is not recorded and remains pending. Stage 5's actual print-preview check V6 is also still unverified, so the original Stage 6 prerequisite is not fully accepted. Do not treat this local implementation as team-approved or merge it until these checks and approvals are resolved.
+
+The demo loads the original Step 6A input with Option A float at `2` calendar days. The Step 7 live demonstration changes A's float from `2` to `5` calendar days; cost remains unchanged, and both options then finish on the shared planned date.
 
 #### Inputs and calculation behavior
 
@@ -134,29 +135,30 @@ The approved Stage 5 checks are not yet run. No print preview has been performed
 - If Option B is complete and valid, print both options, the shared baseline and planned finish, exact option values, shared-scale visuals, exact dollar and calendar-day differences, and any dimension-specific tie labels.
 - If Option B is enabled but incomplete or invalid, print neither stale B results nor an A-only summary; require the user to complete or clear Option B first.
 
-#### Proposed owners and approval gate
+#### Stage 6 owners and acceptance checks
 
 | Stage | Owner | Browser/print acceptance check | Status |
 |---|---|---|---|
-| Optional Option B comparison | User 1: cost comparison/scales; User 2: schedule comparison/timeline; User 3: form integration and print layout | Verify V7's hand-calculated amounts, dates, differences, and shared scales; verify V8's exact ties, partial-B behavior, and print gating. Review the specification and both cases as a team before implementation. | Proposed only; awaiting explicit team approval and completion of Stage 5 V4-V6. |
+| Optional Option B comparison | User 1: cost comparison/scales; User 2: schedule comparison/timeline; User 3: form integration and print layout | Verify V7-V9, shared scales, exact deltas, ties, partial-B retention, reset, print gating, and V1-V6 regressions in the browser. Actual print-preview pagination and deployed behavior remain separate checks. | Implemented locally for review; V7-V9 and V1-V6 browser checks pass. User 1/User 2 approval and actual V6 print preview remain pending; public deployment is unverified. |
 
-#### Proposed comparison validation cases
+#### Comparison validation cases
 
 | Case | Inputs | Independent expected result | Verification |
 |---|---|---|---|
-| V7: Electrical substitution, A versus B | Shared baseline `$50,000.00 USD`; shared planned finish `2026-12-18`. A: materials `$1,200.50 USD`, labor `$799.50 USD`, requested delay `5` calendar days, float `2` calendar days. B: materials `$1,900.00 USD`, labor `$850.00 USD`, requested delay `2` calendar days, float `2` calendar days. | A direct increase is `$2,000.00 USD`; revised budget `$52,000.00 USD` (`4.00%` above baseline); net delay `3` calendar days; revised finish `2026-12-21`. B direct increase is `$2,750.00 USD`; revised budget `$52,750.00 USD` (`5.50%` above baseline); net delay `0` calendar days; revised finish `2026-12-18`. A costs `$750.00 USD` less; B finishes `3` calendar days earlier; B's increase is `1.50` percentage points higher. Shared direct-cost scale maximum: `$2,750.00 USD` (A total `72.7273%`, B total `100%`). Shared budget scale maximum: `$52,750.00 USD` (baseline `94.7867%`, A revised `98.5782%`, B revised `100%`). | Compare exact outputs and labels to the hand calculation; confirm both options use the same scales and planned-finish origin, and print preview includes both complete options and differences. |
-| V8: Ties and partial Option B | First, set B's materials, labor, requested delay, and float equal to A's V7 inputs. Then enable B with only its material field filled and leave its other required fields blank. | Equal A/B values produce a `$0.00 USD` cost difference and `0` calendar days' finish difference, labeled as dimension-specific ties with no overall winner. With partial B, show B field errors, retain valid A results, hide B results/differences, and withhold print until B is completed or cleared. Clearing B restores the printable A-only summary. | Verify exact tie labels and overlapping visual labels; verify A retention, B suppression, print gating, and recovery after clearing B. |
+| V7: Electrical substitution and Step 7 live demo | Shared baseline `$50,000.00 USD`; shared planned finish `2026-12-18`. A: materials `$1,200.50 USD`, labor `$799.50 USD`, requested delay `5` calendar days, float `2` calendar days. B: materials `$1,900.00 USD`, labor `$850.00 USD`, requested delay `2` calendar days, float `2` calendar days. | Initial Load Demo: A increase `$2,000.00 USD`, revised budget `$52,000.00 USD` (`4.00%` above baseline), net delay `3` calendar days, finish `2026-12-21`. B increase `$2,750.00 USD`, revised budget `$52,750.00 USD` (`5.50%` above baseline), net delay `0`, finish `2026-12-18`. A costs `$750.00 USD` less; B finishes `3` calendar days earlier; B's increase is `1.50` percentage points higher. After changing A float from `2` to `5` calendar days, A's net delay becomes `0` and both finish `2026-12-18`; the `$750.00 USD` cost difference is unchanged. Shared direct-cost scale maximum: `$2,750.00 USD` (A total `72.7273%`, B total `100%`). Shared budget scale maximum: `$52,750.00 USD` (baseline `94.7867%`, A revised `98.5782%`, B revised `100%`). | Load Demo must start A at `2` calendar days of float. Compare initial values, then edit A to `5` calendar days and recalculate; confirm the finish tie and unchanged cost winner/difference. Print media includes both complete options and differences. |
+| V8: Ties and partial Option B | First, set B's materials, labor, requested delay, and float equal to A's V7 inputs. Then leave only B's material field filled and submit. | Equal A/B values produce a `$0.00 USD` cost difference and `0` calendar days' finish difference, labeled as dimension-specific ties with no overall winner. With partial B, show B field errors, retain valid A results, hide B results/differences, and withhold print until B is completed or cleared. Disabling B restores the printable A-only summary; Clear resets both options. | Verify exact tie labels and overlapping visual labels; verify A retention, B suppression, print gating, clearing B, and full reset. |
+| V9: Swapped non-tie pair | Use the original schedule pair: A has materials `$1,200.50 USD`, labor `$799.50 USD`, delay/float `5/2` calendar days; B has materials `$1,900.00 USD`, labor `$850.00 USD`, delay/float `2/2` calendar days. Then swap all option-specific inputs. Both use the V7 baseline and planned finish. | Before swapping, A costs `$750.00 USD` less and B finishes `3` calendar days earlier. After swapping, B costs `$750.00 USD` less and A finishes `3` calendar days earlier. Difference magnitudes remain `$750.00 USD` and `3` calendar days. | Confirm each winner reverses and both exact difference magnitudes remain unchanged. |
 
-### Proposed index.html edit regions
+### index.html edit regions
 
-The following boundaries reduce conflicts in the shared file and were used for this coordinated V1:
+The following boundaries reduce conflicts in the shared file. Stage 6 chart/timeline changes remain subject to the pending User 1/User 2 review noted above:
 
 - **User 3:** document shell, shared styles, page structure, accessibility, and integration/event wiring.
 - **User 1:** cost calculation function and cost-specific result rendering.
 - **User 2:** schedule calculation function and schedule-specific result rendering.
 - **Shared boundary:** User 3 owns final integration; User 1 and User 2 coordinate changes to shared markup, styles, or event wiring with User 3 first.
 
-### Proposed JavaScript contract
+### V1 JavaScript contract
 
 The following V1 contract is implemented. Function and result names are implementation choices; the team may revise them during review.
 

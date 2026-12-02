@@ -54,3 +54,17 @@
 - **Asked:** Track the team members; clarified that User #1 is the teammate and User #2 is the current user.
 - **Changed:** Recorded User 2's identity and noted that the pulled repository also defines a User 3 role.
 - **Worked:** Yes; the identity and roster discrepancy are recorded.
+
+### User 3 final demo and contribution report
+
+- **Who:** User 3, Alakai Gonsalves.
+- **Asked:** Verify the deployed app, assemble a factual contributions report, check spec/archive records, propose documentation corrections, and prepare the final comparison demo with Option A float set to `5` calendar days.
+- **Changed:** Completed the local Option B comparison, updated the approved V7/V9 spec, recorded Stage 6 and V1-V6 browser results, assembled `00_planning/contributions.md`, and appended the exact request and outcome to `prompt-log/agent-3.md`.
+- **Worked:** Yes locally; browser and documentation checks passed. Public deployment and actual print-preview output remain unverified, and this work was not committed or pushed.
+
+### User 3 demo float and approval status
+
+- **Who:** User 3, Alakai Gonsalves.
+- **Asked:** Change Load Demo so A starts at `2` calendar days of float, document the live change to `5`, reconcile Option B approval language, rerun regressions, and record actual outcomes without committing, pushing, or merging.
+- **Changed:** Updated the demo, V7/Step 7 validation and reproduction steps, demo instructions, and spec approval status. Recorded the exact prompt and observed results in [prompt-log/agent-3.md](./prompt-log/agent-3.md); integration evidence is in [02_validation/integration.md](./02_validation/integration.md).
+- **Worked:** Yes; browser regressions V1-V6 and V7-V9 passed, including the `2`-to-`5` float demonstration, comparison reset/partial/tie cases, and responsive layouts. Team approval, actual US Letter print preview, and deployment remain pending or Unverified. No commit, push, or merge was performed.

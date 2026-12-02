@@ -98,6 +98,45 @@
         min-width: 0;
       }
 
+      .option-group {
+        min-width: 0;
+        margin: 1.25rem 0 0;
+        padding: 1rem;
+        border: 1px solid #dce4ef;
+        border-radius: 0.85rem;
+      }
+
+      .option-group legend {
+        padding: 0 0.4rem;
+        color: #26364f;
+        font-weight: 750;
+      }
+
+      .option-toggle-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.7rem;
+        margin-top: 1.25rem;
+      }
+
+      .option-toggle-row label {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin: 0;
+      }
+
+      .option-toggle-row input[type="checkbox"] {
+        width: 1.15rem;
+        min-height: 1.15rem;
+        margin: 0;
+        accent-color: #205b9b;
+      }
+
+      .option-toggle-row .hint {
+        margin-top: 0.2rem;
+      }
+
       label {
         display: block;
         margin-bottom: 0.45rem;
@@ -211,6 +250,177 @@
 
       .results h2 {
         margin-bottom: 1rem;
+      }
+
+      .owner-summary-overview {
+        margin-bottom: 1.25rem;
+        padding: 1rem;
+        border: 1px solid #b8cce1;
+        border-radius: 0.75rem;
+        background: #ffffff;
+      }
+
+      .owner-summary-overview h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1.05rem;
+      }
+
+      .owner-summary-change-name {
+        margin: 0 0 0.9rem;
+        color: #26364f;
+        font-weight: 700;
+      }
+
+      .owner-summary-facts {
+        margin: 0;
+      }
+
+      .comparison-results {
+        margin-top: 1.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid #c8dbee;
+      }
+
+      .results.comparison-mode #cost-visual {
+        display: none;
+      }
+
+      .comparison-results > h3 {
+        margin-bottom: 0.85rem;
+      }
+
+      .comparison-outcomes {
+        display: grid;
+        gap: 0.6rem;
+        margin-bottom: 1rem;
+        padding: 1rem;
+        border: 1px solid #c8dbee;
+        border-radius: 0.75rem;
+        background: #ffffff;
+      }
+
+      .comparison-outcomes p {
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      .comparison-option-grid,
+      .comparison-chart-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+      }
+
+      .comparison-option-card,
+      .comparison-chart {
+        min-width: 0;
+        margin: 0;
+        padding: 1rem;
+        border: 1px solid #d8e6f4;
+        border-radius: 0.75rem;
+        background: #ffffff;
+      }
+
+      .comparison-option-card h4,
+      .comparison-chart figcaption,
+      .comparison-timeline h4 {
+        margin: 0 0 0.8rem;
+        color: #26364f;
+        font-size: 0.98rem;
+      }
+
+      .comparison-facts {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.55rem 0.8rem;
+        margin: 0;
+      }
+
+      .comparison-facts dt {
+        color: #526178;
+      }
+
+      .comparison-facts dd {
+        margin: 0;
+        color: #153f6c;
+        font-weight: 700;
+        text-align: right;
+      }
+
+      .comparison-chart-grid {
+        margin-top: 0.85rem;
+      }
+
+      .shared-cost-row {
+        margin-top: 0.9rem;
+      }
+
+      .shared-cost-row:first-of-type {
+        margin-top: 0;
+      }
+
+      .shared-cost-label {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 0.35rem;
+        color: #31435c;
+        font-size: 0.86rem;
+      }
+
+      .shared-cost-values {
+        margin: 0.4rem 0 0;
+        color: #526178;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+
+      .comparison-timeline {
+        margin-top: 0.85rem;
+        padding: 1rem;
+        border: 1px solid #d8e6f4;
+        border-radius: 0.75rem;
+        background: #ffffff;
+      }
+
+      .comparison-timeline-scale,
+      .comparison-timeline-values {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        color: #526178;
+        font-size: 0.8rem;
+        line-height: 1.45;
+      }
+
+      .comparison-timeline-track {
+        position: relative;
+        height: 2rem;
+        margin: 0.4rem 0 0.5rem;
+        border-bottom: 2px solid #9aabc0;
+      }
+
+      .comparison-timeline-marker {
+        position: absolute;
+        bottom: -0.45rem;
+        width: 0.7rem;
+        height: 1.1rem;
+        transform: translateX(-50%);
+      }
+
+      .comparison-planned-marker {
+        border-left: 3px solid #205b9b;
+      }
+
+      .comparison-revised-marker {
+        border-left: 3px solid #b54708;
+      }
+
+      .comparison-timeline-note {
+        margin: 0.75rem 0 0;
+        color: #26364f;
+        font-weight: 700;
       }
 
       .result-list {
@@ -594,6 +804,11 @@
           grid-template-columns: 1fr;
         }
 
+        .comparison-option-grid,
+        .comparison-chart-grid {
+          grid-template-columns: 1fr;
+        }
+
         .timeline-panel {
           grid-column: auto;
         }
@@ -624,6 +839,67 @@
         .timeline-float,
         .timeline-net {
           font-size: 0.7rem;
+        }
+      }
+
+      @page {
+        size: letter portrait;
+        margin: 0.5in;
+      }
+
+      @media print {
+        body {
+          min-width: 0;
+          min-height: 0;
+          margin: 0;
+          padding: 0;
+          background: #ffffff;
+          color: #000000;
+        }
+
+        body * {
+          visibility: hidden !important;
+        }
+
+        body.print-ready #results,
+        body.print-ready #results * {
+          visibility: visible !important;
+        }
+
+        body.print-ready #results {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          border-radius: 0;
+          background: #ffffff;
+          box-shadow: none;
+          color: #000000;
+        }
+
+        body.print-ready #results .owner-summary-overview,
+        body.print-ready #results .result-item,
+        body.print-ready #results .cost-visual,
+        body.print-ready #results .schedule-timeline-summary,
+        body.print-ready #results .comparison-outcomes,
+        body.print-ready #results .comparison-option-card,
+        body.print-ready #results .comparison-chart,
+        body.print-ready #results .comparison-timeline,
+        body.print-ready #results .method-note {
+          break-inside: avoid;
+          page-break-inside: avoid;
+          border-color: #555555;
+          background: #ffffff;
+          color: #000000;
+        }
+
+        body.print-ready #results .result-item dd,
+        body.print-ready #results .budget-amount,
+        body.print-ready #results .owner-cost-summary {
+          color: #000000;
         }
       }
     </style>
@@ -754,6 +1030,52 @@
         <form id="calculator-form" novalidate>
           <div class="field-grid">
             <div class="field">
+              <label for="change-name">Change name</label>
+              <input
+                id="change-name"
+                name="changeName"
+                type="text"
+                autocomplete="off"
+                required
+                aria-describedby="change-name-hint change-name-error"
+              >
+              <p class="hint" id="change-name-hint">Enter a short name for the owner summary.</p>
+              <p class="field-error" id="change-name-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="baseline-budget">Shared baseline project budget <span class="unit">(USD)</span></label>
+              <input
+                id="baseline-budget"
+                name="baselineBudget"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                required
+                aria-describedby="baseline-budget-hint baseline-budget-error"
+              >
+              <p class="hint" id="baseline-budget-hint">Enter the project budget before this change.</p>
+              <p class="field-error" id="baseline-budget-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="planned-finish-date">Shared planned finish date <span class="unit">(date)</span></label>
+              <input
+                id="planned-finish-date"
+                name="plannedFinishDate"
+                type="date"
+                required
+                aria-describedby="planned-finish-date-hint planned-finish-date-error"
+              >
+              <p class="hint" id="planned-finish-date-hint">Both options use this planned finish date.</p>
+              <p class="field-error" id="planned-finish-date-error" hidden></p>
+            </div>
+          </div>
+
+          <fieldset id="option-a-fields" class="option-group">
+            <legend>Option A</legend>
+            <div class="field-grid">
+            <div class="field">
               <label for="material-cost">Material cost <span class="unit">(USD)</span></label>
               <input
                 id="material-cost"
@@ -764,7 +1086,7 @@
                 required
                 aria-describedby="material-cost-hint material-cost-error"
               >
-              <p class="hint" id="material-cost-hint">Enter a non-negative USD amount with up to two decimal places. Use a period for cents.</p>
+              <p class="hint" id="material-cost-hint">Enter Option A materials in USD, to the nearest cent.</p>
               <p class="field-error" id="material-cost-error" hidden></p>
             </div>
 
@@ -779,21 +1101,8 @@
                 required
                 aria-describedby="labor-cost-hint labor-cost-error"
               >
-              <p class="hint" id="labor-cost-hint">Enter a non-negative USD amount with up to two decimal places. Use a period for cents.</p>
+              <p class="hint" id="labor-cost-hint">Enter Option A labor in USD, to the nearest cent.</p>
               <p class="field-error" id="labor-cost-error" hidden></p>
-            </div>
-
-            <div class="field">
-              <label for="planned-finish-date">Planned finish date <span class="unit">(date)</span></label>
-              <input
-                id="planned-finish-date"
-                name="plannedFinishDate"
-                type="date"
-                required
-                aria-describedby="planned-finish-date-hint planned-finish-date-error"
-              >
-              <p class="hint" id="planned-finish-date-hint">Enter the current planned finish date. The revised date adds net calendar days.</p>
-              <p class="field-error" id="planned-finish-date-error" hidden></p>
             </div>
 
             <div class="field">
@@ -808,7 +1117,7 @@
                 required
                 aria-describedby="requested-delay-hint requested-delay-error"
               >
-              <p class="hint" id="requested-delay-hint">Enter a whole number of calendar days.</p>
+              <p class="hint" id="requested-delay-hint">Enter Option A's whole-number delay.</p>
               <p class="field-error" id="requested-delay-error" hidden></p>
             </div>
 
@@ -824,24 +1133,133 @@
                 required
                 aria-describedby="available-float-hint available-float-error"
               >
-              <p class="hint" id="available-float-hint">Schedule time available to absorb a delay.</p>
+              <p class="hint" id="available-float-hint">Option A schedule time available to absorb a delay.</p>
               <p class="field-error" id="available-float-error" hidden></p>
+            </div>
+            </div>
+          </fieldset>
+
+          <div class="option-toggle-row">
+            <div>
+              <label for="option-b-enabled">
+                <input id="option-b-enabled" type="checkbox" aria-controls="option-b-fields">
+                Compare with Option B
+              </label>
+              <p class="hint">Option B uses the same change name, baseline budget, and planned finish date.</p>
             </div>
           </div>
 
+          <fieldset id="option-b-fields" class="option-group" disabled hidden>
+            <legend>Option B</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="material-cost-b">Material cost <span class="unit">(USD)</span></label>
+                <input
+                  id="material-cost-b"
+                  name="materialCostB"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  required
+                  aria-describedby="material-cost-b-hint material-cost-b-error"
+                >
+                <p class="hint" id="material-cost-b-hint">Enter Option B materials in USD, to the nearest cent.</p>
+                <p class="field-error" id="material-cost-b-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="labor-cost-b">Labor cost <span class="unit">(USD)</span></label>
+                <input
+                  id="labor-cost-b"
+                  name="laborCostB"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  required
+                  aria-describedby="labor-cost-b-hint labor-cost-b-error"
+                >
+                <p class="hint" id="labor-cost-b-hint">Enter Option B labor in USD, to the nearest cent.</p>
+                <p class="field-error" id="labor-cost-b-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="requested-delay-b">Requested delay <span class="unit">(calendar days)</span></label>
+                <input
+                  id="requested-delay-b"
+                  name="requestedDelayDaysB"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  step="1"
+                  required
+                  aria-describedby="requested-delay-b-hint requested-delay-b-error"
+                >
+                <p class="hint" id="requested-delay-b-hint">Enter Option B's whole-number delay.</p>
+                <p class="field-error" id="requested-delay-b-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="available-float-b">Available float <span class="unit">(calendar days)</span></label>
+                <input
+                  id="available-float-b"
+                  name="availableFloatDaysB"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  step="1"
+                  required
+                  aria-describedby="available-float-b-hint available-float-b-error"
+                >
+                <p class="hint" id="available-float-b-hint">Option B schedule time available to absorb a delay.</p>
+                <p class="field-error" id="available-float-b-error" hidden></p>
+              </div>
+            </div>
+          </fieldset>
+
           <div class="actions">
+            <button class="secondary" id="load-demo" type="button">Load Demo</button>
             <button type="submit">Calculate impact</button>
             <button class="secondary" type="reset">Clear</button>
+            <button class="secondary" id="print-summary" type="button" disabled>Print owner summary</button>
           </div>
           <p class="form-error" id="form-error" role="alert" hidden></p>
         </form>
 
         <p class="empty-state" id="empty-state" role="status">
-          Enter all five values to see the estimate. Results appear after valid inputs are submitted.
+          Enter all required values to see the estimate. Results appear after valid inputs are submitted.
         </p>
 
         <section class="results" id="results" aria-labelledby="results-heading" aria-live="polite" hidden>
           <h2 id="results-heading">Estimate results</h2>
+          <section class="owner-summary-overview" id="owner-summary-overview" aria-labelledby="owner-summary-heading" hidden>
+            <h3 id="owner-summary-heading">Owner summary</h3>
+            <p class="owner-summary-change-name" id="owner-summary-change-name"></p>
+            <dl class="result-list owner-summary-facts">
+              <div class="result-item">
+                <dt>Baseline budget</dt>
+                <dd id="summary-baseline-budget"></dd>
+              </div>
+              <div class="result-item">
+                <dt>Direct cost increase</dt>
+                <dd id="summary-direct-cost-increase"></dd>
+              </div>
+              <div class="result-item">
+                <dt>Revised budget</dt>
+                <dd id="summary-revised-budget"></dd>
+              </div>
+              <div class="result-item">
+                <dt>Planned finish</dt>
+                <dd id="summary-planned-finish"></dd>
+              </div>
+              <div class="result-item">
+                <dt>Revised finish</dt>
+                <dd id="summary-revised-finish"></dd>
+              </div>
+            </dl>
+            <p class="method-note">
+              Available float is schedule time available to absorb a delay; this estimate assumes the entered float applies to this change.
+            </p>
+          </section>
           <section id="cost-results" aria-labelledby="cost-results-heading" hidden>
             <h3 id="cost-results-heading">Cost impact</h3>
             <dl class="result-list">
@@ -900,7 +1318,7 @@
               requested delay minus float used; the revised finish date is the planned finish date
               plus net days added.
             </p>
-            <section aria-labelledby="schedule-timeline-heading">
+            <section class="schedule-timeline-summary" aria-labelledby="schedule-timeline-heading">
               <h3 id="schedule-timeline-heading">Schedule timeline</h3>
               <p id="coincident-date-note" class="empty-state" role="status" hidden>
                 Planned and revised finish dates coincide; both markers are shown at the same position.
@@ -917,6 +1335,119 @@
                   <span>Revised finish: <time id="revised-finish-label"></time></span>
                 </div>
               </div>
+            </section>
+          </section>
+          <section class="comparison-results" id="comparison-results" aria-labelledby="comparison-results-heading" hidden>
+            <h3 id="comparison-results-heading">Option comparison</h3>
+            <div class="comparison-outcomes" aria-live="polite">
+              <p id="cost-comparison-result"></p>
+              <p id="finish-comparison-result"></p>
+              <p>Cost and finish are compared separately; no overall score or overall winner is assigned.</p>
+            </div>
+
+            <div class="comparison-option-grid">
+              <article class="comparison-option-card" aria-labelledby="comparison-option-a-heading">
+                <h4 id="comparison-option-a-heading">Option A</h4>
+                <dl class="comparison-facts">
+                  <dt>Direct cost increase</dt><dd id="comparison-a-direct"></dd>
+                  <dt>Revised budget</dt><dd id="comparison-a-budget"></dd>
+                  <dt>Requested delay</dt><dd id="comparison-a-requested"></dd>
+                  <dt>Float absorbed</dt><dd id="comparison-a-float"></dd>
+                  <dt>Net schedule delay</dt><dd id="comparison-a-net"></dd>
+                  <dt>Planned finish</dt><dd id="comparison-a-planned"></dd>
+                  <dt>Revised finish</dt><dd id="comparison-a-finish"></dd>
+                </dl>
+              </article>
+              <article class="comparison-option-card" aria-labelledby="comparison-option-b-heading">
+                <h4 id="comparison-option-b-heading">Option B</h4>
+                <dl class="comparison-facts">
+                  <dt>Direct cost increase</dt><dd id="comparison-b-direct"></dd>
+                  <dt>Revised budget</dt><dd id="comparison-b-budget"></dd>
+                  <dt>Requested delay</dt><dd id="comparison-b-requested"></dd>
+                  <dt>Float absorbed</dt><dd id="comparison-b-float"></dd>
+                  <dt>Net schedule delay</dt><dd id="comparison-b-net"></dd>
+                  <dt>Planned finish</dt><dd id="comparison-b-planned"></dd>
+                  <dt>Revised finish</dt><dd id="comparison-b-finish"></dd>
+                </dl>
+              </article>
+            </div>
+
+            <div class="comparison-chart-grid">
+              <figure class="comparison-chart">
+                <figcaption>Direct cost increases · shared scale</figcaption>
+                <p class="chart-note">Scale maximum: <strong id="comparison-direct-scale"></strong></p>
+                <div class="shared-cost-row">
+                  <div class="shared-cost-label"><span>Option A</span><strong id="comparison-a-total-label"></strong></div>
+                  <div class="cost-bar" id="comparison-a-cost-track" role="img">
+                    <span class="cost-bar-material" id="comparison-a-material-bar"></span>
+                    <span class="cost-bar-labor" id="comparison-a-labor-bar"></span>
+                  </div>
+                  <p class="shared-cost-values" id="comparison-a-cost-values"></p>
+                </div>
+                <div class="shared-cost-row">
+                  <div class="shared-cost-label"><span>Option B</span><strong id="comparison-b-total-label"></strong></div>
+                  <div class="cost-bar" id="comparison-b-cost-track" role="img">
+                    <span class="cost-bar-material" id="comparison-b-material-bar"></span>
+                    <span class="cost-bar-labor" id="comparison-b-labor-bar"></span>
+                  </div>
+                  <p class="shared-cost-values" id="comparison-b-cost-values"></p>
+                </div>
+                <p class="chart-note">Bar segments show materials and labor on the same scale; exact amounts are labeled.</p>
+              </figure>
+
+              <figure class="comparison-chart">
+                <figcaption>Project budgets · shared scale</figcaption>
+                <p class="chart-note">Scale maximum: <strong id="comparison-budget-scale"></strong></p>
+                <div class="budget-bars">
+                  <div class="budget-row">
+                    <span>Baseline</span>
+                    <div class="budget-track"><div class="budget-fill budget-fill-zero" id="comparison-baseline-bar"></div></div>
+                    <strong class="budget-amount" id="comparison-baseline-label"></strong>
+                  </div>
+                  <div class="budget-row">
+                    <span>Option A revised</span>
+                    <div class="budget-track"><div class="budget-fill budget-fill-zero" id="comparison-a-budget-bar"></div></div>
+                    <strong class="budget-amount" id="comparison-a-budget-label"></strong>
+                  </div>
+                  <div class="budget-row">
+                    <span>Option B revised</span>
+                    <div class="budget-track"><div class="budget-fill budget-fill-zero" id="comparison-b-budget-bar"></div></div>
+                    <strong class="budget-amount" id="comparison-b-budget-label"></strong>
+                  </div>
+                </div>
+              </figure>
+            </div>
+
+            <section class="comparison-timeline" aria-labelledby="comparison-timeline-heading">
+              <h4 id="comparison-timeline-heading">Schedule comparison timeline</h4>
+              <p class="chart-note">Both lanes use the same calendar-day scale.</p>
+              <div class="comparison-timeline-scale">
+                <span>Planned: <time id="comparison-timeline-start"></time></span>
+                <span>Latest revised: <time id="comparison-timeline-end"></time></span>
+              </div>
+              <div class="shared-cost-row">
+                <div class="shared-cost-label"><strong>Option A</strong></div>
+                <div class="comparison-timeline-track" id="comparison-a-timeline-track" role="img">
+                  <span class="comparison-timeline-marker comparison-planned-marker" id="comparison-a-planned-marker" aria-hidden="true"></span>
+                  <span class="comparison-timeline-marker comparison-revised-marker" id="comparison-a-revised-marker" aria-hidden="true"></span>
+                </div>
+                <div class="comparison-timeline-values">
+                  <span>Planned: <time id="comparison-a-timeline-planned"></time></span>
+                  <span>Revised: <time id="comparison-a-timeline-finish"></time></span>
+                </div>
+              </div>
+              <div class="shared-cost-row">
+                <div class="shared-cost-label"><strong>Option B</strong></div>
+                <div class="comparison-timeline-track" id="comparison-b-timeline-track" role="img">
+                  <span class="comparison-timeline-marker comparison-planned-marker" id="comparison-b-planned-marker" aria-hidden="true"></span>
+                  <span class="comparison-timeline-marker comparison-revised-marker" id="comparison-b-revised-marker" aria-hidden="true"></span>
+                </div>
+                <div class="comparison-timeline-values">
+                  <span>Planned: <time id="comparison-b-timeline-planned"></time></span>
+                  <span>Revised: <time id="comparison-b-timeline-finish"></time></span>
+                </div>
+              </div>
+              <p class="comparison-timeline-note" id="comparison-timeline-note" hidden></p>
             </section>
           </section>
         </section>
@@ -1097,6 +1628,24 @@
         return { ok: true, value: cents };
       }
 
+      function parseChangeName(rawValue) {
+        if (typeof rawValue !== "string" || rawValue.trim() === "") {
+          return failure("REQUIRED", "Enter a change name.", "changeName");
+        }
+        return { ok: true, value: rawValue.trim() };
+      }
+
+      function parseBaselineBudgetCents(rawValue) {
+        const result = parseUsdCents(rawValue);
+        if (!result.ok) {
+          const message = result.error.code === "REQUIRED"
+            ? "Enter the baseline project budget in USD."
+            : result.error.message;
+          return failure(result.error.code, message, "baselineBudget");
+        }
+        return result;
+      }
+
       function parseCalendarDays(rawValue, label) {
         const value = rawValue.trim();
         if (value === "") {
@@ -1162,18 +1711,15 @@
             laborCostCents === 0 ? "0%" : laborPercent + "%";
         }
 
+        const budgetScaleCents = Math.max(baselineBudgetCents, revisedBudgetCents);
         const baselineBar = document.getElementById("baseline-budget-bar");
-        baselineBar.style.width = "0%";
-        baselineBar.classList.add("budget-fill-zero");
-
         const revisedBar = document.getElementById("revised-budget-bar");
-        if (revisedBudgetCents === 0) {
-          revisedBar.style.width = "0%";
-          revisedBar.classList.add("budget-fill-zero");
-        } else {
-          revisedBar.style.width = "100%";
-          revisedBar.classList.remove("budget-fill-zero");
-        }
+        const baselinePercent = budgetScaleCents === 0 ? 0 : baselineBudgetCents / budgetScaleCents * 100;
+        const revisedPercent = budgetScaleCents === 0 ? 0 : revisedBudgetCents / budgetScaleCents * 100;
+        baselineBar.style.width = baselinePercent + "%";
+        baselineBar.classList.toggle("budget-fill-zero", baselineBudgetCents === 0);
+        revisedBar.style.width = revisedPercent + "%";
+        revisedBar.classList.toggle("budget-fill-zero", revisedBudgetCents === 0);
 
         document.getElementById("owner-cost-summary").textContent =
           "Owner summary: direct cost increase is " + formatUsd(totalCents) +
@@ -1188,11 +1734,26 @@
       const results = document.getElementById("results");
       const costResults = document.getElementById("cost-results");
       const scheduleResults = document.getElementById("schedule-results");
+      const comparisonResults = document.getElementById("comparison-results");
       const emptyState = document.getElementById("empty-state");
       const formError = document.getElementById("form-error");
-      const fieldIds = ["material-cost", "labor-cost", "planned-finish-date", "requested-delay", "available-float"];
-      const costFieldIds = ["material-cost", "labor-cost"];
-      const scheduleFieldIds = ["planned-finish-date", "requested-delay", "available-float"];
+      const ownerSummaryOverview = document.getElementById("owner-summary-overview");
+      const printSummaryButton = document.getElementById("print-summary");
+      const optionBToggle = document.getElementById("option-b-enabled");
+      const optionBFields = document.getElementById("option-b-fields");
+      const loadDemoButton = document.getElementById("load-demo");
+      const optionBFieldIds = ["material-cost-b", "labor-cost-b", "requested-delay-b", "available-float-b"];
+      const fieldIds = [
+        "change-name",
+        "baseline-budget",
+        "planned-finish-date",
+        "material-cost",
+        "labor-cost",
+        "requested-delay",
+        "available-float"
+      ].concat(optionBFieldIds);
+      const costFieldIds = ["baseline-budget", "material-cost", "labor-cost", "material-cost-b", "labor-cost-b"];
+      const scheduleFieldIds = ["planned-finish-date", "requested-delay", "available-float", "requested-delay-b", "available-float-b"];
 
       function setFieldError(inputId, message) {
         const input = document.getElementById(inputId);
@@ -1217,39 +1778,261 @@
       function showEmptyState() {
         costResults.hidden = true;
         scheduleResults.hidden = true;
+        comparisonResults.hidden = true;
+        results.classList.remove("comparison-mode");
+        ownerSummaryOverview.hidden = true;
+        printSummaryButton.disabled = true;
+        document.body.classList.remove("print-ready");
         formError.hidden = true;
         formError.textContent = "";
         syncResultsVisibility();
       }
 
       function syncResultsVisibility() {
-        const hasResults = !costResults.hidden || !scheduleResults.hidden;
+        const hasResults = !costResults.hidden || !scheduleResults.hidden || !comparisonResults.hidden;
         results.hidden = !hasResults;
         emptyState.hidden = hasResults || !formError.hidden;
+      }
+
+      function setOptionBEnabled(enabled) {
+        optionBToggle.checked = enabled;
+        optionBFields.hidden = !enabled;
+        optionBFields.disabled = !enabled;
+        comparisonResults.hidden = true;
+        results.classList.remove("comparison-mode");
+        formError.hidden = true;
+        formError.textContent = "";
+        document.body.classList.remove("print-ready");
+        if (!enabled) {
+          optionBFieldIds.forEach(function (inputId) {
+            document.getElementById(inputId).value = "";
+            setFieldError(inputId, "");
+          });
+        }
+        printSummaryButton.disabled = enabled || ownerSummaryOverview.hidden;
+        syncResultsVisibility();
+      }
+
+      function calendarDateDifferenceDays(firstDate, secondDate) {
+        function toUtcTimestamp(dateValue) {
+          const parts = dateValue.split("-").map(Number);
+          const date = new Date(0);
+          date.setUTCHours(0, 0, 0, 0);
+          date.setUTCFullYear(parts[0], parts[1] - 1, parts[2]);
+          return date.getTime();
+        }
+
+        return Math.abs(toUtcTimestamp(firstDate) - toUtcTimestamp(secondDate)) / 86400000;
+      }
+
+      function setScaledBarWidth(elementId, amountCents, scaleCents) {
+        const width = scaleCents === 0 ? 0 : amountCents / scaleCents * 100;
+        document.getElementById(elementId).style.width = width + "%";
+      }
+
+      function setComparisonDate(elementId, value) {
+        const element = document.getElementById(elementId);
+        element.textContent = value;
+        element.dateTime = value;
+      }
+
+      function renderOptionComparison(costA, scheduleA, costB, scheduleB) {
+        const costDifferenceCents = Math.abs(costA.totalCents - costB.totalCents);
+        const finishDifferenceDays = calendarDateDifferenceDays(
+          scheduleA.revisedFinishDate,
+          scheduleB.revisedFinishDate
+        );
+        const costResult = document.getElementById("cost-comparison-result");
+        const finishResult = document.getElementById("finish-comparison-result");
+
+        if (costDifferenceCents === 0) {
+          costResult.textContent =
+            "Cost tie: both options add " + formatUsd(costA.totalCents) +
+            "; difference: " + formatUsd(0) + ".";
+        } else if (costA.totalCents < costB.totalCents) {
+          costResult.textContent =
+            "Cost winner: Option A adds " + formatUsd(costDifferenceCents) +
+            " less than Option B.";
+        } else {
+          costResult.textContent =
+            "Cost winner: Option B adds " + formatUsd(costDifferenceCents) +
+            " less than Option A.";
+        }
+
+        if (finishDifferenceDays === 0) {
+          finishResult.textContent =
+            "Finish-date tie: both options finish on " + scheduleA.revisedFinishDate +
+            "; difference: " + formatCalendarDays(0) + ".";
+        } else if (scheduleA.revisedFinishDate < scheduleB.revisedFinishDate) {
+          finishResult.textContent =
+            "Option A finishes " + formatCalendarDays(finishDifferenceDays) +
+            " earlier than Option B.";
+        } else {
+          finishResult.textContent =
+            "Option B finishes " + formatCalendarDays(finishDifferenceDays) +
+            " earlier than Option A.";
+        }
+
+        document.getElementById("comparison-a-direct").textContent = formatUsd(costA.totalCents);
+        document.getElementById("comparison-a-budget").textContent = formatUsd(costA.revisedBudgetCents);
+        document.getElementById("comparison-a-requested").textContent = formatCalendarDays(scheduleA.requestedDelayDays);
+        document.getElementById("comparison-a-float").textContent = formatCalendarDays(scheduleA.floatUsedDays);
+        document.getElementById("comparison-a-net").textContent = formatCalendarDays(scheduleA.netDelayDays);
+        document.getElementById("comparison-b-direct").textContent = formatUsd(costB.totalCents);
+        document.getElementById("comparison-b-budget").textContent = formatUsd(costB.revisedBudgetCents);
+        document.getElementById("comparison-b-requested").textContent = formatCalendarDays(scheduleB.requestedDelayDays);
+        document.getElementById("comparison-b-float").textContent = formatCalendarDays(scheduleB.floatUsedDays);
+        document.getElementById("comparison-b-net").textContent = formatCalendarDays(scheduleB.netDelayDays);
+
+        setComparisonDate("comparison-a-planned", scheduleA.plannedFinishDate);
+        setComparisonDate("comparison-a-finish", scheduleA.revisedFinishDate);
+        setComparisonDate("comparison-b-planned", scheduleB.plannedFinishDate);
+        setComparisonDate("comparison-b-finish", scheduleB.revisedFinishDate);
+
+        const directScaleCents = Math.max(costA.totalCents, costB.totalCents);
+        const budgetScaleCents = Math.max(
+          costA.baselineBudgetCents,
+          costA.revisedBudgetCents,
+          costB.revisedBudgetCents
+        );
+        document.getElementById("comparison-direct-scale").textContent = formatUsd(directScaleCents);
+        document.getElementById("comparison-budget-scale").textContent = formatUsd(budgetScaleCents);
+        document.getElementById("comparison-a-total-label").textContent = formatUsd(costA.totalCents);
+        document.getElementById("comparison-b-total-label").textContent = formatUsd(costB.totalCents);
+        document.getElementById("comparison-a-cost-values").textContent =
+          "Materials " + formatUsd(costA.materialCostCents) + "; labor " +
+          formatUsd(costA.laborCostCents) + "; total " + formatUsd(costA.totalCents) + ".";
+        document.getElementById("comparison-b-cost-values").textContent =
+          "Materials " + formatUsd(costB.materialCostCents) + "; labor " +
+          formatUsd(costB.laborCostCents) + "; total " + formatUsd(costB.totalCents) + ".";
+        document.getElementById("comparison-a-cost-track").setAttribute(
+          "aria-label",
+          "Option A: materials " + formatUsd(costA.materialCostCents) +
+          ", labor " + formatUsd(costA.laborCostCents) +
+          ", total " + formatUsd(costA.totalCents)
+        );
+        document.getElementById("comparison-b-cost-track").setAttribute(
+          "aria-label",
+          "Option B: materials " + formatUsd(costB.materialCostCents) +
+          ", labor " + formatUsd(costB.laborCostCents) +
+          ", total " + formatUsd(costB.totalCents)
+        );
+
+        setScaledBarWidth("comparison-a-material-bar", costA.materialCostCents, directScaleCents);
+        setScaledBarWidth("comparison-a-labor-bar", costA.laborCostCents, directScaleCents);
+        setScaledBarWidth("comparison-b-material-bar", costB.materialCostCents, directScaleCents);
+        setScaledBarWidth("comparison-b-labor-bar", costB.laborCostCents, directScaleCents);
+
+        const budgetBars = [
+          ["comparison-baseline-bar", "comparison-baseline-label", costA.baselineBudgetCents],
+          ["comparison-a-budget-bar", "comparison-a-budget-label", costA.revisedBudgetCents],
+          ["comparison-b-budget-bar", "comparison-b-budget-label", costB.revisedBudgetCents]
+        ];
+        budgetBars.forEach(function (entry) {
+          setScaledBarWidth(entry[0], entry[2], budgetScaleCents);
+          const bar = document.getElementById(entry[0]);
+          bar.classList.toggle("budget-fill-zero", entry[2] === 0);
+          document.getElementById(entry[1]).textContent = formatUsd(entry[2]);
+        });
+
+        const latestFinish = scheduleA.revisedFinishDate > scheduleB.revisedFinishDate
+          ? scheduleA.revisedFinishDate
+          : scheduleB.revisedFinishDate;
+        const maximumNetDelayDays = Math.max(scheduleA.netDelayDays, scheduleB.netDelayDays);
+        const plannedPosition = maximumNetDelayDays === 0 ? 50 : 0;
+        const revisedPositionA = maximumNetDelayDays === 0
+          ? 50
+          : scheduleA.netDelayDays / maximumNetDelayDays * 100;
+        const revisedPositionB = maximumNetDelayDays === 0
+          ? 50
+          : scheduleB.netDelayDays / maximumNetDelayDays * 100;
+        setComparisonDate("comparison-timeline-start", scheduleA.plannedFinishDate);
+        setComparisonDate("comparison-timeline-end", latestFinish);
+        setComparisonDate("comparison-a-timeline-planned", scheduleA.plannedFinishDate);
+        setComparisonDate("comparison-a-timeline-finish", scheduleA.revisedFinishDate);
+        setComparisonDate("comparison-b-timeline-planned", scheduleB.plannedFinishDate);
+        setComparisonDate("comparison-b-timeline-finish", scheduleB.revisedFinishDate);
+
+        [
+          ["comparison-a-planned-marker", plannedPosition],
+          ["comparison-a-revised-marker", revisedPositionA],
+          ["comparison-b-planned-marker", plannedPosition],
+          ["comparison-b-revised-marker", revisedPositionB]
+        ].forEach(function (entry) {
+          document.getElementById(entry[0]).style.left = entry[1] + "%";
+        });
+        document.getElementById("comparison-a-timeline-track").setAttribute(
+          "aria-label",
+          "Option A planned finish " + scheduleA.plannedFinishDate +
+          "; revised finish " + scheduleA.revisedFinishDate
+        );
+        document.getElementById("comparison-b-timeline-track").setAttribute(
+          "aria-label",
+          "Option B planned finish " + scheduleB.plannedFinishDate +
+          "; revised finish " + scheduleB.revisedFinishDate
+        );
+
+        const timelineNote = document.getElementById("comparison-timeline-note");
+        const finishTie = scheduleA.revisedFinishDate === scheduleB.revisedFinishDate;
+        timelineNote.hidden = !finishTie;
+        timelineNote.textContent = finishTie
+          ? "Finish-date tie: both options finish on " + scheduleA.revisedFinishDate + "."
+          : "";
+        comparisonResults.hidden = false;
+        results.classList.add("comparison-mode");
       }
 
       form.addEventListener("submit", function (event) {
         event.preventDefault();
         formError.hidden = true;
         formError.textContent = "";
+        comparisonResults.hidden = true;
+        results.classList.remove("comparison-mode");
+        printSummaryButton.disabled = true;
+        document.body.classList.remove("print-ready");
         fieldIds.forEach(function (inputId) {
           setFieldError(inputId, "");
         });
 
+        const changeName = parseChangeName(document.getElementById("change-name").value);
+        const baselineBudget = parseBaselineBudgetCents(document.getElementById("baseline-budget").value);
         const costInputs = validateCostInputs(
           document.getElementById("material-cost").value,
           document.getElementById("labor-cost").value
         );
+        const optionBEnabled = optionBToggle.checked;
+        const costInputsB = optionBEnabled
+          ? validateCostInputs(
+            document.getElementById("material-cost-b").value,
+            document.getElementById("labor-cost-b").value
+          )
+          : null;
         const plannedDate = validateCalendarDate(document.getElementById("planned-finish-date").value);
         const delay = parseCalendarDays(document.getElementById("requested-delay").value, "Requested delay");
         const float = parseCalendarDays(document.getElementById("available-float").value, "Available float");
+        const delayB = optionBEnabled
+          ? parseCalendarDays(document.getElementById("requested-delay-b").value, "Option B requested delay")
+          : null;
+        const floatB = optionBEnabled
+          ? parseCalendarDays(document.getElementById("available-float-b").value, "Option B available float")
+          : null;
         const parsed = [
+          ["change-name", changeName],
+          ["baseline-budget", baselineBudget],
           ["material-cost", costInputs.material],
           ["labor-cost", costInputs.labor],
           ["planned-finish-date", plannedDate],
           ["requested-delay", delay],
           ["available-float", float]
         ];
+        if (optionBEnabled) {
+          parsed.push(
+            ["material-cost-b", costInputsB.material],
+            ["labor-cost-b", costInputsB.labor],
+            ["requested-delay-b", delayB],
+            ["available-float-b", floatB]
+          );
+        }
         let hasFieldErrors = false;
 
         parsed.forEach(function (entry) {
@@ -1261,44 +2044,95 @@
 
         costResults.hidden = true;
         scheduleResults.hidden = true;
+        ownerSummaryOverview.hidden = true;
         const errorMessages = [];
+        let costResult = null;
+        let scheduleResult = null;
+        let costResultB = null;
+        let scheduleResultB = null;
         if (hasFieldErrors) {
           errorMessages.push("Please correct the highlighted fields.");
         }
 
-        if (costInputs.ok) {
-          const cost = calculateCost({
+        if (costInputs.ok && baselineBudget.ok) {
+          costResult = calculateCost({
             materialCostCents: costInputs.materialCostCents,
             laborCostCents: costInputs.laborCostCents,
-            baselineBudgetCents: 0
+            baselineBudgetCents: baselineBudget.value
           });
-          if (cost.ok) {
-            renderCostVisual(cost);
-            document.getElementById("total-cost").textContent = formatUsd(cost.totalCents);
+          if (costResult.ok) {
+            renderCostVisual(costResult);
+            document.getElementById("total-cost").textContent = formatUsd(costResult.totalCents);
             costResults.hidden = false;
           } else {
-            errorMessages.push(cost.error.message);
+            errorMessages.push(costResult.error.message);
           }
         }
 
         if (plannedDate.ok && delay.ok && float.ok) {
-          const schedule = calculateScheduleImpact({
+          scheduleResult = calculateScheduleImpact({
             plannedFinishDate: plannedDate.value,
             requestedDelayDays: delay.value,
             availableFloatDays: float.value
           });
-          if (schedule.ok) {
-            document.getElementById("net-delay").textContent = formatCalendarDays(schedule.netDelayDays);
-            document.getElementById("requested-delay-result").textContent = formatCalendarDays(schedule.requestedDelayDays);
-            document.getElementById("float-used-result").textContent = formatCalendarDays(schedule.floatUsedDays);
-            document.getElementById("net-days-added-result").textContent = formatCalendarDays(schedule.netDelayDays);
-            renderScheduleTimeline(schedule);
+          if (scheduleResult.ok) {
+            document.getElementById("net-delay").textContent = formatCalendarDays(scheduleResult.netDelayDays);
+            document.getElementById("requested-delay-result").textContent = formatCalendarDays(scheduleResult.requestedDelayDays);
+            document.getElementById("float-used-result").textContent = formatCalendarDays(scheduleResult.floatUsedDays);
+            document.getElementById("net-days-added-result").textContent = formatCalendarDays(scheduleResult.netDelayDays);
+            renderScheduleTimeline(scheduleResult);
             scheduleResults.hidden = false;
           } else {
-            errorMessages.push(schedule.error.message);
+            errorMessages.push(scheduleResult.error.message);
           }
         }
 
+        const optionAValid = changeName.ok &&
+          baselineBudget.ok &&
+          costResult !== null && costResult.ok &&
+          scheduleResult !== null && scheduleResult.ok;
+        if (optionAValid) {
+          document.getElementById("owner-summary-change-name").textContent = changeName.value;
+          document.getElementById("summary-baseline-budget").textContent = formatUsd(costResult.baselineBudgetCents);
+          document.getElementById("summary-direct-cost-increase").textContent = formatUsd(costResult.totalCents);
+          document.getElementById("summary-revised-budget").textContent = formatUsd(costResult.revisedBudgetCents);
+          document.getElementById("summary-planned-finish").textContent = scheduleResult.plannedFinishDate;
+          document.getElementById("summary-revised-finish").textContent = scheduleResult.revisedFinishDate;
+          ownerSummaryOverview.hidden = false;
+        }
+
+        let comparisonValid = false;
+        if (
+          optionBEnabled &&
+          optionAValid &&
+          costInputsB.ok &&
+          delayB.ok &&
+          floatB.ok
+        ) {
+          costResultB = calculateCost({
+            materialCostCents: costInputsB.materialCostCents,
+            laborCostCents: costInputsB.laborCostCents,
+            baselineBudgetCents: baselineBudget.value
+          });
+          scheduleResultB = calculateScheduleImpact({
+            plannedFinishDate: plannedDate.value,
+            requestedDelayDays: delayB.value,
+            availableFloatDays: floatB.value
+          });
+          if (!costResultB.ok) {
+            errorMessages.push(costResultB.error.message);
+          }
+          if (!scheduleResultB.ok) {
+            errorMessages.push(scheduleResultB.error.message);
+          }
+          if (costResultB.ok && scheduleResultB.ok) {
+            renderOptionComparison(costResult, scheduleResult, costResultB, scheduleResultB);
+            comparisonValid = true;
+          }
+        }
+
+        printSummaryButton.disabled =
+          !optionAValid || (optionBEnabled && !comparisonValid);
         if (errorMessages.length > 0) {
           showFormError(errorMessages.join(" "));
         } else {
@@ -1312,21 +2146,69 @@
           setFieldError(input.id, "");
           formError.hidden = true;
           formError.textContent = "";
-          if (costFieldIds.indexOf(input.id) !== -1) {
-            costResults.hidden = true;
-          }
-          if (scheduleFieldIds.indexOf(input.id) !== -1) {
-            scheduleResults.hidden = true;
+          comparisonResults.hidden = true;
+          results.classList.remove("comparison-mode");
+          document.body.classList.remove("print-ready");
+          const isOptionBField = optionBFieldIds.indexOf(input.id) !== -1;
+          if (isOptionBField) {
+            printSummaryButton.disabled = true;
+          } else {
+            ownerSummaryOverview.hidden = true;
+            printSummaryButton.disabled = true;
+            if (costFieldIds.indexOf(input.id) !== -1) {
+              costResults.hidden = true;
+            }
+            if (scheduleFieldIds.indexOf(input.id) !== -1) {
+              scheduleResults.hidden = true;
+            }
           }
           syncResultsVisibility();
         }
+      });
+
+      optionBToggle.addEventListener("change", function () {
+        setOptionBEnabled(optionBToggle.checked);
       });
 
       form.addEventListener("reset", function () {
         fieldIds.forEach(function (inputId) {
           setFieldError(inputId, "");
         });
+        setOptionBEnabled(false);
         showEmptyState();
+      });
+
+      loadDemoButton.addEventListener("click", function () {
+        const demoValues = {
+          "change-name": "Electrical substitution",
+          "baseline-budget": "50000.00",
+          "planned-finish-date": "2026-12-18",
+          "material-cost": "1200.50",
+          "labor-cost": "799.50",
+          "requested-delay": "5",
+          "available-float": "2",
+          "material-cost-b": "1900.00",
+          "labor-cost-b": "850.00",
+          "requested-delay-b": "2",
+          "available-float-b": "2"
+        };
+        Object.keys(demoValues).forEach(function (inputId) {
+          document.getElementById(inputId).value = demoValues[inputId];
+        });
+        setOptionBEnabled(true);
+        form.requestSubmit();
+      });
+
+      printSummaryButton.addEventListener("click", function () {
+        window.print();
+      });
+
+      window.addEventListener("beforeprint", function () {
+        document.body.classList.toggle("print-ready", !printSummaryButton.disabled && !ownerSummaryOverview.hidden);
+      });
+
+      window.addEventListener("afterprint", function () {
+        document.body.classList.remove("print-ready");
       });
 
       function renderScheduleTimeline(schedule) {
