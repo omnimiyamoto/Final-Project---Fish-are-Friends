@@ -298,3 +298,33 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Checks run:** Setup validation cases 1-6 passed; `git diff --check` passed; the push of commit `9330299` succeeded.
 - **Unverified:** GitHub Pages publication.
 - **Worked:** Yes; commit `9330299` was committed and pushed to GitHub on `origin/main`.
+
+### Pull latest `main`
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Pull the latest version
+- **Changed:** Pulled `origin/main`; Git reported that the local branch was already up to date. The first attempt was blocked because the sandbox could not write `.git/FETCH_HEAD`; the authorized retry with elevated filesystem access succeeded.
+- **Checks run:** `spec.md` read. Pull completed successfully; repository setup validation cases 1-6 and app checks V1-V3 were not rerun because no project files changed.
+- **Unverified:** Repository setup cases 1-6, app checks V1-V3, GitHub Pages publication.
+- **Worked:** Yes; `origin/main` was already up to date.
+
+### User 2 ownership and branch setup
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Read AGENTS.md. Append my exact prompts, changes, actual checks, and outcomes to prompt-log/agent-2.md starting now. Keep my named chats/ archive for my actual export. Ask before executing terminal commands. My work is schedule calculations, the timeline, schedule validation, and README. Use my own feature branch.
+- **Changed:** Read AGENTS.md, spec.md, the User 2 log, and README. Created and switched to `user-2/schedule-timeline-readme`. No app, README, or chat archive content changed; the chat archive remains reserved for an actual export. The existing spec confirms mockup, cost, and schedule stages were accepted for minimal V1, while timelines remain excluded from V1 and require design and User 3 integration coordination.
+- **Checks run:** Read the listed project files; `git status --short --branch` showed `main` with the pre-existing User 2 prompt-log modification; `git branch --show-current` reported `main` before branch creation; `git switch -c user-2/schedule-timeline-readme` succeeded.
+- **Unverified:** Setup validation cases 1-6 and app checks V1-V3 were not rerun after this log update. No schedule/timeline implementation or README change was requested in this message.
+- **Worked:** Yes; User 2's feature branch is active.
+
+### Run setup validation
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Yes
+- **Changed:** Ran the spec's repository setup validation against the current User 2 branch. No project files were changed by the checks.
+- **Checks run:** Setup validation cases 1-6 passed: required files/folders exist; `prompts.md` links to all six named logs/archives; AGENTS identity and export guidance is present; `index.html` has the single-file V1 markers; this User 2 log contains the prompt and required record fields; all three named chat archives contain an awaiting-export notice. Current branch confirmed as `user-2/schedule-timeline-readme`.
+- **Unverified:** App checks V1-V3 and GitHub Pages publication; no app code changed.
+- **Worked:** Yes; all repository setup cases passed.
