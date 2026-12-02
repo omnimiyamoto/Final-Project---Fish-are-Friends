@@ -72,3 +72,18 @@ Build only Stage 1 from spec.md. Use a single root index.html with plain HTML, C
 - **Checks run:** All six setup validation cases passed after this entry was added. Browser checks passed at 1366x900, 390x844, and 320x740 with no horizontal overflow; the mockup has no interactive controls, and the existing V1 calculation and form still work. One initial browser assertion was case-sensitive against the uppercase CSS badge; the corrected assertion passed. `git diff --check` passed.
 - **Unverified:** Team approval and merge; GitHub Pages publication.
 - **Worked:** The static preview is separate from the working V1 calculator and responsive checks passed; awaiting diff review and team approval of the out-of-scope visuals before merge.
+
+## Entry 6
+
+- **Teammate:** User 3
+- **Name (`git config user.name`):** Alakai Gonsalves
+- **Prompt (verbatim):**
+
+```text
+After the cost and schedule stages merge, build only Stage 4. Connect the base form to the existing calculators and visuals without duplicating formulas. Show field-level errors and clear only results that depend on invalid inputs. Verify the opening state, keyboard use, and that results update after editing. Keep the first working version single-option.
+```
+
+- **Changed:** Stage 4 was deferred because the prerequisite merges are not complete. GitHub currently shows User 1's cost PR #1 open and User 2's `user-2/schedule-timeline-readme` branch unmerged. The existing V1 calculator remains on `main`; no application code changed. Switched to `user3/agent3-work` and recorded the request here.
+- **Checks run:** Read `AGENTS.md`, `spec.md`, and the current `index.html`; checked GitHub branches and pull requests; fetched origin and confirmed the User 3 branch was clean and synchronized before logging this request. All six setup validation cases passed after this entry was added. Existing V1-V3 browser checks passed for the opening state, direct and zero cost, delay below/equal/above float, invalid input and empty state; no runtime errors occurred.
+- **Unverified:** Stage 4 field-level dependency clearing, keyboard behavior, and edit-update checks (not run because the prerequisite merges are pending).
+- **Worked:** Stage 4 was intentionally deferred pending both requested merges; no code or formula changes were made.
