@@ -482,3 +482,25 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Checks run:** Setup validation cases 1-6 passed before commit; `git diff --check` passed; commit and push succeeded.
 - **Unverified:** Option B timeline work remains gated because `spec.md` has no Option B approval.
 - **Worked:** Yes; the gate record is on the remote feature branch.
+
+### Prepare root README and demo evidence
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Write or update root README.md with what the app does, intended users, how to open index.html locally, the published URL, example usage, and how to reproduce validation. Add actual app screenshots from 03_output with relative links. Show both the cost bars and timeline in the README. Check the deployed schedule on a phone. List my verified contributions and check the Agent 2 log and archive links. Prepare my demo portion explaining why five delay days with two days of float adds three days to the finish.
+- **Terminal authorization (verbatim):** Yes, run the demo prep
+- **Clarification (verbatim):** Document current total and timeline
+- **Changed:** Rewrote root `README.md` with app purpose/users, local opening steps, expected GitHub Pages URL and unverified status, example/demo math, validation reproduction, verified User 2 contributions, and direct User 2 prompt-log/archive links. Added actual local app screenshots `03_output/calculator-desktop.png` and `03_output/calculator-phone.png`, plus evidence captions in `03_output/README.md`. Current app has no separate cost bars; following the clarification, README documents the existing direct-cost total and schedule timeline. Removed the accidental screenshot probe file.
+- **Checks run:** README local links and image targets exist; User 2 log/archive links exist and the chat archive notice is intact; screenshot PNG dimensions are `1280×1544 px` and `390×2076 px`. Chrome mobile emulation reported viewport/document width `390/390 px`, direct cost `$199.75 USD`, requested delay `5 calendar days`, float used `2 calendar days`, net `3 calendar days`, planned finish `2026-01-31`, revised finish `2026-02-03`, and planned/revised markers `0%/100%`. Screenshots visually inspected. `git diff --check` passed. Setup cases 1-6 are being rerun after this log update.
+- **Unverified:** Deployed GitHub Pages URL and deployed phone flow; connection attempts to the expected URL failed from this environment. Real-device behavior outside Chrome emulation.
+- **Worked:** README and actual local screenshots are ready; the 390-pixel local phone layout check passed. The demo states that five requested calendar days minus two days of available float leaves three net calendar days and moves January 31, 2026 to February 3, 2026.
+
+### Commit and push README demo package
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** Commit and push
+- **Changed:** Reviewed the README, screenshot, evidence README, and User 2 prompt-log changes. Synced `user-2/schedule-timeline-readme` with `origin/main`; it was already up to date. Preparing to commit the README/demo package and push the feature branch.
+- **Checks run:** `git diff --check` passed; README local links and screenshots resolve; setup validation cases 1-6 are being rerun after this log update.
+- **Unverified:** Commit and push outcomes; deployed GitHub Pages remains unavailable from this environment.
+- **Worked:** Package is ready for commit and push.
