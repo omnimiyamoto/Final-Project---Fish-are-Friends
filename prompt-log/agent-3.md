@@ -147,3 +147,29 @@ ok. Use my hand checks for V1–V3. Enter each in the merged app and compare num
 - **Checks run:** V1 direct and zero cost; V2 delay below, equal to, and above float; V3 blank, negative, fractional, and over-precision values; `$0.30 USD` cent arithmetic and chart proportions; selective result clearing; and responsive behavior at 390 and 320 CSS pixels. All passed after retesting the bar-width assertion with a tolerance matching the browser's four-decimal CSS serialization. No runtime errors occurred.
 - **Unverified:** GitHub Pages deployment; Stage 5 nonzero baseline-budget input, complete owner summary, and print-preview cases V4-V6.
 - **Worked:** Yes; the requested integration evidence is recorded, including the initial assertion failure and its successful retest.
+
+## Entry 11
+
+- **Teammate:** User 3
+- **Name (`git config user.name`):** Alakai Gonsalves
+- **Prompt (verbatim):**
+
+```text
+After the owner summary passes, design an optional Option B using the same baseline. Discuss shared scales, exact dollar and day differences, ties, partial B behavior, and whether the print summary includes both options. Use our synthetic electrical substitution example. Both options use a $50,000 baseline and Dec 18, 2026 planned finish. A: $1,200.50 materials, $799.50 labor, 5 delay days, 2 float days. B: $1,900 materials, $850 labor, 2 delay days, 2 float days. Hand check: A increases cost $2,000 to $52,000 (4.00%) and finishes Dec 21. B increases cost $2,750 to $52,750 (5.50%) and finishes Dec 18. A costs $750 less and B finishes three days earlier. Have the team approve the spec and comparison case before implementation.
+```
+
+- **Changed:** Checked `spec.md` and the current app. The Stage 5 owner summary is still marked pending implementation and acceptance checks, and the app does not yet provide its required baseline-budget and planned-finish summary flow. Per User 3's clarification, deferred Option B design and implementation until the owner summary passes. No app or specification changes; this entry records the request and deferral.
+- **Checks run:** `git config user.name` returned `Alakai Gonsalves`; `git pull --ff-only origin main` reported already up to date. In the direct-browser app, the V1 cost check showed `$199.75 USD` with material/labor widths of `62.8285%`/`37.1715%`; V2 delay/float pairs `3/5`, `5/5`, and `8/5` returned `0`, `0`, and `3` calendar days, with revised finish dates matching the inputs; V3 blank fields showed five errors and no results, invalid cost retained schedule results, and invalid schedule retained cost results. Layout checks at `390 × 844` and `320 × 844` CSS pixels had no horizontal overflow; no runtime errors occurred.
+- **Unverified:** Stage 5 owner-summary implementation and V4-V6 acceptance/print-preview checks; Option B specification, comparison case, and team approval (deferred until the owner-summary gate passes); GitHub Pages deployment.
+- **Worked:** Yes; the unmet prerequisite was confirmed, no Option B implementation or unapproved spec change was made, and the request was deferred as directed.
+
+## Entry 12
+
+- **Teammate:** User 3
+- **Name (`git config user.name`):** Alakai Gonsalves
+- **Prompt (verbatim):** `can you just do it for me?`
+- **Clarification:** User selected `draft_design_now`: prepare the Option B proposal now, with no implementation before team approval.
+- **Changed:** Added a proposed Stage 6 Option B design and V7/V8 comparison checks to `spec.md`, explicitly pending team approval and completion of Stage 5. Defined shared project inputs, per-option cost/schedule inputs, shared cost/budget/timeline scales, exact deltas and tie handling, partial-B behavior, and single-/two-option print behavior. No app implementation changed.
+- **Checks run:** `git status --short --branch` showed only the prior `prompt-log/agent-3.md` edit; `git pull --ff-only origin main` reported already up to date. Hand-checked V7: A increases cost by `$2,000.00 USD` to `$52,000.00 USD` (`4.00%`) and finishes `3` calendar days after Dec 18, 2026; B increases cost by `$2,750.00 USD` to `$52,750.00 USD` (`5.50%`) and finishes on Dec 18, 2026. A costs `$750.00 USD` less; B finishes `3` calendar days earlier; the increase difference is `1.50` percentage points. The proposed shared-scale ratios were recalculated from those values. After the documentation edits, V1 browser results matched `$199.75 USD`, `62.8285%`/`37.1715%` material/labor widths, and `3` calendar days net with finish `2026-02-03`; V2 cases returned `0`, `0`, and `3` calendar days; V3 blank/invalid-field clearing passed; widths `390` and `320` CSS pixels had no horizontal overflow; no runtime errors occurred.
+- **Unverified:** Team approval of the proposed spec and comparison cases; Stage 5 V4-V6 acceptance and print-preview checks; Option B browser/print behavior (not implemented); GitHub Pages deployment.
+- **Worked:** Yes; the design proposal and hand-check case are documented for team review, and implementation remains blocked pending Stage 5 acceptance and explicit team approval.

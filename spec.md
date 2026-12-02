@@ -34,6 +34,7 @@ The app is a web app: use plain HTML, CSS, and JavaScript in the root `index.htm
 | User 2, 2026-11-30 | V1 inputs, interface, and errors: Define the shared input keys, integer-cent handling, function names, result/error shapes, blank state, and invalid-data behavior. | V1 implementation uses required blank-by-default inputs; USD amounts are parsed to integer cents; delay and float are non-negative whole calendar days. Calculation functions return structured success/error values and are callable independently before UI integration. | These are implementation choices needed for the authorized V1. Inputs are labeled, errors are shown, and stale results are cleared on edits. |
 | User 2, 2026-11-30 | V1 validation: Fill V1-V3 with synthetic inputs, independently calculated expected results, and browser/function verification. | V1-V3 are defined below with hand-checkable expected values and browser verification. | Fixtures are synthetic and expected values are independently calculated from the approved V1 formulas. |
 | User 1 (Jakob), 2026-12-01 | Design a print-ready owner summary with the change name, baseline, revised costs and finish, material/labor visual, timeline, and float assumption. Define behavior, spec updates, and print-preview checks before coding. | Approved as proposed: require the change name, baseline budget, and planned finish date; calculate revised budget as baseline plus direct materials/labor and revised finish as planned finish plus net delay after available float; show exact cost values, material/labor visual, delay timeline, and float assumption in a print-ready owner summary. | The owner needs a clear comparison of project baseline and revised budget/finish; the approved inputs and formulas make those comparisons calculable. |
+| User 3, 2026-12-02 | Propose an optional Option B comparison using the same baseline; define shared scales, exact cost/date differences, ties, partial-B behavior, print output, and a synthetic electrical-substitution case. | Proposed in the Option B section below; pending explicit team approval. No implementation is authorized by this proposal. | Consistent shared inputs and comparison rules are needed to prevent misleading visual scales, incomplete comparisons, or implied overall winners. |
 
 Earlier Pending entries record the review state before the relevant approvals. The decisions above resolve technical items only for minimal V1 and the approved owner-summary extension; owner approval workflow and unrelated future features remain pending.
 
@@ -100,6 +101,51 @@ The team approved this extension on 2026-12-01. This is a specification update o
 | V6: Print preview | V4 valid summary, US Letter portrait. | Print contains the same change name, baseline/revised amounts and dates, cost breakdown, timeline, and float assumption as the screen; no form controls, stale results, clipping, or color-only information. | Browser print-preview inspection; record observed page count and any layout defects. |
 
 The approved Stage 5 checks are not yet run. No print preview has been performed.
+
+### Proposed optional Stage 6: Option B comparison
+
+**Design proposal only; pending team approval. Do not implement until the Stage 5 owner summary passes its V4-V6 acceptance checks and the team explicitly approves this specification and comparison case.**
+
+#### Inputs and calculation behavior
+
+- Keep Option A as the required estimate. Option B is optional and is enabled explicitly by the user.
+- Enter the change name, baseline budget, and planned finish date once; these shared project values apply to both options. Do not allow separate baselines or planned finish dates for Option B.
+- Keep separate material cost, labor cost, requested delay, and available float inputs for each option. Reuse `calculateCost`, `calculateScheduleImpact`, and the approved date-only finish calculation independently for A and B; do not duplicate formulas.
+- Calculate each revised budget from the same baseline. Calculate each revised finish from the same planned finish and that option's net delay after float.
+- Derive the cost difference from exact integer cents and the finish-date difference from exact calendar dates. Display the dollar difference in USD and the finish difference in calendar days. If showing relative increases, calculate each against the shared baseline and distinguish percentage points from percent.
+- Compare cost and finish separately. A tie in one dimension is not an overall tie if the other dimension differs. Determine ties from exact cents or exact dates, not rounded labels; label tied dimensions plainly and do not assign an overall winner or composite score.
+
+#### Comparison scales and visuals
+
+- Use one shared direct-cost scale for both material/labor stacks, based on the greater of the two direct-cost increases. Segment lengths represent each component's actual amount on that scale; do not independently normalize each option to fill its bar. Keep exact material, labor, and total labels visible.
+- Use a separate shared project-budget scale for the common baseline and both revised budgets, based on the greatest of those three amounts. Keep exact baseline and revised USD labels visible.
+- Show both schedule lanes on the same calendar-day timeline, anchored to the shared planned finish and extending through the latest revised finish. Keep each option's requested delay, float absorbed, net delay, planned finish, and revised finish labeled with units; do not rescale each option's timeline independently.
+- Keep exact labels and meanings available without relying on color. If markers or bars overlap because values tie, retain labels for both options and identify the tie.
+
+#### Optional and partial Option B behavior
+
+- With Option B not enabled, show and print the valid Option A owner summary as a single-option estimate.
+- When Option B is enabled, require all four Option B-specific fields to be valid before showing any B result or A-versus-B comparison. Show field-level errors for missing or invalid B fields. Preserve a valid Option A result, but hide B results and comparison differences until B is complete.
+- If Option B is enabled but incomplete or invalid, withhold the printable owner summary rather than silently printing an A-only summary that omits the user's in-progress comparison. Restore A-only output when the user clears or disables Option B.
+
+#### Print behavior
+
+- If Option B is not enabled, print the existing valid Option A summary.
+- If Option B is complete and valid, print both options, the shared baseline and planned finish, exact option values, shared-scale visuals, exact dollar and calendar-day differences, and any dimension-specific tie labels.
+- If Option B is enabled but incomplete or invalid, print neither stale B results nor an A-only summary; require the user to complete or clear Option B first.
+
+#### Proposed owners and approval gate
+
+| Stage | Owner | Browser/print acceptance check | Status |
+|---|---|---|---|
+| Optional Option B comparison | User 1: cost comparison/scales; User 2: schedule comparison/timeline; User 3: form integration and print layout | Verify V7's hand-calculated amounts, dates, differences, and shared scales; verify V8's exact ties, partial-B behavior, and print gating. Review the specification and both cases as a team before implementation. | Proposed only; awaiting explicit team approval and completion of Stage 5 V4-V6. |
+
+#### Proposed comparison validation cases
+
+| Case | Inputs | Independent expected result | Verification |
+|---|---|---|---|
+| V7: Electrical substitution, A versus B | Shared baseline `$50,000.00 USD`; shared planned finish `2026-12-18`. A: materials `$1,200.50 USD`, labor `$799.50 USD`, requested delay `5` calendar days, float `2` calendar days. B: materials `$1,900.00 USD`, labor `$850.00 USD`, requested delay `2` calendar days, float `2` calendar days. | A direct increase is `$2,000.00 USD`; revised budget `$52,000.00 USD` (`4.00%` above baseline); net delay `3` calendar days; revised finish `2026-12-21`. B direct increase is `$2,750.00 USD`; revised budget `$52,750.00 USD` (`5.50%` above baseline); net delay `0` calendar days; revised finish `2026-12-18`. A costs `$750.00 USD` less; B finishes `3` calendar days earlier; B's increase is `1.50` percentage points higher. Shared direct-cost scale maximum: `$2,750.00 USD` (A total `72.7273%`, B total `100%`). Shared budget scale maximum: `$52,750.00 USD` (baseline `94.7867%`, A revised `98.5782%`, B revised `100%`). | Compare exact outputs and labels to the hand calculation; confirm both options use the same scales and planned-finish origin, and print preview includes both complete options and differences. |
+| V8: Ties and partial Option B | First, set B's materials, labor, requested delay, and float equal to A's V7 inputs. Then enable B with only its material field filled and leave its other required fields blank. | Equal A/B values produce a `$0.00 USD` cost difference and `0` calendar days' finish difference, labeled as dimension-specific ties with no overall winner. With partial B, show B field errors, retain valid A results, hide B results/differences, and withhold print until B is completed or cleared. Clearing B restores the printable A-only summary. | Verify exact tie labels and overlapping visual labels; verify A retention, B suppression, print gating, and recovery after clearing B. |
 
 ### Proposed index.html edit regions
 
