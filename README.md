@@ -1,80 +1,51 @@
 ﻿# Construction Change Order Cost Calculator
 
-A single-page calculator that helps a contractor prepare and explain the direct-cost and schedule effects of a proposed change. It reports the estimate for an owner to review; it does not approve or reject the change.
+A single-page tool for a contractor to prepare and explain a proposed construction change estimate. Owners can review the direct cost and schedule impact. The calculator informs that review; it does not approve or reject a change.
 
-## Intended users
+## What it does
 
-Contractors enter the change details and explain the estimate. Owners review the cost and schedule impact. The app labels units and explains how the cost and schedule results are calculated.
+- Adds material and labor costs and reports the direct-cost increase in US dollars (USD).
+- Accepts a planned finish date, a requested delay, and available schedule float. Float is schedule time available to absorb a delay.
+- Reports float used and net calendar days added, then calculates and displays the revised finish date on a timeline.
+- Validates money precision, whole calendar-day inputs, and real calendar dates; invalid entries show field errors and no estimate.
+- Includes a separate illustrative mockup above the working calculator. The mockup has example charts and values; it is static and does not calculate or feed the working form.
 
-## What the app does
+## Use the calculator
 
-- Adds material and labor costs and shows the direct-cost total in USD.
-- Accepts a planned finish date, requested delay, and available float in calendar days.
-- Applies float to the requested delay, then shows float used, net days added, and the revised finish date.
-- Shows planned and revised dates on a shared schedule timeline, including an explicit state when the dates coincide.
-- Validates real calendar dates and non-negative whole calendar-day counts.
+Open the published app or open [`index.html`](./index.html) directly in a modern browser. No packages, build step, or local server are required.
 
-The current app displays a direct-cost total; it does not render separate cost bars. The screenshots below show the current total and schedule timeline.
+In the working form, enter material cost and labor cost in USD, a planned finish date, requested delay in calendar days, and available float in calendar days. Select **Calculate impact** to review the direct-cost result, cost breakdown, float used, net days added, and planned and revised dates. Select **Clear** to reset the form. Editing an input hides the previous estimate until you calculate again.
 
-## Open locally
+For example, material cost of `$125.50 USD` plus labor cost of `$74.25 USD` produces a `$199.75 USD` direct-cost increase. With a planned finish of `2026-01-31`, a requested delay of `5 calendar days`, and `2 calendar days` of available float, the result is `3 calendar days` net delay and a revised finish of `2026-02-03`.
 
-Open the root [`index.html`](./index.html) directly in a modern browser, or double-click it in the file browser. No install, server, build step, or framework is required.
+## Run it
 
-## Published URL
-
-[Expected GitHub Pages URL](https://omnimiyamoto.github.io/Final-Project---Fish-are-Friends/)
-
-The deployed URL and deployed phone flow are **Unverified**: this environment could not connect to the site. The local app was checked in Chrome mobile emulation at a `390`-pixel CSS viewport; the result and timeline fit without horizontal overflow.
-
-## Example and demo portion
-
-Example inputs:
-
-- Material cost: `$125.50 USD`
-- Labor cost: `$74.25 USD`
-- Planned finish: `2026-01-31`
-- Requested delay: `5 calendar days`
-- Available float: `2 calendar days`
-
-The direct-cost result is `$199.75 USD`. Float absorbs `2` of the requested `5 calendar days`, leaving `5 - 2 = 3 calendar days` of net delay. Add those `3 calendar days` to the planned finish: February `1` is day `1`, February `2` is day `2`, and February `3` is day `3`. The revised finish is `2026-02-03`.
-
-**Demo script:** “The change requests five calendar days of additional work. The schedule has two calendar days of available float, which can absorb two of those days. Five requested days minus two days of float leaves three net days added. Starting from January 31, the revised finish date moves to February 3. The timeline shows both dates so the owner can see that shift.”
+- **GitHub Pages:** [Open the project site](https://omnimiyamoto.github.io/Final-Project---Fish-are-Friends/). The address is the repository's Pages URL; live availability was not verifiable from this environment.
+- **Local:** Open `index.html` directly in a browser. There is nothing to install.
 
 ## Screenshots
 
-These are full-page screenshots of the actual app with the example inputs above. The phone capture uses a `390`-pixel CSS viewport.
+The screenshots show the working calculator with the example values above. They show the calculator form and its results; the static illustrative mockup is a separate section on the page.
 
-![Desktop app showing the direct-cost total and schedule timeline](03_output/calculator-desktop.png)
+![Desktop view of the calculator with direct cost and schedule results](03_output/calculator-desktop.png)
 
-![Phone-sized app showing the direct-cost total and schedule timeline](03_output/calculator-phone.png)
+![Phone view of the calculator with direct cost and schedule results](03_output/calculator-phone.png)
 
-## Reproduce validation
+## Team contributions
 
-- [`spec.md`](./spec.md) records the V1 cost and schedule cases and the Stage 3 schedule contract.
-- [`02_validation/schedule.md`](./02_validation/schedule.md) includes sources, hand counts, expected and observed values, browser results, and steps for date, delay, float, leap-day, rollover, timeline, and monotonicity checks.
-- To independently check the schedule function, open `index.html`, open the browser developer console, and run:
+- **User 1:** Defined and implemented the cost calculation, cost result rendering, cost visuals, and cost validation cases. See the [User 1 contribution record](00_planning/user-1-contribution.md) and [User 1 prompt log](prompt-log/agent-1.md).
+- **User 2:** Defined and implemented the schedule and float calculations, date and calendar-day validation, date-only calendar arithmetic, schedule timeline, and schedule validation cases. See [schedule validation](02_validation/schedule.md) and the [User 2 prompt log](prompt-log/agent-2.md).
+- **User 3:** Built the page structure and shared form integration, added the static visual mockup, and worked on responsive presentation and app integration. See the [User 3 prompt log](prompt-log/agent-3.md).
 
-```js
-const result = calculateScheduleImpact({
-  plannedFinishDate: "2026-01-31",
-  requestedDelayDays: 5,
-  availableFloatDays: 2
-});
-console.assert(result.floatUsedDays === 2);
-console.assert(result.netDelayDays === 3);
-console.assert(result.revisedFinishDate === "2026-02-03");
-renderScheduleTimeline(result);
-console.assert(document.getElementById("revised-finish-label").textContent === "2026-02-03");
-```
+## Sources and data
 
-- Enter the same values in the form and confirm the rendered USD total, `3 calendar days` of net delay, and revised finish date.
+- The examples and validation fixtures use synthetic values documented in [`spec.md`](./spec.md), [`02_validation/cost.md`](02_validation/cost.md), and [`02_validation/schedule.md`](02_validation/schedule.md). The app does not use live project data or a third-party dataset.
+- The schedule validation references the [U.S. Naval Observatory's leap-year explanation](https://aa.usno.navy.mil/faq/leap_years) for Gregorian leap-year rules.
+- The app uses plain HTML, CSS, and JavaScript; it has no package dependencies.
 
-## Verified User 2 contributions
+## Validation and project records
 
-- Schedule calculation, separate date/day validation, date-only calendar arithmetic, and planned/revised timeline rendering in [`index.html`](./index.html).
-- V2/V3 and Stage 3 hand counts, browser checks, and integration feedback in [`02_validation/schedule.md`](./02_validation/schedule.md).
-- Schedule API, validation guidance, and demo instructions in this README and [`spec.md`](./spec.md).
-- User 2's exact prompt and check history: [`prompt-log/agent-2.md`](./prompt-log/agent-2.md).
-- User 2 chat export destination: [`chats/team-member-2.md`](./chats/team-member-2.md). It remains an empty destination until an actual export is supplied; no transcript is fabricated.
-
-See [`prompts.md`](./prompts.md) for the full prompt-log and chat-archive index, and [`AGENTS.md`](./AGENTS.md) for project workflow and feature ownership.
+- [`spec.md`](./spec.md) describes the product scope and validation cases.
+- [`02_validation/cost.md`](02_validation/cost.md) and [`02_validation/schedule.md`](02_validation/schedule.md) document hand calculations and verification status.
+- [`prompts.md`](./prompts.md) links to the three prompt logs and chat archive destinations.
+- [`AGENTS.md`](./AGENTS.md) documents project ownership and collaboration workflow.

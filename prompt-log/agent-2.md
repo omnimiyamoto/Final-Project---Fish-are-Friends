@@ -574,3 +574,40 @@ Append each User 2 request as a new entry. Include the teammate name, submitted 
 - **Checks run:** `git diff --check` passed; setup validation cases 1-6 rerun after this log update.
 - **Unverified:** Commit and push outcomes; browser behavior remains unverified as recorded above.
 - **Worked:** The verification entry is ready to publish.
+
+### Pull latest configured GitHub remotes
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** pull the latest
+- **Changed:** Ran `git pull --all`; fetched an update to `origin/user3/agent3-work` and new branches `origin/user3/option-b-spec-review` and `origin/user3/stage5-owner-summary`. The current branch was already up to date. No application files changed.
+- **Checks run:** Setup validation cases 1-6 passed after this log entry.
+- **Unverified:** No application/browser behavior was rerun because no app changes were pulled into the current branch.
+- **Worked:** Yes; configured remotes were fetched and the current branch required no merge.
+
+### Update root README documentation
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** I need you to fix&#x20;
+
+- **Documentation:** A `README.md` at the top of the repository with:
+  - What the app does and who it is for
+  - How to use it, with at least two screenshots
+  - How to run it: the GitHub Pages address, or the packages to install and the command to start it
+  - A report of how each team member contributed
+  - Links to any outside resources and data sources you used
+- **Changed:** Rewrote the top-level README to explain the app and intended users, calculator use, local and Pages run options, current static-mockup versus working-calculator distinction, two screenshot links, contributions from all three users, and synthetic data/external source links.
+- **Checks run:** README link targets, screenshot files, contribution references, published URL text, and cited source links checked; setup validation cases 1-6 passed.
+- **Unverified:** GitHub Pages live availability and whether the existing screenshots reflect the latest mockup additions; the README identifies the screenshots as captures of the working calculator only.
+- **Worked:** Documentation checklist is covered; Pages availability remains unverified.
+
+### Commit and push README documentation
+
+- **Teammate:** User 2
+- **Name:** User 2
+- **Prompt (verbatim):** commit and push
+- **Changed:** Preparing the top-level README update and this User 2 log entry for publication to `main`.
+- **Checks run:** `git diff --check` passed; README links, screenshots, and setup validation cases 1-6 are being rerun after this log update.
+- **Unverified:** Commit and push outcomes; GitHub Pages live availability remains unverified.
+- **Worked:** Documentation changes are ready for commit and push.
