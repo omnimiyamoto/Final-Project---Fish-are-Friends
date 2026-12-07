@@ -94,6 +94,72 @@
         gap: 1.25rem;
       }
 
+      .change-order-list {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .change-order-card {
+        min-width: 0;
+        padding: 1rem;
+        border: 1px solid #d8e6f4;
+        border-radius: 0.85rem;
+        background: #ffffff;
+      }
+
+      .change-order-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .change-order-heading h3 {
+        margin: 0;
+        color: #153f6c;
+        font-size: 1.05rem;
+      }
+
+      .change-order-heading button {
+        flex: 0 0 auto;
+      }
+
+      .change-order-output {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #d8e6f4;
+      }
+
+      .change-order-output h4 {
+        margin: 0 0 0.75rem;
+        color: #26364f;
+      }
+
+      .change-order-output-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem 1rem;
+        margin: 0;
+      }
+
+      .change-order-output-list div {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .change-order-output-list dt {
+        color: #526178;
+      }
+
+      .change-order-output-list dd {
+        margin: 0;
+        color: #153f6c;
+        font-weight: 750;
+        text-align: right;
+      }
+
       .field {
         min-width: 0;
       }
@@ -180,6 +246,11 @@
 
       button:hover {
         background: #174979;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
       }
 
       button.secondary {
@@ -269,7 +340,8 @@
       }
 
       .cost-bar-material,
-      .cost-bar-labor {
+      .cost-bar-labor,
+      .cost-bar-schedule {
         min-width: 0;
       }
 
@@ -281,9 +353,13 @@
         background: #6c96c4;
       }
 
+      .cost-bar-schedule {
+        background: #c58a27;
+      }
+
       .cost-breakdown {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 0.65rem;
         margin: 0.75rem 0 0;
       }
@@ -590,6 +666,10 @@
           grid-template-columns: 1fr;
         }
 
+        .change-order-output-list {
+          grid-template-columns: 1fr;
+        }
+
         .mockup-grid {
           grid-template-columns: 1fr;
         }
@@ -633,7 +713,7 @@
         <p class="eyebrow">Change-order estimate</p>
         <h1>Construction Change Order Calculator</h1>
         <p class="intro-copy">
-          Explain the direct cost increase and schedule delay for a proposed change.
+          Estimate direct costs and added schedule costs for one or more change orders.
           Available float is schedule time available to absorb a delay.
         </p>
       </header>
@@ -747,118 +827,139 @@
         </p>
       </section>
 
-      <!-- Existing integrated V1 calculator: User 1 owns cost calculation/rendering; User 2 owns schedule calculation/rendering. -->
+      <!-- Integrated calculator: User 1 owns cost calculation/rendering; User 2 owns schedule calculation/rendering. -->
       <section class="card" aria-labelledby="estimate-heading">
-        <h2 id="estimate-heading">Enter change details</h2>
+        <h2 id="estimate-heading">Enter change orders</h2>
         <form id="calculator-form" novalidate>
-          <div class="field-grid">
-            <div class="field">
-              <label for="material-cost">Material cost <span class="unit">(USD)</span></label>
-              <input
-                id="material-cost"
-                name="materialCost"
-                type="text"
-                inputmode="decimal"
-                autocomplete="off"
-                required
-                aria-describedby="material-cost-hint material-cost-error"
-              >
-              <p class="hint" id="material-cost-hint">Enter a non-negative USD amount with up to two decimal places. Use a period for cents.</p>
-              <p class="field-error" id="material-cost-error" hidden></p>
-            </div>
-
-            <div class="field">
-              <label for="labor-cost">Labor cost <span class="unit">(USD)</span></label>
-              <input
-                id="labor-cost"
-                name="laborCost"
-                type="text"
-                inputmode="decimal"
-                autocomplete="off"
-                required
-                aria-describedby="labor-cost-hint labor-cost-error"
-              >
-              <p class="hint" id="labor-cost-hint">Enter a non-negative USD amount with up to two decimal places. Use a period for cents.</p>
-              <p class="field-error" id="labor-cost-error" hidden></p>
-            </div>
-
-            <div class="field">
-              <label for="planned-finish-date">Planned finish date <span class="unit">(date)</span></label>
-              <input
-                id="planned-finish-date"
-                name="plannedFinishDate"
-                type="date"
-                required
-                aria-describedby="planned-finish-date-hint planned-finish-date-error"
-              >
-              <p class="hint" id="planned-finish-date-hint">Enter the current planned finish date. The revised date adds net calendar days.</p>
-              <p class="field-error" id="planned-finish-date-error" hidden></p>
-            </div>
-
-            <div class="field">
-              <label for="requested-delay">Requested delay <span class="unit">(calendar days)</span></label>
-              <input
-                id="requested-delay"
-                name="requestedDelayDays"
-                type="number"
-                inputmode="numeric"
-                min="0"
-                step="1"
-                required
-                aria-describedby="requested-delay-hint requested-delay-error"
-              >
-              <p class="hint" id="requested-delay-hint">Enter a whole number of calendar days.</p>
-              <p class="field-error" id="requested-delay-error" hidden></p>
-            </div>
-
-            <div class="field">
-              <label for="available-float">Available float <span class="unit">(calendar days)</span></label>
-              <input
-                id="available-float"
-                name="availableFloatDays"
-                type="number"
-                inputmode="numeric"
-                min="0"
-                step="1"
-                required
-                aria-describedby="available-float-hint available-float-error"
-              >
-              <p class="hint" id="available-float-hint">Schedule time available to absorb a delay.</p>
-              <p class="field-error" id="available-float-error" hidden></p>
-            </div>
+          <div class="field">
+            <label for="planned-finish-date">Project planned finish date <span class="unit">(date)</span></label>
+            <input
+              id="planned-finish-date"
+              name="plannedFinishDate"
+              type="date"
+              required
+              aria-describedby="planned-finish-date-hint planned-finish-date-error"
+            >
+            <p class="hint" id="planned-finish-date-hint">Each change order's revised finish is calculated independently from this date.</p>
+            <p class="field-error" id="planned-finish-date-error" hidden></p>
           </div>
 
+          <div class="change-order-list" id="change-orders"></div>
+          <template id="change-order-template">
+            <section class="change-order-card" data-change-order>
+              <div class="change-order-heading">
+                <h3 data-order-title></h3>
+                <button class="secondary" type="button" data-remove>Remove</button>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label data-label="materialCost">Material cost <span class="unit">(USD)</span></label>
+                  <input data-field="materialCost" type="text" inputmode="decimal" autocomplete="off" required>
+                  <p class="hint" data-hint="materialCost">Enter a non-negative USD amount with up to two decimal places.</p>
+                  <p class="field-error" data-error-for="materialCost" hidden></p>
+                </div>
+                <div class="field">
+                  <label data-label="laborCost">Labor cost <span class="unit">(USD)</span></label>
+                  <input data-field="laborCost" type="text" inputmode="decimal" autocomplete="off" required>
+                  <p class="hint" data-hint="laborCost">Enter a non-negative USD amount with up to two decimal places.</p>
+                  <p class="field-error" data-error-for="laborCost" hidden></p>
+                </div>
+                <div class="field">
+                  <label data-label="delayCostPerDay">Cost per net delay day <span class="unit">(USD per calendar day)</span></label>
+                  <input data-field="delayCostPerDay" type="text" inputmode="decimal" autocomplete="off" required>
+                  <p class="hint" data-hint="delayCostPerDay">Enter the cost for each calendar day beyond available float.</p>
+                  <p class="field-error" data-error-for="delayCostPerDay" hidden></p>
+                </div>
+                <div class="field">
+                  <label data-label="requestedDelayDays">Requested delay <span class="unit">(calendar days)</span></label>
+                  <input data-field="requestedDelayDays" type="number" inputmode="numeric" min="0" step="1" required>
+                  <p class="hint" data-hint="requestedDelayDays">Enter a whole number of calendar days.</p>
+                  <p class="field-error" data-error-for="requestedDelayDays" hidden></p>
+                </div>
+                <div class="field">
+                  <label data-label="availableFloatDays">Available float <span class="unit">(calendar days)</span></label>
+                  <input data-field="availableFloatDays" type="number" inputmode="numeric" min="0" step="1" required>
+                  <p class="hint" data-hint="availableFloatDays">Schedule time available to absorb a delay.</p>
+                  <p class="field-error" data-error-for="availableFloatDays" hidden></p>
+                </div>
+              </div>
+              <section class="change-order-output" data-order-output hidden>
+                <h4 data-output-title></h4>
+                <dl class="change-order-output-list">
+                  <div><dt>Direct cost increase</dt><dd data-value="directCost"></dd></div>
+                  <div><dt>Requested delay</dt><dd data-value="requestedDelay"></dd></div>
+                  <div><dt>Float used</dt><dd data-value="floatUsed"></dd></div>
+                  <div><dt>Net schedule impact</dt><dd data-value="netDelay"></dd></div>
+                  <div><dt>Schedule delay cost</dt><dd data-value="scheduleCost"></dd></div>
+                  <div><dt>Total cost increase</dt><dd data-value="totalIncrease"></dd></div>
+                  <div><dt>Planned finish</dt><dd data-value="plannedFinish"></dd></div>
+                  <div><dt>Revised finish if this change order applies alone</dt><dd data-value="revisedFinish"></dd></div>
+                </dl>
+                <div data-schedule-timeline role="img" aria-label="Timeline comparing planned and revised finish dates" hidden>
+                  <div style="position:relative; height:4.5rem; margin:1rem 0 0; border-bottom:2px solid #9aabc0;">
+                    <span data-planned-date-marker style="position:absolute; bottom:-0.4rem; left:0; width:0.75rem; height:1.1rem; border-left:3px solid #205b9b;"></span>
+                    <span data-revised-date-marker style="position:absolute; bottom:-0.4rem; left:100%; width:0.75rem; height:1.1rem; border-left:3px solid #b54708;"></span>
+                    <span data-planned-date-label style="position:absolute; top:0; left:0; color:#205b9b; font-weight:700;"></span>
+                    <span data-revised-date-label style="position:absolute; top:2rem; right:0; color:#b54708; font-weight:700; text-align:right;"></span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; gap:1rem; margin-top:0.5rem; color:#526178; font-size:0.88rem;">
+                    <span>Planned finish: <time data-planned-finish></time></span>
+                    <span>Revised finish: <time data-revised-finish></time></span>
+                  </div>
+                </div>
+                <p class="empty-state" data-coincident-date-note role="status" hidden>
+                  Planned and revised finish dates coincide; both markers are shown at the same position.
+                </p>
+              </section>
+            </section>
+          </template>
+
           <div class="actions">
-            <button type="submit">Calculate impact</button>
-            <button class="secondary" type="reset">Clear</button>
+            <button class="secondary" type="button" id="add-change-order">Add change order</button>
+            <button type="submit">Calculate change orders</button>
+            <button class="secondary" type="button" id="clear-change-orders">Clear all</button>
           </div>
           <p class="form-error" id="form-error" role="alert" hidden></p>
         </form>
 
         <p class="empty-state" id="empty-state" role="status">
-          Enter all five values to see the estimate. Results appear after valid inputs are submitted.
+          Enter the project planned finish date and all five values for each change order. One blank change order is ready when the app opens.
         </p>
 
         <section class="results" id="results" aria-labelledby="results-heading" aria-live="polite" hidden>
-          <h2 id="results-heading">Estimate results</h2>
+          <h2 id="results-heading">Sum of change orders</h2>
           <dl class="result-list">
             <div class="result-item">
-              <dt>Direct cost increase</dt>
+              <dt>Total direct cost increase</dt>
               <dd id="total-cost"></dd>
             </div>
             <div class="result-item">
-              <dt>Net schedule impact</dt>
-              <dd id="net-delay"></dd>
+              <dt>Total schedule delay cost</dt>
+              <dd id="schedule-cost"></dd>
+            </div>
+            <div class="result-item">
+              <dt>Total cost increase for all change orders</dt>
+              <dd id="total-impact"></dd>
+            </div>
+            <div class="result-item">
+              <dt>Sum of individual net-delay days</dt>
+              <dd id="sum-net-delay"></dd>
+            </div>
+            <div class="result-item">
+              <dt>Planned finish date for individual comparisons</dt>
+              <dd id="planned-finish-summary"></dd>
             </div>
             <div class="cost-visual" id="cost-visual">
-              <h3>Direct cost breakdown</h3>
-              <div class="cost-bar" aria-label="Materials and labor cost breakdown">
+              <h3>Total cost increase breakdown</h3>
+              <div class="cost-bar" aria-label="Materials, labor, and schedule delay cost breakdown">
                 <span class="cost-bar-material" id="material-bar"></span>
                 <span class="cost-bar-labor" id="labor-bar"></span>
+                <span class="cost-bar-schedule" id="schedule-bar"></span>
               </div>
               <div class="cost-breakdown">
                 <p><span>Materials</span><strong id="material-cost-amount">$0.00 USD</strong></p>
                 <p><span>Labor</span><strong id="labor-cost-amount">$0.00 USD</strong></p>
+                <p><span>Schedule delay</span><strong id="schedule-cost-amount">$0.00 USD</strong></p>
               </div>
               <div class="budget-bars">
                 <div class="budget-row">
@@ -876,48 +977,18 @@
             </div>
           </dl>
           <p class="method-note">
-            Direct cost is material cost plus labor cost. Float used is the smaller of requested delay
-            and available float. Net days added equal requested delay minus float used; the revised
-            finish date is the planned finish date plus net days added.
+            Each change order's schedule delay cost is its cost per net delay day multiplied by
+            its own net delay after float. The summed net-delay days are the sum of individual
+            estimates, not a combined project schedule impact. Each revised finish date assumes
+            that change order applies alone; no combined revised finish date is calculated.
           </p>
-          <section aria-labelledby="schedule-timeline-heading">
-            <h3 id="schedule-timeline-heading">Schedule timeline</h3>
-            <dl class="result-list">
-              <div class="result-item">
-                <dt>Requested delay</dt>
-                <dd id="requested-delay-result"></dd>
-              </div>
-              <div class="result-item">
-                <dt>Float used</dt>
-                <dd id="float-used-result"></dd>
-              </div>
-              <div class="result-item">
-                <dt>Net days added</dt>
-                <dd id="net-days-added-result"></dd>
-              </div>
-            </dl>
-            <p id="coincident-date-note" class="empty-state" role="status" hidden>
-              Planned and revised finish dates coincide; both markers are shown at the same position.
-            </p>
-            <div id="schedule-timeline" role="img" aria-label="Timeline comparing planned and revised finish dates" hidden>
-              <div style="position:relative; height:4.5rem; margin:1rem 0 0; border-bottom:2px solid #9aabc0;">
-                <span id="planned-date-marker" style="position:absolute; bottom:-0.4rem; left:0; width:0.75rem; height:1.1rem; border-left:3px solid #205b9b;"></span>
-                <span id="revised-date-marker" style="position:absolute; bottom:-0.4rem; left:100%; width:0.75rem; height:1.1rem; border-left:3px solid #b54708;"></span>
-                <span id="planned-date-label" style="position:absolute; top:0; left:0; color:#205b9b; font-weight:700;"></span>
-                <span id="revised-date-label" style="position:absolute; top:2rem; right:0; color:#b54708; font-weight:700; text-align:right;"></span>
-              </div>
-              <div style="display:flex; justify-content:space-between; gap:1rem; margin-top:0.5rem; color:#526178; font-size:0.88rem;">
-                <span>Planned finish: <time id="planned-finish-label"></time></span>
-                <span>Revised finish: <time id="revised-finish-label"></time></span>
-              </div>
-            </div>
-          </section>
         </section>
       </section>
 
       <p class="scope-note">
-        This estimate includes direct material and labor costs only. It does not calculate taxes,
-        markup, full critical-path impacts, or owner approval.
+        This estimate includes direct material and labor costs plus schedule delay costs and each
+        change order's independent finish date. It does not calculate a combined project finish,
+        taxes, markup, full critical-path impacts, or owner approval.
       </p>
     </main>
     <script>
@@ -939,6 +1010,12 @@
 
         const materialCostCents = inputs.materialCostCents;
         const laborCostCents = inputs.laborCostCents;
+        const netDelayDays = Object.prototype.hasOwnProperty.call(inputs, "netDelayDays")
+          ? inputs.netDelayDays
+          : 0;
+        const delayCostPerDayCents = Object.prototype.hasOwnProperty.call(inputs, "delayCostPerDayCents")
+          ? inputs.delayCostPerDayCents
+          : 0;
         const baselineBudgetCents = Object.prototype.hasOwnProperty.call(inputs, "baselineBudgetCents")
           ? inputs.baselineBudgetCents
           : 0;
@@ -949,6 +1026,12 @@
         if (!Number.isSafeInteger(laborCostCents) || laborCostCents < 0) {
           return failure("INVALID_LABOR_COST", "Labor cost must be a non-negative amount in cents.", "laborCost");
         }
+        if (!Number.isSafeInteger(netDelayDays) || netDelayDays < 0) {
+          return failure("INVALID_NET_DELAY_DAYS", "Net delay must be a non-negative whole number of calendar days.", "netDelayDays");
+        }
+        if (!Number.isSafeInteger(delayCostPerDayCents) || delayCostPerDayCents < 0) {
+          return failure("INVALID_DELAY_COST_PER_DAY", "Cost per net delay day must be a non-negative amount in cents.", "delayCostPerDay");
+        }
         if (!Number.isSafeInteger(baselineBudgetCents) || baselineBudgetCents < 0) {
           return failure("INVALID_BASELINE_BUDGET", "Baseline budget must be a non-negative amount in cents.", "baselineBudget");
         }
@@ -957,7 +1040,15 @@
         if (!Number.isSafeInteger(totalCents)) {
           return failure("COST_OUT_OF_RANGE", "The combined cost exceeds the supported range.", null);
         }
-        const revisedBudgetCents = baselineBudgetCents + totalCents;
+        const scheduleCostCents = netDelayDays * delayCostPerDayCents;
+        if (!Number.isSafeInteger(scheduleCostCents)) {
+          return failure("SCHEDULE_COST_OUT_OF_RANGE", "The schedule delay cost exceeds the supported range.", "delayCostPerDay");
+        }
+        const totalCostIncreaseCents = totalCents + scheduleCostCents;
+        if (!Number.isSafeInteger(totalCostIncreaseCents)) {
+          return failure("COST_OUT_OF_RANGE", "The total cost increase exceeds the supported range.", null);
+        }
+        const revisedBudgetCents = baselineBudgetCents + totalCostIncreaseCents;
         if (!Number.isSafeInteger(revisedBudgetCents)) {
           return failure("COST_OUT_OF_RANGE", "The revised budget exceeds the supported range.", null);
         }
@@ -965,6 +1056,10 @@
         return {
           ok: true,
           totalCents: totalCents,
+          scheduleCostCents: scheduleCostCents,
+          totalCostIncreaseCents: totalCostIncreaseCents,
+          netDelayDays: netDelayDays,
+          delayCostPerDayCents: delayCostPerDayCents,
           materialCostCents: materialCostCents,
           laborCostCents: laborCostCents,
           baselineBudgetCents: baselineBudgetCents,
@@ -1065,10 +1160,10 @@
       window.validateCalendarDays = validateCalendarDays;
       window.addCalendarDays = addCalendarDays;
 
-      function parseUsdCents(rawValue) {
+      function parseUsdCents(rawValue, label) {
         const value = rawValue.trim();
         if (value === "") {
-          return failure("REQUIRED", "Enter a material or labor cost in USD.", null);
+          return failure("REQUIRED", "Enter " + label + " in USD.", null);
         }
 
         const match = /^(\d+)(?:\.(\d{1,2}))?$/.exec(value);
@@ -1108,17 +1203,23 @@
         return days + (days === 1 ? " calendar day" : " calendar days");
       }
 
-      function validateCostInputs(materialRawValue, laborRawValue) {
-        const material = parseUsdCents(materialRawValue);
-        const labor = parseUsdCents(laborRawValue);
-        if (!material.ok || !labor.ok) {
+      function validateCostInputs(materialRawValue, laborRawValue, delayCostPerDayRawValue) {
+        const material = parseUsdCents(materialRawValue, "material cost");
+        const labor = parseUsdCents(laborRawValue, "labor cost");
+        const delayCostPerDay = parseUsdCents(
+          delayCostPerDayRawValue === undefined ? "0" : delayCostPerDayRawValue,
+          "cost per net delay day"
+        );
+        if (!material.ok || !labor.ok || !delayCostPerDay.ok) {
           return {
             ok: false,
             material: material,
             labor: labor,
+            delayCostPerDay: delayCostPerDay,
             errors: {
               materialCost: material.ok ? null : material.error.message,
-              laborCost: labor.ok ? null : labor.error.message
+              laborCost: labor.ok ? null : labor.error.message,
+              delayCostPerDay: delayCostPerDay.ok ? null : delayCostPerDay.error.message
             }
           };
         }
@@ -1126,33 +1227,44 @@
           ok: true,
           material: material,
           labor: labor,
+          delayCostPerDay: delayCostPerDay,
           materialCostCents: material.value,
-          laborCostCents: labor.value
+          laborCostCents: labor.value,
+          delayCostPerDayCents: delayCostPerDay.value
         };
       }
 
-      function renderCostVisual(cost) {
+      function renderCostVisual(cost, ownerSummaryText) {
         const materialCostCents = cost.materialCostCents;
         const laborCostCents = cost.laborCostCents;
+        const scheduleCostCents = cost.scheduleCostCents;
         const totalCents = cost.totalCents;
+        const totalCostIncreaseCents = cost.totalCostIncreaseCents;
         const baselineBudgetCents = cost.baselineBudgetCents;
         const revisedBudgetCents = cost.revisedBudgetCents;
 
         document.getElementById("material-cost-amount").textContent = formatUsd(materialCostCents);
         document.getElementById("labor-cost-amount").textContent = formatUsd(laborCostCents);
+        document.getElementById("schedule-cost-amount").textContent = formatUsd(scheduleCostCents);
         document.getElementById("baseline-budget-amount").textContent = formatUsd(baselineBudgetCents);
         document.getElementById("revised-budget-amount").textContent = formatUsd(revisedBudgetCents);
+        document.getElementById("schedule-cost").textContent = formatUsd(scheduleCostCents);
+        document.getElementById("total-impact").textContent = formatUsd(totalCostIncreaseCents);
 
-        if (totalCents === 0) {
+        if (totalCostIncreaseCents === 0) {
           document.getElementById("material-bar").style.width = "0%";
           document.getElementById("labor-bar").style.width = "0%";
+          document.getElementById("schedule-bar").style.width = "0%";
         } else {
-          const materialPercent = materialCostCents / totalCents * 100;
-          const laborPercent = laborCostCents / totalCents * 100;
+          const materialPercent = materialCostCents / totalCostIncreaseCents * 100;
+          const laborPercent = laborCostCents / totalCostIncreaseCents * 100;
+          const schedulePercent = scheduleCostCents / totalCostIncreaseCents * 100;
           document.getElementById("material-bar").style.width =
             materialCostCents === 0 ? "0%" : materialPercent + "%";
           document.getElementById("labor-bar").style.width =
             laborCostCents === 0 ? "0%" : laborPercent + "%";
+          document.getElementById("schedule-bar").style.width =
+            scheduleCostCents === 0 ? "0%" : schedulePercent + "%";
         }
 
         const baselineBar = document.getElementById("baseline-budget-bar");
@@ -1168,24 +1280,26 @@
           revisedBar.classList.remove("budget-fill-zero");
         }
 
-        document.getElementById("owner-cost-summary").textContent =
-          "Owner summary: direct cost increase is " + formatUsd(totalCents) +
-          ", with " + formatUsd(materialCostCents) + " in materials and " +
-          formatUsd(laborCostCents) + " in labor.";
+        document.getElementById("owner-cost-summary").textContent = ownerSummaryText ||
+          "Owner summary: total cost increase is " + formatUsd(totalCostIncreaseCents) +
+          ", including " + formatUsd(totalCents) + " in direct costs and " +
+          formatUsd(scheduleCostCents) + " in schedule delay costs.";
       }
 
       window.validateCostInputs = validateCostInputs;
       window.renderCostVisual = renderCostVisual;
 
       const form = document.getElementById("calculator-form");
+      const changeOrderContainer = document.getElementById("change-orders");
+      const changeOrderTemplate = document.getElementById("change-order-template");
       const results = document.getElementById("results");
       const emptyState = document.getElementById("empty-state");
       const formError = document.getElementById("form-error");
-      const fieldIds = ["material-cost", "labor-cost", "planned-finish-date", "requested-delay", "available-float"];
+      const fieldKeys = ["materialCost", "laborCost", "delayCostPerDay", "requestedDelayDays", "availableFloatDays"];
+      const plannedFinishInput = document.getElementById("planned-finish-date");
 
-      function setFieldError(inputId, message) {
-        const input = document.getElementById(inputId);
-        const error = document.getElementById(inputId + "-error");
+      function setGlobalFieldError(input, message) {
+        const error = document.getElementById(input.id + "-error");
         if (message) {
           input.setAttribute("aria-invalid", "true");
           error.textContent = message;
@@ -1197,81 +1311,284 @@
         }
       }
 
+      function setFieldError(row, fieldKey, message) {
+        const input = row.querySelector('[data-field="' + fieldKey + '"]');
+        const error = row.querySelector('[data-error-for="' + fieldKey + '"]');
+        if (message) {
+          input.setAttribute("aria-invalid", "true");
+          error.textContent = message;
+          error.hidden = false;
+        } else {
+          input.removeAttribute("aria-invalid");
+          error.textContent = "";
+          error.hidden = true;
+        }
+      }
+
+      function hideResults() {
+        results.hidden = true;
+        changeOrderContainer.querySelectorAll("[data-order-output]").forEach(function (output) {
+          output.hidden = true;
+        });
+      }
+
       function showFormError(message) {
         formError.textContent = message;
         formError.hidden = false;
-        results.hidden = true;
+        hideResults();
         emptyState.hidden = true;
       }
 
       function showEmptyState() {
         formError.hidden = true;
-        results.hidden = true;
+        hideResults();
         emptyState.hidden = false;
       }
 
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        formError.hidden = true;
-        fieldIds.forEach(function (inputId) {
-          setFieldError(inputId, "");
+      function updateRemoveButtons() {
+        const rows = changeOrderContainer.querySelectorAll("[data-change-order]");
+        rows.forEach(function (row) {
+          row.querySelector("[data-remove]").disabled = rows.length === 1;
         });
+      }
 
-        const costInputs = validateCostInputs(
-          document.getElementById("material-cost").value,
-          document.getElementById("labor-cost").value
+      function labelChangeOrderRow(row, orderNumber) {
+        const orderName = "Change order " + orderNumber;
+
+        row.querySelector("[data-order-title]").textContent = orderName;
+        row.querySelector("[data-output-title]").textContent = orderName + " results";
+        row.querySelector("[data-remove]").setAttribute("aria-label", "Remove " + orderName);
+
+        fieldKeys.forEach(function (fieldKey) {
+          const input = row.querySelector('[data-field="' + fieldKey + '"]');
+          const label = row.querySelector('[data-label="' + fieldKey + '"]');
+          const hint = row.querySelector('[data-hint="' + fieldKey + '"]');
+          const error = row.querySelector('[data-error-for="' + fieldKey + '"]');
+          const inputId = "change-order-" + orderNumber + "-" + fieldKey;
+          input.id = inputId;
+          input.name = "changeOrders[" + orderNumber + "][" + fieldKey + "]";
+          label.htmlFor = inputId;
+          hint.id = inputId + "-hint";
+          error.id = inputId + "-error";
+          input.setAttribute("aria-describedby", hint.id + " " + error.id);
+        });
+      }
+
+      function renumberChangeOrders() {
+        changeOrderContainer.querySelectorAll("[data-change-order]").forEach(function (row, index) {
+          labelChangeOrderRow(row, index + 1);
+        });
+      }
+
+      function addChangeOrderRow() {
+        const row = changeOrderTemplate.content.firstElementChild.cloneNode(true);
+        const orderNumber = changeOrderContainer.querySelectorAll("[data-change-order]").length + 1;
+        labelChangeOrderRow(row, orderNumber);
+        changeOrderContainer.appendChild(row);
+        updateRemoveButtons();
+        return row;
+      }
+
+      function calculateChangeOrder(row, plannedFinishDate) {
+        const value = function (fieldKey) {
+          return row.querySelector('[data-field="' + fieldKey + '"]').value;
+        };
+        const costs = validateCostInputs(
+          value("materialCost"),
+          value("laborCost"),
+          value("delayCostPerDay")
         );
-        const plannedDate = validateCalendarDate(document.getElementById("planned-finish-date").value);
-        const delay = parseCalendarDays(document.getElementById("requested-delay").value, "Requested delay");
-        const float = parseCalendarDays(document.getElementById("available-float").value, "Available float");
-        const parsed = [
-          ["material-cost", costInputs.material],
-          ["labor-cost", costInputs.labor],
-          ["planned-finish-date", plannedDate],
-          ["requested-delay", delay],
-          ["available-float", float]
+        const requestedDelay = parseCalendarDays(value("requestedDelayDays"), "Requested delay");
+        const availableFloat = parseCalendarDays(value("availableFloatDays"), "Available float");
+        const parsedFields = [
+          ["materialCost", costs.material],
+          ["laborCost", costs.labor],
+          ["delayCostPerDay", costs.delayCostPerDay],
+          ["requestedDelayDays", requestedDelay],
+          ["availableFloatDays", availableFloat]
         ];
         let hasErrors = false;
 
-        parsed.forEach(function (entry) {
+        parsedFields.forEach(function (entry) {
           if (!entry[1].ok) {
-            setFieldError(entry[0], entry[1].error.message);
+            setFieldError(row, entry[0], entry[1].error.message);
             hasErrors = true;
           }
         });
 
         if (hasErrors) {
-          showFormError("Please correct the highlighted fields. No estimate is shown until all values are valid.");
-          return;
+          return { ok: false };
+        }
+
+        const schedule = calculateScheduleImpact({
+          plannedFinishDate: plannedFinishDate,
+          requestedDelayDays: requestedDelay.value,
+          availableFloatDays: availableFloat.value
+        });
+        if (!schedule.ok) {
+          return { ok: false, error: schedule.error };
         }
 
         const cost = calculateCost({
-          materialCostCents: costInputs.materialCostCents,
-          laborCostCents: costInputs.laborCostCents,
+          materialCostCents: costs.materialCostCents,
+          laborCostCents: costs.laborCostCents,
+          delayCostPerDayCents: costs.delayCostPerDayCents,
+          netDelayDays: schedule.netDelayDays,
           baselineBudgetCents: 0
         });
         if (!cost.ok) {
-          showFormError(cost.error.message);
+          if (cost.error.field) {
+            setFieldError(row, cost.error.field, cost.error.message);
+            return { ok: false };
+          }
+          return { ok: false, error: cost.error };
+        }
+
+        return { ok: true, cost: cost, schedule: schedule };
+      }
+
+      function renderChangeOrderResult(row, result) {
+        row.querySelector('[data-value="directCost"]').textContent = formatUsd(result.cost.totalCents);
+        row.querySelector('[data-value="requestedDelay"]').textContent = formatCalendarDays(result.schedule.requestedDelayDays);
+        row.querySelector('[data-value="floatUsed"]').textContent = formatCalendarDays(result.schedule.floatUsedDays);
+        row.querySelector('[data-value="netDelay"]').textContent = formatCalendarDays(result.schedule.netDelayDays);
+        row.querySelector('[data-value="scheduleCost"]').textContent = formatUsd(result.cost.scheduleCostCents);
+        row.querySelector('[data-value="totalIncrease"]').textContent = formatUsd(result.cost.totalCostIncreaseCents);
+        row.querySelector('[data-value="plannedFinish"]').textContent = result.schedule.plannedFinishDate;
+        row.querySelector('[data-value="revisedFinish"]').textContent = result.schedule.revisedFinishDate;
+        renderScheduleTimeline(result.schedule, row);
+        row.querySelector("[data-order-output]").hidden = false;
+      }
+
+      function sumCostField(total, amount) {
+        const result = total + amount;
+        return Number.isSafeInteger(result) ? result : null;
+      }
+
+      function renderChangeOrderSummary(changeOrders) {
+        const totals = {
+          materialCostCents: 0,
+          laborCostCents: 0,
+          directCostCents: 0,
+          scheduleCostCents: 0,
+          totalCostIncreaseCents: 0,
+          netDelayDays: 0
+        };
+
+        for (const changeOrder of changeOrders) {
+          const cost = changeOrder.cost;
+          const values = {
+            materialCostCents: cost.materialCostCents,
+            laborCostCents: cost.laborCostCents,
+            directCostCents: cost.totalCents,
+            scheduleCostCents: cost.scheduleCostCents,
+            totalCostIncreaseCents: cost.totalCostIncreaseCents,
+            netDelayDays: changeOrder.schedule.netDelayDays
+          };
+
+          for (const key of Object.keys(totals)) {
+            const sum = sumCostField(totals[key], values[key]);
+            if (sum === null) {
+              return failure("TOTAL_OUT_OF_RANGE", "The sum across change orders exceeds the supported range.", null);
+            }
+            totals[key] = sum;
+          }
+        }
+
+        document.getElementById("total-cost").textContent = formatUsd(totals.directCostCents);
+        document.getElementById("schedule-cost").textContent = formatUsd(totals.scheduleCostCents);
+        document.getElementById("total-impact").textContent = formatUsd(totals.totalCostIncreaseCents);
+        document.getElementById("sum-net-delay").textContent = formatCalendarDays(totals.netDelayDays);
+        document.getElementById("planned-finish-summary").textContent =
+          changeOrders[0].schedule.plannedFinishDate;
+
+        renderCostVisual({
+          materialCostCents: totals.materialCostCents,
+          laborCostCents: totals.laborCostCents,
+          totalCents: totals.directCostCents,
+          scheduleCostCents: totals.scheduleCostCents,
+          totalCostIncreaseCents: totals.totalCostIncreaseCents,
+          baselineBudgetCents: 0,
+          revisedBudgetCents: totals.totalCostIncreaseCents
+        }, "All change orders increase costs by " + formatUsd(totals.totalCostIncreaseCents) +
+          ", including " + formatUsd(totals.directCostCents) + " in direct costs and " +
+          formatUsd(totals.scheduleCostCents) + " in schedule delay costs. The sum of individual " +
+          "net-delay days is " + formatCalendarDays(totals.netDelayDays) +
+          "; this is not a combined project schedule impact.");
+        return { ok: true };
+      }
+
+      document.getElementById("add-change-order").addEventListener("click", function () {
+        addChangeOrderRow();
+        showEmptyState();
+      });
+
+      document.getElementById("clear-change-orders").addEventListener("click", function () {
+        changeOrderContainer.textContent = "";
+        plannedFinishInput.value = "";
+        setGlobalFieldError(plannedFinishInput, "");
+        addChangeOrderRow();
+        showEmptyState();
+      });
+
+      changeOrderContainer.addEventListener("click", function (event) {
+        const removeButton = event.target.closest("[data-remove]");
+        if (!removeButton || changeOrderContainer.querySelectorAll("[data-change-order]").length === 1) {
           return;
         }
-        renderCostVisual(cost);
+        removeButton.closest("[data-change-order]").remove();
+        renumberChangeOrders();
+        updateRemoveButtons();
+        showEmptyState();
+      });
 
-        const schedule = calculateScheduleImpact({
-          plannedFinishDate: plannedDate.value,
-          requestedDelayDays: delay.value,
-          availableFloatDays: float.value
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        formError.hidden = true;
+        hideResults();
+        emptyState.hidden = true;
+        const plannedDate = validateCalendarDate(plannedFinishInput.value);
+        if (!plannedDate.ok) {
+          setGlobalFieldError(plannedFinishInput, plannedDate.error.message);
+          showFormError("Enter a valid project planned finish date before calculating.");
+          return;
+        }
+        setGlobalFieldError(plannedFinishInput, "");
+
+        const rows = Array.from(changeOrderContainer.querySelectorAll("[data-change-order]"));
+        const changeOrders = [];
+        let hasErrors = false;
+        let formErrorMessage = "";
+
+        rows.forEach(function (row) {
+          fieldKeys.forEach(function (fieldKey) {
+            setFieldError(row, fieldKey, "");
+          });
+          const result = calculateChangeOrder(row, plannedDate.value);
+          if (!result.ok) {
+            hasErrors = true;
+            if (result.error) {
+              formErrorMessage = result.error.message;
+            }
+            return;
+          }
+          changeOrders.push({ row: row, cost: result.cost, schedule: result.schedule });
         });
-        if (!schedule.ok) {
-          showFormError(schedule.error.message);
+
+        if (hasErrors) {
+          showFormError(formErrorMessage || "Please correct the highlighted fields. No estimate is shown until all change orders are valid.");
           return;
         }
 
-        document.getElementById("total-cost").textContent = formatUsd(cost.totalCents);
-        document.getElementById("net-delay").textContent = formatCalendarDays(schedule.netDelayDays);
-        document.getElementById("requested-delay-result").textContent = formatCalendarDays(schedule.requestedDelayDays);
-        document.getElementById("float-used-result").textContent = formatCalendarDays(schedule.floatUsedDays);
-        document.getElementById("net-days-added-result").textContent = formatCalendarDays(schedule.netDelayDays);
-        renderScheduleTimeline(schedule);
+        changeOrders.forEach(function (changeOrder) {
+          renderChangeOrderResult(changeOrder.row, changeOrder);
+        });
+        const summary = renderChangeOrderSummary(changeOrders);
+        if (!summary.ok) {
+          showFormError(summary.error.message);
+          return;
+        }
+
         formError.hidden = true;
         emptyState.hidden = true;
         results.hidden = false;
@@ -1279,27 +1596,25 @@
 
       form.addEventListener("input", function (event) {
         const input = event.target;
-        if (input instanceof HTMLInputElement && fieldIds.indexOf(input.id) !== -1) {
-          setFieldError(input.id, "");
+        const row = input.closest("[data-change-order]");
+        if (input instanceof HTMLInputElement && row) {
+          const fieldKey = input.dataset.field;
+          setFieldError(row, fieldKey, "");
+          showEmptyState();
+        } else if (input === plannedFinishInput) {
+          setGlobalFieldError(plannedFinishInput, "");
           showEmptyState();
         }
       });
 
-      form.addEventListener("reset", function () {
-        fieldIds.forEach(function (inputId) {
-          setFieldError(inputId, "");
-        });
-        showEmptyState();
-      });
-
-      function renderScheduleTimeline(schedule) {
-        const timeline = document.getElementById("schedule-timeline");
-        const plannedMarker = document.getElementById("planned-date-marker");
-        const revisedMarker = document.getElementById("revised-date-marker");
-        const plannedDateLabel = document.getElementById("planned-date-label");
-        const revisedDateLabel = document.getElementById("revised-date-label");
-        const plannedDate = document.getElementById("planned-finish-label");
-        const revisedDate = document.getElementById("revised-finish-label");
+      function renderScheduleTimeline(schedule, row) {
+        const timeline = row.querySelector("[data-schedule-timeline]");
+        const plannedMarker = row.querySelector("[data-planned-date-marker]");
+        const revisedMarker = row.querySelector("[data-revised-date-marker]");
+        const plannedDateLabel = row.querySelector("[data-planned-date-label]");
+        const revisedDateLabel = row.querySelector("[data-revised-date-label]");
+        const plannedDate = row.querySelector("[data-planned-finish]");
+        const revisedDate = row.querySelector("[data-revised-finish]");
         const coincident = schedule.plannedFinishDate === schedule.revisedFinishDate;
 
         plannedDateLabel.textContent = "Planned";
@@ -1308,7 +1623,8 @@
         revisedDate.textContent = schedule.revisedFinishDate;
         plannedDate.dateTime = schedule.plannedFinishDate;
         revisedDate.dateTime = schedule.revisedFinishDate;
-        timeline.setAttribute("aria-label", "Planned finish " + schedule.plannedFinishDate + "; revised finish " + schedule.revisedFinishDate);
+        timeline.setAttribute("aria-label", "Change order schedule: planned finish " + schedule.plannedFinishDate +
+          "; revised finish if this change order applies alone " + schedule.revisedFinishDate);
         plannedMarker.style.left = coincident ? "50%" : "0%";
         revisedMarker.style.left = coincident ? "50%" : "100%";
         plannedDateLabel.style.left = coincident ? "50%" : "0%";
@@ -1316,10 +1632,11 @@
         revisedDateLabel.style.right = coincident ? "auto" : "0";
         revisedDateLabel.style.left = coincident ? "50%" : "auto";
         revisedDateLabel.style.transform = coincident ? "translateX(0)" : "none";
-        document.getElementById("coincident-date-note").hidden = !coincident;
+        row.querySelector("[data-coincident-date-note]").hidden = !coincident;
         timeline.hidden = false;
       }
       window.renderScheduleTimeline = renderScheduleTimeline;
+      addChangeOrderRow();
     </script>
   </body>
 </html>

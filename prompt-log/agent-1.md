@@ -411,3 +411,61 @@ finish and merge my sections with the project
 - **Checks run:** Repository status and branch checks passed; the merge conflict in the responsive `index.html` CSS was resolved by retaining both mobile rule sets; `git diff --check` and conflict-marker checks passed before committing the merge.
 - **Unverified:** Node.js syntax execution was unavailable because `node` is not installed; browser rendering and print-preview checks remain unverified.
 - **Worked:** User 1's section is integrated into the local `main` branch. Final commit and push of this prompt-log entry are pending.
+
+## Entry 23
+
+- **Teammate:** User 1 (Agent One)
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+add a thing into our calcultions that lets you put a cost on days that push the project back and how that impacts the schedule cost
+```
+
+- **Team decisions:** Apply the entered rate to net delay days after available float and include schedule cost in total cost increase and revised budget. User 1 confirmed authorization to update the shared form and integration with User 3's region.
+- **Changed:** Added a required USD-per-calendar-day cost input; calculate schedule cost as net days times the rate; show direct cost, schedule cost, total increase, and revised amount; include schedule cost in the visual and owner summary. Updated the approved formula, validation cases, and this append-only log.
+- **Checks run:** Direct-browser tests confirmed the 8/5 requested/float case with a $250.00 USD/day rate returns 3 net days, $750.00 USD schedule cost, $199.75 USD direct cost, and $949.75 USD total increase. Pure-function tests confirmed a $250,000.00 USD baseline revises to $250,949.75 USD; requested/float boundaries 3/5, 5/5, and 8/5 yield 0, 0, and 3 net days; within-float cost is zero; blank/invalid rates show errors and hide results; unsafe multiplication returns `SCHEDULE_COST_OUT_OF_RANGE`. Zero and small-value outputs, component bar proportions, no browser page errors, and calculator fit at 375px were also checked.
+- **Unverified:** Full-page no-horizontal-overflow acceptance does not pass at 375px because the existing static mockup badge extends to 415px; the calculator form/results themselves fit. GitHub Pages deployment and Stage 5 print-preview acceptance remain unverified. No Git commands were run.
+- **Worked:** Yes; the delay-cost calculation and form work in direct-browser checks, and the feature is documented. The pre-existing mockup overflow remains out of scope.
+
+## Entry 24
+
+- **Teammate:** User 1 (Agent One)
+- **Name (`git config user.name`):** Jakob
+- **Prompt (verbatim):**
+
+```text
+show the one for each change order and then a sum change order. write the plan and then ask me before coding it
+```
+
+- **Team decisions:** User approved the plan: show each order and a sum; show both each order's net-delay days and the sum of those individual days. Interpret “from that time opening the application” as starting with one blank change order on launch, with additional rows addable/removable; no persistence across reloads.
+- **Changed:** Replaced the single-entry form with repeatable change-order rows, individual result summaries, a combined cost summary, and a sum of individual net-delay days explicitly labeled as not being a combined project schedule impact. Added overflow handling, mobile layout rules, updated the specification and validation cases, and refreshed the README.
+- **Checks run:** Browser tests confirmed one blank row on launch; two independently calculated orders show direct costs `$199.75` and `$3.00`, schedule costs `$750.00` and `$0.00`, and total increases `$949.75` and `$3.00`. Combined values are `$202.75` direct, `$750.00` schedule, `$952.75` total/revised, and 3 summed individual net-delay days. Add/remove/clear, row renumbering, unique/associated input IDs, invalid-row stale-result clearing, aggregate safe-integer overflow, no runtime page errors, and two-order layout at 375px were checked.
+- **Unverified:** The full document still overflows a 375px viewport because of the pre-existing static mockup badge; the calculator rows and summary fit. GitHub Pages deployment and print-preview behavior remain unverified. No Git commands were run.
+- **Worked:** Yes; per-order results and aggregate outputs match the hand calculations in the browser.
+
+## Entry 24 - Validation update
+
+- **Checks run:** Rechecked the multi-order form after final integration: all-zero costs show `$0.00 USD` and zero-width bars; the two-order summary still reports `$952.75 USD` and 3 individual net-delay days; aggregate bar widths total approximately 100%; no browser page errors occurred.
+- **Unverified:** Full-page mobile overflow, GitHub Pages deployment, and print preview remain as recorded above.
+- **Worked:** Yes; the final integrated form passed the zero and aggregate browser checks.
+
+## Entry 25
+
+- **Teammate:** User 1 (Agent One)
+- **Name (`git config user.name`):** Jakob
+- **Prompts (verbatim):**
+
+```text
+ok push and commit
+```
+
+```text
+when you finish that commit and push
+```
+
+- **Decision:** User selected `per_order_only` for revised finish dates: display each order's individual revised finish and do not calculate one combined revised finish date.
+- **Changed:** Resolved the rebase with the incoming planned-finish feature preserved. Connected the shared planned finish date to each order's schedule calculation and per-order timeline; kept aggregate cost and summed-day totals without an aggregate finish date. Updated the README, specification, cost validation, and this log.
+- **Checks run:** Browser loaded the merged page with one blank order and no page errors; two change orders displayed the expected individual costs and finish dates with exact aggregate values; a missing planned date showed an error and hid results; leap-day arithmetic returned `2024-02-29`; equal finish dates showed the overlap note; an invalid added row cleared stale results; two orders and summary fit at 375px.
+- **Unverified:** GitHub Pages publication and print-preview acceptance remain unverified. Rebase and push were pending when this entry was recorded.
+- **Worked:** Yes; the date-aware per-order calculations and aggregate behavior passed the browser checks.

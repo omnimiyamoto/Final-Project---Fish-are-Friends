@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Help a contractor explain to an owner how a proposed construction change affects direct material and labor costs and net schedule delay. Available float is schedule time available to absorb a delay. Minimal V1 reports net delay after float and does not calculate a revised finish date. A team-approved next stage adds a print-ready owner summary with baseline/revised budget and finish comparisons.
+Help a contractor explain to an owner how one or more construction change orders affect direct material and labor costs, net schedule delay, and schedule delay costs. Available float is schedule time available to absorb a delay. Delay costs apply only to each change order's net delay after float. The calculator reports each change order separately and sums costs and individual net-delay days; summed days are not represented as a combined project schedule impact. Each change order's revised finish date is calculated independently from the shared planned finish date; the calculator does not calculate one combined revised finish date. A team-approved next stage adds a print-ready owner summary with baseline/revised budget and finish comparisons.
 
 The app is a web app: use plain HTML, CSS, and JavaScript in the root `index.html`. It must open directly in a browser and be publishable through GitHub Pages without a build step.
 
@@ -34,8 +34,11 @@ The app is a web app: use plain HTML, CSS, and JavaScript in the root `index.htm
 | User 2, 2026-11-30 | V1 inputs, interface, and errors: Define the shared input keys, integer-cent handling, function names, result/error shapes, blank state, and invalid-data behavior. | V1 implementation uses required blank-by-default inputs; USD amounts are parsed to integer cents; delay and float are non-negative whole calendar days. Calculation functions return structured success/error values and are callable independently before UI integration. | These are implementation choices needed for the authorized V1. Inputs are labeled, errors are shown, and stale results are cleared on edits. |
 | User 2, 2026-11-30 | V1 validation: Fill V1-V3 with synthetic inputs, independently calculated expected results, and browser/function verification. | V1-V3 are defined below with hand-checkable expected values and browser verification. | Fixtures are synthetic and expected values are independently calculated from the approved V1 formulas. |
 | User 1 (Jakob), 2026-12-01 | Design a print-ready owner summary with the change name, baseline, revised costs and finish, material/labor visual, timeline, and float assumption. Define behavior, spec updates, and print-preview checks before coding. | Approved as proposed: require the change name, baseline budget, and planned finish date; calculate revised budget as baseline plus direct materials/labor and revised finish as planned finish plus net delay after available float; show exact cost values, material/labor visual, delay timeline, and float assumption in a print-ready owner summary. | The owner needs a clear comparison of project baseline and revised budget/finish; the approved inputs and formulas make those comparisons calculable. |
+| User 1 (Jakob), 2026-12-07 | Add an input for the cost of schedule-delay days and show how it changes the cost estimate. | Apply the entered USD-per-calendar-day rate to net delay days after float, and include the resulting schedule cost in total cost increase and revised budget. | Days absorbed by available float do not push the finish and therefore do not incur the added schedule-delay cost. |
+| User 1 (Jakob), 2026-12-07 | Show each change order separately, followed by a sum of the change orders; show both individual and summed net-delay days. | Start with one blank change order on app launch; allow change-order rows to be added and removed. Show each row's direct cost, net delay, schedule cost, and total increase, followed by summed costs and the sum of individual net-delay days. Do not label the day sum as a combined project delay. No persistence across reloads is added. | Per-order results preserve cost attribution; the totals provide a combined estimate without implying that schedule days from separate changes necessarily combine into one project delay. |
+| User 1 (Jakob), 2026-12-07 | Choose whether revised finish dates should be combined across change orders. | Show each order's revised finish date as if that order applies alone; do not calculate a combined revised finish date. | The available inputs describe separate order impacts, not their combined project critical-path relationship. |
 
-Earlier Pending entries record the review state before the relevant approvals. The decisions above resolve technical items only for minimal V1 and the approved owner-summary extension; owner approval workflow and unrelated future features remain pending.
+Earlier Pending entries record the review state before the relevant approvals. The decisions above resolve technical items only for minimal V1, multiple change orders, schedule delay costing, and the approved owner-summary extension; owner approval workflow and unrelated future features remain pending.
 
 ## Build Stages and Integration Plan
 
@@ -51,28 +54,28 @@ Earlier Pending entries record the review state before the relevant approvals. T
 | Stage | Owner | Browser acceptance check | Status |
 |---|---|---|---|
 | Mockup and page shell | User 3 | Open the root page directly in a browser. Confirm the V1 page renders, labels and initial/empty states are visible, the narrow-phone layout is usable, and there are no runtime errors. | Approved for minimal V1; browser check run for this implementation. |
-| Cost calculation | User 1 | Exercise `calculateCost` with V1 before connecting it to the UI; confirm the browser-rendered amount and validation state match the independent expected answer in integer cents and USD. | Approved for minimal V1; browser check run for this implementation. |
-| Schedule calculation | User 2 | Exercise `calculateScheduleImpact` with V2 before connecting it to the UI; confirm the rendered net delay matches the independently calculated calendar-day result. | Approved for minimal V1; browser check run for this implementation. |
-| Integration and release check | User 3, with User 1 and User 2 verifying their features | Open the integrated page directly in a browser. Run V1-V3 at desktop and narrow-phone widths; confirm labels, outputs, errors, empty states, and no horizontal overflow or runtime errors. | Approved for minimal V1; direct-browser checks run. GitHub Pages publication remains unverified. |
+| Cost calculation | User 1 | Exercise `calculateCost` for each change order with direct costs and its per-net-delay-day rate; confirm per-order results, aggregate costs, summed net days, revised amount, and field validation against independent integer-cent answers in the browser. | Delay-cost and two-change-order aggregate form verified in browser. |
+| Schedule calculation | User 2 | Exercise `calculateScheduleImpact` with V2 before connecting it to the UI; confirm the rendered net delay matches the independently calculated calendar-day result. | Net delay, float used, individual revised finish dates, and timelines verified in the browser. |
+| Integration and release check | User 3, with User 1 and User 2 verifying their features | Open the integrated page directly in a browser. Run V1-V3, delay-cost, and multiple-change-order cases at desktop and narrow-phone widths; confirm labels, outputs, errors, empty states, and no horizontal overflow or runtime errors. | Browser checks verified two per-order results and revised dates, aggregate totals, validation, and calculator layout at 375px. Full-page horizontal overflow persists in the static mockup badge; GitHub Pages publication remains unverified. |
 
 ### Approved next stage: Print-ready owner summary
 
-The team approved this extension on 2026-12-01. This is a specification update only; implementation must wait until the Stage 5 behavior and acceptance checks are reviewed and the owners coordinate their shared-file regions.
+The team approved this extension on 2026-12-01. The schedule date calculation and per-order timeline are implemented as Stage 3; the baseline-budget comparison, named owner summary, and print-ready behavior below remain pending implementation and their acceptance checks.
 
 #### Behavior and inputs
 
 - Require a trimmed, non-empty change name.
 - Add a required baseline project budget in USD. Parse it with the existing non-negative, up-to-two-decimal-place money rules and represent it in integer cents.
-- Add a required planned finish date using an ISO calendar date (`YYYY-MM-DD`). Do not interpret the date as a time or apply a timezone.
-- Continue to require material cost, labor cost, requested delay, and available float from V1. Delay and float remain non-negative whole calendar days.
-- Keep direct cost equal to material plus labor. Calculate revised budget as `baselineBudgetCents + materialCostCents + laborCostCents`, rejecting any unsafe integer result.
+- Reuse the required project planned finish date using an ISO calendar date (`YYYY-MM-DD`). Do not interpret the date as a time or apply a timezone.
+- Continue to require material cost, labor cost, requested delay, and available float from V1. Add a required cost per net delay day in USD per calendar day; parse all money inputs to integer cents. Delay and float remain non-negative whole calendar days.
+- Keep direct cost equal to material plus labor. Calculate schedule cost as `netDelayDays * delayCostPerDayCents`, where `netDelayDays = max(0, requestedDelayDays - availableFloatDays)`. Calculate total cost increase as direct cost plus schedule cost, and revised budget as `baselineBudgetCents + totalCostIncreaseCents`; reject any unsafe integer result.
 - Keep net delay equal to `max(0, requestedDelayDays - availableFloatDays)` and float absorbed equal to `min(requestedDelayDays, availableFloatDays)`. Calculate revised finish by adding net delay calendar days to planned finish using Gregorian date-only arithmetic. Weekends and holidays are not excluded.
 - Blank or invalid required values show field-specific errors and no stale or printable estimate.
 
 #### Owner summary and print behavior
 
-- Show the change name, baseline budget, direct cost increase, revised budget, planned finish, revised finish, requested delay, float absorbed, and net delay. Keep exact USD amounts and calendar-day units beside their visuals.
-- Show materials and labor as a stacked cost visual; show baseline and revised budgets on a shared scale. Exact labels remain visible so zero and small increases are legible and values do not depend on color alone.
+- Show each change order's name, direct cost increase, cost per net delay day, schedule delay cost, total cost increase, requested delay, float absorbed, and net delay; then show the project baseline budget, summed costs, revised budget, planned finish, and revised finish. Keep exact USD amounts and calendar-day units beside their visuals.
+- Show materials, labor, and schedule delay cost as a stacked cost visual; show baseline and revised budgets on a shared scale. Exact labels remain visible so zero and small increases are legible and values do not depend on color alone.
 - Show a delay timeline that distinguishes requested delay, time absorbed by available float, and net delay, with planned and revised finish dates.
 - State the float assumption plainly: available float is schedule time available to absorb a delay; the estimate assumes entered float applies to this change.
 - Print only a valid, self-contained owner summary. In print mode hide form controls, action buttons, errors, and empty-state guidance. Use US Letter portrait as the target page, high-contrast ink-friendly styles, visible labels/amounts, and page-break rules that keep each chart and its legend/amounts together. Do not rely on background colors to convey meaning.
@@ -85,9 +88,8 @@ The team approved this extension on 2026-12-01. This is a specification update o
 
 #### Function boundaries for coordination before implementation
 
-- Reuse `calculateCost({ materialCostCents, laborCostCents, baselineBudgetCents })`. Its success result contains `totalCents`, component cents, `baselineBudgetCents`, and `revisedBudgetCents`; reject invalid or unsafe totals.
-- Reuse `calculateScheduleImpact({ requestedDelayDays, availableFloatDays })`. Its success result contains `netDelayDays`; Stage 5 also shows `floatAbsorbedDays = min(requestedDelayDays, availableFloatDays)`.
-- Add a pure date function, proposed name `calculateRevisedFinishDate({ plannedFinishDate, netDelayDays })`, returning `{ ok: true, plannedFinishDate, revisedFinishDate }` or the standard structured error `{ ok: false, error: { code, message, field } }`. Inputs/outputs use ISO date-only strings and non-negative safe integer days.
+- Reuse `calculateCost({ materialCostCents, laborCostCents, baselineBudgetCents, delayCostPerDayCents, netDelayDays })`. Its success result contains `totalCents` (direct material/labor cost), `scheduleCostCents`, `totalCostIncreaseCents`, component cents, `baselineBudgetCents`, and `revisedBudgetCents`; omitted baseline or schedule-cost inputs default to zero for existing callers. Reject invalid or unsafe totals.
+- Reuse `calculateScheduleImpact({ plannedFinishDate, requestedDelayDays, availableFloatDays })`. Its success result contains `floatUsedDays`, `netDelayDays`, and `revisedFinishDate`; do not derive one combined revised date from the sum of per-order days.
 - `renderCostVisual(costResult)` receives the success object from `calculateCost`; both budget bars share a scale based on the greater of baseline and revised cents, while exact amounts and direct increase are text.
 - User 3 owns final form wiring, owner-summary integration, and print CSS. User 1 and User 2 coordinate changes to their respective cost and schedule functions with User 3 before integration.
 
@@ -95,11 +97,12 @@ The team approved this extension on 2026-12-01. This is a specification update o
 
 | Case | Inputs | Independent expected result | Verification |
 |---|---|---|---|
-| V4: Baseline/revised summary | Change name `Lobby finish revision`; baseline USD `250000.00`; material USD `125.50`; labor USD `74.25`; planned finish `2026-01-31`; requested delay/float `8/5` calendar days. | Direct increase `12550 + 7425 = 19975` cents (`$199.75 USD`); revised budget `25000000 + 19975 = 25019975` cents (`$250,199.75 USD`); net delay `3` calendar days; revised finish `2026-02-03`. | Compare pure-function values and browser summary to the hand calculation. |
-| V5: Zero and small values | Baseline USD `0.00`; material USD `0.10`; labor USD `0.20`; any valid planned finish; requested delay/float `0/0`. Also test all three costs as zero. | Revised budget is `$0.30 USD` for the first case and `$0.00 USD` for the second; revised finish equals planned finish when net delay is zero. | Confirm exact labels remain legible and zero/small bars are not misleading. |
+| V4: Baseline/revised summary | Change name `Lobby finish revision`; baseline USD `250000.00`; material USD `125.50`; labor USD `74.25`; delay rate USD `250.00` per calendar day; planned finish `2026-01-31`; requested delay/float `8/5` calendar days. | Direct increase `12550 + 7425 = 19975` cents (`$199.75 USD`); schedule cost `3 * 25000 = 75000` cents (`$750.00 USD`); total increase `94975` cents (`$949.75 USD`); revised budget `25000000 + 94975 = 25094975` cents (`$250,949.75 USD`); net delay `3` calendar days; revised finish `2026-02-03`. | Compare pure-function values and browser summary to the hand calculation. |
+| V5: Zero and small values | Baseline USD `0.00`; material USD `0.10`; labor USD `0.20`; delay rate USD `250.00` per calendar day; any valid planned finish; requested delay/float `0/0`. Also test material, labor, and delay rate all as zero. | Revised budget is `$0.30 USD` for the first case and `$0.00 USD` for the second; schedule cost is zero and revised finish equals planned finish when net delay is zero. | Confirm exact labels remain legible and zero/small bars are not misleading. |
 | V6: Print preview | V4 valid summary, US Letter portrait. | Print contains the same change name, baseline/revised amounts and dates, cost breakdown, timeline, and float assumption as the screen; no form controls, stale results, clipping, or color-only information. | Browser print-preview inspection; record observed page count and any layout defects. |
+| V7: Schedule delay cost | Material USD `125.50`; labor USD `74.25`; rate USD `250.00` per calendar day; requested/float `8/5` calendar days; baseline USD `250000.00`. | Net delay `max(0, 8 - 5) = 3` days; schedule cost `3 * 25000 = 75000` cents; direct cost `19975` cents; total increase `94975` cents; revised budget `25094975` cents. For requested/float `3/5` or `5/5`, schedule cost is zero. | Exercise pure functions and form; confirm only net delay is charged and the revised amount includes that cost. |
 
-The approved Stage 5 checks are not yet run. No print preview has been performed.
+The per-order date and timeline behavior is verified in the interactive calculator. Baseline-budget and print-ready owner-summary checks are pending, and no print preview has been performed.
 
 ### Proposed index.html edit regions
 
@@ -112,14 +115,14 @@ The following boundaries reduce conflicts in the shared file and were used for t
 
 ### Proposed JavaScript contract
 
-The following V1 contract is implemented. Function and result names are implementation choices; the team may revise them during review.
+The current implementation extends the V1 cost contract with Stage 3 date handling and multi-change-order rows. Function and result names are implementation choices; the team may revise them during review.
 
 | Item | Candidate for team discussion | Status |
 |---|---|---|
-| Input keys | `materialCostCents`, `laborCostCents`, `requestedDelayDays`, and `availableFloatDays`; all are required for calculation. | Implemented. |
-| Money and date formats | Parse USD text with up to two decimal places into integer cents; display USD with two decimal places. V1 has no date input or date calculation. | Implemented. |
+| Input keys | A shared project planned finish date is required. Each change-order row requires `materialCostCents`, `laborCostCents`, `delayCostPerDayCents`, `requestedDelayDays`, and `availableFloatDays`. `calculateCost` also receives that row's `netDelayDays` from its schedule result. | Implemented. |
+| Money and date formats | Parse USD text with up to two decimal places into integer cents; display USD with two decimal places. Validate the planned finish date as a real ISO calendar date and add net days using date-only arithmetic. | Implemented. |
 | Function names | `calculateCost(inputs)` and `calculateScheduleImpact(inputs)`, independent of DOM rendering and exposed for browser-console testing. | Implemented. |
-| Result and error shapes | Success: `{ ok: true, totalCents }` or `{ ok: true, netDelayDays }`. Error: `{ ok: false, error: { code, message, field } }`. | Implemented. |
+| Result and error shapes | `calculateCost` success includes direct `totalCents`, `scheduleCostCents`, `totalCostIncreaseCents`, and `revisedBudgetCents`; schedule success includes `floatUsedDays`, `netDelayDays`, and that order's `revisedFinishDate`. The form displays each order and totals costs and individual net-delay days, without a combined revised date. Error: `{ ok: false, error: { code, message, field } }`. | Implemented. |
 | Error and empty states | Blank inputs are required; reject malformed money, more than two decimal places, negative values, fractional days, and values beyond safe integer representation. Show field errors, clear stale results on edits, and start with an empty state. | Implemented. |
 | Pre-integration exercise | Call each pure function independently with synthetic fixtures, compare against the hand calculations below, then verify the same values through the form. | Browser function and form checks passed. |
 
@@ -129,9 +132,10 @@ V1-V3 use synthetic data. Expected results are independent hand calculations fro
 
 | Case | Proposed coverage | Inputs | Synthetic source | Independent expected arithmetic or calendar count | Verification method |
 |---|---|---|---|---|---|
-| V1 | Direct cost and zero-cost boundary. | Material USD `125.50`, labor USD `74.25`; boundary case uses USD `0.00` for both. | Synthetic fixture authored in this spec. | `12550 + 7425 = 19975` cents, displayed as `$199.75 USD`; zero plus zero displays `$0.00 USD`. | Call `calculateCost`, then enter the same values in the browser form and compare the result. Passed. |
-| V2 | Requested delay below, equal to, and above available float. | Requested/float calendar days: `3/5`, `5/5`, and `8/5`. | Synthetic schedule fixture authored in this spec. | `max(0, 3 - 5) = 0`, `max(0, 5 - 5) = 0`, and `max(0, 8 - 5) = 3` calendar days. | Call `calculateScheduleImpact`, then submit `8` requested calendar days and `5` available float calendar days in the browser form. Passed. |
+| V1 | Direct cost and zero-cost boundary. | Material USD `125.50`, labor USD `74.25`, delay rate USD `0.00/day`, requested/float `0/0`; boundary case uses USD `0.00` for all costs. | Synthetic fixture authored in this spec. | Direct cost `12550 + 7425 = 19975` cents, displayed as `$199.75 USD`; zero costs display `$0.00 USD`. | Call `calculateCost`, then enter the same values in one browser row and compare the result. Passed. |
+| V2 | Requested delay below, equal to, and above available float. | Requested/float calendar days: `3/5`, `5/5`, and `8/5`; use a valid USD `0.00/day` rate in the form. | Synthetic schedule fixture authored in this spec. | `max(0, 3 - 5) = 0`, `max(0, 5 - 5) = 0`, and `max(0, 8 - 5) = 3` calendar days. | Call `calculateScheduleImpact`, then submit `8` requested calendar days and `5` available float calendar days in one browser row. Passed. |
 | V3 | Invalid inputs, initial empty state, and stale-result clearing. | Blank cost; USD `1.001`; negative cost; negative, fractional, and blank schedule values. | Synthetic invalid values authored in this spec. | Each invalid submission returns a structured error, displays field/form guidance, and shows no estimate. Editing after a valid result hides the stale result. | Browser form checks for invalid USD precision, negative function input, empty state, and clearing after input. Passed. |
+| V8 | Per-change-order results, independent revised finish dates, and total change-order costs/days. | Planned finish `2026-01-31`. Change order 1: material USD `125.50`, labor USD `74.25`, rate USD `250.00/day`, requested/float `8/5`. Change order 2: material USD `1.00`, labor USD `2.00`, rate USD `100.00/day`, requested/float `5/5`. | Order 1: direct `$199.75`, schedule `$750.00`, total `$949.75`, net 3 days, revised finish `2026-02-03` if it applies alone. Order 2: direct `$3.00`, schedule `$0.00`, total `$3.00`, net 0 days, revised finish `2026-01-31` if it applies alone. Sum: direct `$202.75`, schedule `$750.00`, total/revised `$952.75`, individual net days 3; no combined revised date. | Browser form checked two per-order results and dates, aggregate results, and absence of an aggregate revised date. Passed. |
 
 ### Missing items and design submission checklist
 
@@ -151,14 +155,14 @@ The minimal V1 checklist records completed items and remaining release work:
 
 ## Stage 3 schedule date and timeline extension
 
-Stage 3 extends User 2's schedule-owned region after the mockup, cost, and V1 schedule stages were accepted. It adds a planned finish date and compares it with the revised finish date derived from net calendar days. It does not perform critical-path analysis or use working-day calendars.
+Stage 3 extends User 2's schedule-owned region after the mockup, cost, and V1 schedule stages were accepted. It adds a planned finish date and compares it with the revised finish date derived from net calendar days. For multiple change orders, each date is calculated independently using the shared planned finish; no combined revised finish date is calculated. It does not perform critical-path analysis or use working-day calendars.
 
 - `validateCalendarDate(value)` accepts only real Gregorian dates formatted `YYYY-MM-DD`, with years 0001 through 9999.
 - `validateCalendarDays(value, label)` accepts non-negative whole calendar-day counts within JavaScript's safe integer range. Fractions, negatives, nonnumeric values, and unsafe integers are errors.
 - `addCalendarDays(date, days)` adds calendar days using date-only UTC fields and returns a date-only `YYYY-MM-DD` value; it does not parse timestamps or apply local time zones.
 - `calculateScheduleImpact({ plannedFinishDate, requestedDelayDays, availableFloatDays })` computes `floatUsedDays = min(requestedDelayDays, availableFloatDays)`, `netDelayDays = requestedDelayDays - floatUsedDays`, and `revisedFinishDate = plannedFinishDate + netDelayDays`.
 - The successful calculation returns `{ ok: true, plannedFinishDate, requestedDelayDays, availableFloatDays, floatUsedDays, netDelayDays, revisedFinishDate }`. Invalid input returns the existing structured `{ ok: false, error: { code, message, field } }` shape.
-- The timeline places planned and revised finish markers on the same two-date scale. If both dates coincide, both markers share the midpoint and an explicit note explains the overlap.
+- Each change-order timeline places planned and revised finish markers on the same two-date scale. If both dates coincide, both markers share the midpoint and an explicit note explains the overlap.
 - The rendered schedule details are labeled requested delay, float used, and net days added. Cost behavior is outside this extension.
 
 ### Stage 3 independent validation

@@ -4,9 +4,10 @@ A single-page tool for a contractor to prepare and explain a proposed constructi
 
 ## What it does
 
-- Adds material and labor costs and reports the direct-cost increase in US dollars (USD).
-- Accepts a planned finish date, a requested delay, and available schedule float. Float is schedule time available to absorb a delay.
-- Reports float used and net calendar days added, then calculates and displays the revised finish date on a timeline.
+- Handles one or more change orders, each with material and labor costs, a cost per net-delay day, requested delay, and available schedule float.
+- Reports each change order's direct-cost increase, float used, net calendar days added, schedule delay cost, and total cost increase.
+- Sums costs and individual net-delay days without presenting their day sum as a combined project schedule impact.
+- Accepts one project planned finish date and shows an independent revised finish date and timeline for each change order. It does not calculate one combined revised finish date.
 - Validates money precision, whole calendar-day inputs, and real calendar dates; invalid entries show field errors and no estimate.
 - Includes a separate illustrative mockup above the working calculator. The mockup has example charts and values; it is static and does not calculate or feed the working form.
 
@@ -14,9 +15,9 @@ A single-page tool for a contractor to prepare and explain a proposed constructi
 
 Open the published app or open [`index.html`](./index.html) directly in a modern browser. No packages, build step, or local server are required.
 
-In the working form, enter material cost and labor cost in USD, a planned finish date, requested delay in calendar days, and available float in calendar days. Select **Calculate impact** to review the direct-cost result, cost breakdown, float used, net days added, and planned and revised dates. Select **Clear** to reset the form. Editing an input hides the previous estimate until you calculate again.
+Enter the project planned finish date, then enter material cost, labor cost, schedule-delay cost per net day, requested delay, and available float for each change order. Use **Add change order** to add rows and **Remove** to delete one. Select **Calculate change orders** to review each order and the summed costs. Select **Clear all** to reset the form. Editing an input hides the previous estimate until you calculate again.
 
-For example, material cost of `$125.50 USD` plus labor cost of `$74.25 USD` produces a `$199.75 USD` direct-cost increase. With a planned finish of `2026-01-31`, a requested delay of `5 calendar days`, and `2 calendar days` of available float, the result is `3 calendar days` net delay and a revised finish of `2026-02-03`.
+For example, material cost of `$125.50 USD` plus labor cost of `$74.25 USD` produces a `$199.75 USD` direct-cost increase. At `$250.00 USD` per net-delay day, a planned finish of `2026-01-31`, requested delay of `8 calendar days`, and `5 calendar days` of available float produce a `$750.00 USD` schedule cost, `$949.75 USD` total increase, and revised finish of `2026-02-03` if that change order applies alone.
 
 ## Run it
 
